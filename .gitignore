@@ -15,9 +15,6 @@ sdist/
 wheels/
 .installed.cfg
 
-# Data and logs
-data/
-
 # IDE
 .vscode/
 .idea/
