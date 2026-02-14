@@ -43,6 +43,16 @@ def main():
         default=None,
         help="List of tools to use (default: CPU-safe minimal set)"
     )
+    parser.add_argument(
+        "--log-dir",
+        default="logs",
+        help="Directory for log files (default: logs)"
+    )
+    parser.add_argument(
+        "--case-id",
+        default=None,
+        help="Optional case ID for log file naming"
+    )
     
     args = parser.parse_args()
     
@@ -59,7 +69,9 @@ def main():
         output = run_pipeline(
             image_path=args.image,
             model_dir=args.model_dir,
-            selected_tools=args.tools
+            selected_tools=args.tools,
+            log_dir=args.log_dir,
+            case_id=args.case_id
         )
         
         # Export JSON
@@ -110,6 +122,13 @@ def main():
             json.dump(output_dict, f, indent=2)
         
         print(f"\n✅ Report saved to: {args.output}")
+        
+        # Show log file location
+        import glob
+        log_files = glob.glob(f"{args.log_dir}/medagent_*.log")
+        if log_files:
+            latest_log = max(log_files, key=os.path.getctime)
+            print(f"📝 Log file: {latest_log}")
         
         # Print markdown to stdout
         print("\n" + "="*80)
