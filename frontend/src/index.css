@@ -2,10 +2,71 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ── Theme tokens ─────────────────────────────────────── */
+
+/* Light mode (default) — white with green + purple accents */
+:root {
+  --surface:      #ffffff;
+  --surface-1:    #f8f9fb;
+  --surface-2:    #f0f1f4;
+  --surface-3:    #e5e7ec;
+
+  --accent:       #16a34a;      /* green-600 */
+  --accent-dim:   #15803d;      /* green-700 */
+  --accent-glow:  #22c55e;      /* green-500 */
+
+  --accent-2:     #7c3aed;      /* violet-600 */
+  --accent-2-dim: #6d28d9;      /* violet-700 */
+
+  --border:       #e2e4e9;
+  --border-active:#d1d5db;
+
+  --fg:           #111827;
+  --fg-1:         #1f2937;
+  --fg-2:         #4b5563;
+  --fg-muted:     #9ca3af;
+
+  --code-bg:      #f3f4f6;
+  --scrollbar:    #d1d5db;
+  --scrollbar-hover: #9ca3af;
+}
+
+/* Dark mode — original teal theme */
+.dark {
+  --surface:      #0f1117;
+  --surface-1:    #161822;
+  --surface-2:    #1c1f2e;
+  --surface-3:    #252839;
+
+  --accent:       #2dd4bf;
+  --accent-dim:   #1a9e8f;
+  --accent-glow:  #5eead4;
+
+  --accent-2:     #a78bfa;
+  --accent-2-dim: #8b5cf6;
+
+  --border:       #2a2d3e;
+  --border-active:#3b3f54;
+
+  --fg:           #e5e7eb;
+  --fg-1:         #d1d5db;
+  --fg-2:         #9ca3af;
+  --fg-muted:     #6b7280;
+
+  --code-bg:      #0f1117;
+  --scrollbar:    #2a2d3e;
+  --scrollbar-hover: #3b3f54;
+}
+
 /* ── Base ─────────────────────────────────────────────── */
+body {
+  background: var(--surface);
+  color: var(--fg);
+}
+
 * {
   scrollbar-width: thin;
-  scrollbar-color: #2a2d3e transparent;
+  scrollbar-color: var(--scrollbar) transparent;
 }
 
 ::-webkit-scrollbar {
@@ -16,11 +77,11 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2a2d3e;
+  background: var(--scrollbar);
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3b3f54;
+  background: var(--scrollbar-hover);
 }
 
 /* ── Chat markdown rendering ──────────────────────────── */
@@ -28,7 +89,8 @@
 .chat-markdown h2,
 .chat-markdown h3,
 .chat-markdown h4 {
-  @apply font-semibold text-gray-100 mt-3 mb-1;
+  @apply font-semibold mt-3 mb-1;
+  color: var(--fg);
 }
 .chat-markdown h1 { @apply text-lg; }
 .chat-markdown h2 { @apply text-base; }
@@ -36,6 +98,7 @@
 
 .chat-markdown p {
   @apply my-1 leading-relaxed;
+  color: var(--fg-1);
 }
 
 .chat-markdown ul,
@@ -46,35 +109,49 @@
 .chat-markdown ol { @apply list-decimal; }
 
 .chat-markdown code {
-  @apply bg-surface-3 text-accent-glow px-1.5 py-0.5 rounded text-xs font-mono;
+  @apply px-1.5 py-0.5 rounded text-xs font-mono;
+  background: var(--code-bg);
+  color: var(--accent);
 }
 .chat-markdown pre {
-  @apply bg-surface rounded-lg p-3 my-2 overflow-x-auto text-xs leading-relaxed border border-border;
+  @apply rounded-lg p-3 my-2 overflow-x-auto text-xs leading-relaxed;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
 }
 .chat-markdown pre code {
-  @apply bg-transparent p-0 text-gray-300;
+  @apply bg-transparent p-0;
+  color: var(--fg-1);
 }
 
 .chat-markdown table {
   @apply w-full border-collapse my-2 text-sm;
 }
 .chat-markdown th {
-  @apply bg-surface-2 text-left px-3 py-1.5 border border-border font-medium text-gray-300;
+  @apply text-left px-3 py-1.5 font-medium;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--fg-1);
 }
 .chat-markdown td {
-  @apply px-3 py-1.5 border border-border text-gray-400;
+  @apply px-3 py-1.5;
+  border: 1px solid var(--border);
+  color: var(--fg-2);
 }
 
 .chat-markdown blockquote {
-  @apply border-l-2 border-accent-dim pl-3 my-2 text-gray-400 italic;
+  @apply pl-3 my-2 italic;
+  border-left: 2px solid var(--accent-dim);
+  color: var(--fg-2);
 }
 
 .chat-markdown a {
-  @apply text-accent underline underline-offset-2;
+  @apply underline underline-offset-2;
+  color: var(--accent);
 }
 
 .chat-markdown strong {
-  @apply text-gray-100 font-semibold;
+  @apply font-semibold;
+  color: var(--fg);
 }
 
 /* ── Xterm overrides ──────────────────────────────────── */
@@ -83,19 +160,27 @@
 }
 .xterm-viewport {
   scrollbar-width: thin;
-  scrollbar-color: #2a2d3e transparent;
+  scrollbar-color: var(--scrollbar) transparent;
 }
 
 /* ── Panel resize handle ──────────────────────────────── */
 .resize-handle {
-  @apply bg-border hover:bg-accent-dim transition-colors cursor-col-resize;
+  @apply transition-colors cursor-col-resize;
+  background: var(--border);
   width: 4px;
   min-width: 4px;
 }
+.resize-handle:hover {
+  background: var(--accent-dim);
+}
 .resize-handle-h {
-  @apply bg-border hover:bg-accent-dim transition-colors cursor-row-resize;
+  @apply transition-colors cursor-row-resize;
+  background: var(--border);
   height: 4px;
   min-height: 4px;
+}
+.resize-handle-h:hover {
+  background: var(--accent-dim);
 }
 
 /* ── Status pulse ─────────────────────────────────────── */
@@ -105,4 +190,9 @@
 }
 .status-pulse {
   animation: pulse-dot 1.4s ease-in-out infinite;
+}
+
+/* ── Theme toggle transition ──────────────────────────── */
+html {
+  transition: background-color 0.2s ease, color 0.2s ease;
 }

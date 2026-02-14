@@ -61,12 +61,12 @@ function PipelineButton({
         flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-medium transition-all
         ${
           active
-            ? "bg-surface-3 text-gray-100 border border-accent/30 shadow-sm shadow-accent/5"
-            : "bg-transparent text-gray-500 border border-transparent hover:text-gray-300 hover:bg-surface-2"
+            ? "bg-surface-3 text-fg border border-accent/30 shadow-sm shadow-accent/5"
+            : "bg-transparent text-fg-muted border border-transparent hover:text-fg-1 hover:bg-surface-2"
         }
       `}
     >
-      <span className={active ? pipeline.color : "text-gray-500"}>
+      <span className={active ? pipeline.color : "text-fg-muted"}>
         {ICONS[pipeline.id]}
       </span>
       <span>{pipeline.shortLabel}</span>

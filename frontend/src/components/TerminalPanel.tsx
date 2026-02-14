@@ -7,9 +7,58 @@ import type { AgentStatus } from "../types";
 interface Props {
   lines: string[];
   status: AgentStatus;
+  theme?: "light" | "dark";
 }
 
-export default function TerminalPanel({ lines, status }: Props) {
+const DARK_THEME = {
+  background: "#0f1117",
+  foreground: "#c9d1d9",
+  cursor: "#2dd4bf",
+  cursorAccent: "#0f1117",
+  selectionBackground: "#2dd4bf33",
+  black: "#0f1117",
+  red: "#f87171",
+  green: "#34d399",
+  yellow: "#fbbf24",
+  blue: "#60a5fa",
+  magenta: "#c084fc",
+  cyan: "#2dd4bf",
+  white: "#e5e7eb",
+  brightBlack: "#6b7280",
+  brightRed: "#fca5a5",
+  brightGreen: "#6ee7b7",
+  brightYellow: "#fde68a",
+  brightBlue: "#93c5fd",
+  brightMagenta: "#d8b4fe",
+  brightCyan: "#5eead4",
+  brightWhite: "#f9fafb",
+};
+
+const LIGHT_THEME = {
+  background: "#f8f9fb",
+  foreground: "#1f2937",
+  cursor: "#16a34a",
+  cursorAccent: "#f8f9fb",
+  selectionBackground: "#16a34a33",
+  black: "#1f2937",
+  red: "#dc2626",
+  green: "#16a34a",
+  yellow: "#ca8a04",
+  blue: "#2563eb",
+  magenta: "#7c3aed",
+  cyan: "#0891b2",
+  white: "#f3f4f6",
+  brightBlack: "#6b7280",
+  brightRed: "#ef4444",
+  brightGreen: "#22c55e",
+  brightYellow: "#eab308",
+  brightBlue: "#3b82f6",
+  brightMagenta: "#8b5cf6",
+  brightCyan: "#06b6d4",
+  brightWhite: "#ffffff",
+};
+
+export default function TerminalPanel({ lines, status, theme = "dark" }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const termRef = useRef<Terminal | null>(null);
   const fitRef = useRef<FitAddon | null>(null);
@@ -20,29 +69,7 @@ export default function TerminalPanel({ lines, status }: Props) {
     if (!containerRef.current || termRef.current) return;
 
     const term = new Terminal({
-      theme: {
-        background: "#0f1117",
-        foreground: "#c9d1d9",
-        cursor: "#2dd4bf",
-        cursorAccent: "#0f1117",
-        selectionBackground: "#2dd4bf33",
-        black: "#0f1117",
-        red: "#f87171",
-        green: "#34d399",
-        yellow: "#fbbf24",
-        blue: "#60a5fa",
-        magenta: "#c084fc",
-        cyan: "#2dd4bf",
-        white: "#e5e7eb",
-        brightBlack: "#6b7280",
-        brightRed: "#fca5a5",
-        brightGreen: "#6ee7b7",
-        brightYellow: "#fde68a",
-        brightBlue: "#93c5fd",
-        brightMagenta: "#d8b4fe",
-        brightCyan: "#5eead4",
-        brightWhite: "#f9fafb",
-      },
+      theme: theme === "dark" ? DARK_THEME : LIGHT_THEME,
       fontFamily: '"JetBrains Mono", "Fira Code", monospace',
       fontSize: 12,
       lineHeight: 1.4,
@@ -78,6 +105,13 @@ export default function TerminalPanel({ lines, status }: Props) {
       fitRef.current = null;
     };
   }, []);
+
+  // Update terminal theme when theme prop changes
+  useEffect(() => {
+    if (termRef.current) {
+      termRef.current.options.theme = theme === "dark" ? DARK_THEME : LIGHT_THEME;
+    }
+  }, [theme]);
 
   // Write new lines as they arrive
   useEffect(() => {
@@ -116,7 +150,7 @@ export default function TerminalPanel({ lines, status }: Props) {
             d="M6.75 7.5l3 2.25-3 2.25m4.5 0h3m-9 8.25h13.5A2.25 2.25 0 0021 18V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v12a2.25 2.25 0 002.25 2.25z"
           />
         </svg>
-        <span className="text-xs font-medium text-gray-300">
+        <span className="text-xs font-medium text-fg-1">
           Tool Execution
         </span>
         {status === "executing" && (
