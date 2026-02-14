@@ -17,6 +17,7 @@ const V = "?v=2";
 export interface StageImage {
   src: string;       // URL path (served via /api/data/)
   caption: string;
+  type?: "image" | "html";  // default "image"; "html" = interactive 3D view
 }
 
 export interface ReportStage {
@@ -80,6 +81,13 @@ const MCMICRO_STAGES: Omit<ReportStage, "images">[] = [
     title: "Cell Clustering & Annotation",
     description:
       "Cells are clustered by marker expression using PhenoGraph/Leiden and projected into UMAP space. Cell types are annotated and spatial distributions are mapped across the tissue.",
+  },
+  {
+    id: "visualization",
+    stageNumber: 7,
+    title: "3D Visualization",
+    description:
+      "Interactive 3D views of the tissue. The cell point cloud renders every cell in spatial x/y with marker intensity as height; the volume render shows multi-channel fluorescence as a pseudo-3D projection. Open each view in a new tab to orbit, zoom, and switch markers.",
   },
 ];
 
@@ -151,6 +159,13 @@ export const EXAMPLE_MCMICRO_REPORT: PipelineReport = {
         { src: `/api/data/MCMicro/6clustering_analysis/spatial_FDX1_expression.png${V}`, caption: "Spatial FDX1 expression" },
       ],
     },
+    {
+      ...MCMICRO_STAGES[6],
+      images: [
+        { src: `/api/data/MCMicro/7-3dvisualization/cells_3d.html${V}`, caption: "3D Cell Point Cloud", type: "html" },
+        { src: `/api/data/MCMicro/7-3dvisualization/volume_3d.html${V}`, caption: "3D Volume Render", type: "html" },
+      ],
+    },
   ],
 };
 
@@ -168,4 +183,5 @@ export const STAGE_MATCHERS: Record<string, string[]> = {
   segmentation: ["segment", "mask", "nuclear_size"],
   quantification: ["marker", "quantif", "heatmap", "correlation", "mcquant"],
   clustering: ["cluster", "umap", "phenograph", "leiden", "annotation", "cell_type", "spatial", "morphology"],
+  visualization: ["3d", "point_cloud", "volume", "cells_3d", "volume_3d", "visualization"],
 };

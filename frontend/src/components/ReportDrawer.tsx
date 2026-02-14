@@ -228,11 +228,11 @@ function StageSection({
           )}
         </div>
 
-        {/* Image count + chevron */}
+        {/* Item count + chevron */}
         <div className="flex items-center gap-2 shrink-0">
           {imageCount > 0 && (
             <span className="px-1.5 py-0.5 rounded-full bg-surface-3 text-fg-muted text-[10px]">
-              {imageCount} {imageCount === 1 ? "image" : "images"}
+              {imageCount} {imageCount === 1 ? "item" : "items"}
             </span>
           )}
           <svg
@@ -254,9 +254,17 @@ function StageSection({
             {stage.description}
           </p>
 
-          {/* Image grid */}
-          {stage.images.length > 0 && (
-            <ImageGrid images={stage.images} onImageClick={onImageClick} />
+          {/* Image grid (regular images) */}
+          {stage.images.filter((i) => i.type !== "html").length > 0 && (
+            <ImageGrid
+              images={stage.images.filter((i) => i.type !== "html")}
+              onImageClick={onImageClick}
+            />
+          )}
+
+          {/* Interactive HTML views */}
+          {stage.images.filter((i) => i.type === "html").length > 0 && (
+            <HtmlViewCards items={stage.images.filter((i) => i.type === "html")} />
           )}
 
           {stage.images.length === 0 && (
@@ -266,6 +274,69 @@ function StageSection({
           )}
         </div>
       )}
+    </div>
+  );
+}
+
+/* ── Interactive HTML view cards ──────────────────────── */
+
+/** Virtual size the iframe renders at before being scaled down */
+const PREVIEW_W = 1440;
+const PREVIEW_H = 900;
+/** Visible preview height in the card */
+const PREVIEW_VISIBLE_H = 220;
+
+function HtmlViewCards({ items }: { items: StageImage[] }) {
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+      {items.map((item, i) => (
+        <div
+          key={`${item.src}-${i}`}
+          className="rounded-lg border border-border bg-surface-1 overflow-hidden flex flex-col"
+        >
+          {/* Zoomed-out, non-interactive preview thumbnail */}
+          <div
+            className="relative w-full bg-black overflow-hidden"
+            style={{ height: PREVIEW_VISIBLE_H }}
+          >
+            <iframe
+              src={item.src}
+              title={item.caption}
+              className="absolute top-0 left-0 border-0 origin-top-left"
+              style={{
+                width: PREVIEW_W,
+                height: PREVIEW_H,
+                transform: `scale(${PREVIEW_VISIBLE_H / PREVIEW_H})`,
+                pointerEvents: "none",
+              }}
+              tabIndex={-1}
+              sandbox="allow-scripts allow-same-origin"
+            />
+            {/* Overlay blocks all mouse events */}
+            <div className="absolute inset-0 z-10" />
+          </div>
+
+          {/* Caption + Open Full View link */}
+          <div className="px-3 py-2 flex items-center justify-between border-t border-border">
+            <div className="min-w-0">
+              <p className="text-xs font-semibold text-fg truncate">{item.caption}</p>
+              <p className="text-[10px] text-fg-muted">Interactive 3D</p>
+            </div>
+            <a
+              href={item.src}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1 px-2.5 py-1 rounded-md shrink-0
+                bg-accent/15 hover:bg-accent/25 text-[10px] font-medium text-accent transition-colors"
+            >
+              <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+              </svg>
+              Open Full View
+            </a>
+          </div>
+        </div>
+      ))}
     </div>
   );
 }
