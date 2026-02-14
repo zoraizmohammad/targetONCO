@@ -42,9 +42,9 @@ app.add_middleware(
 # ---------------------------------------------------------------------------
 # Serve pipeline output images from data/ directory
 # ---------------------------------------------------------------------------
-DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "data")
-if os.path.isdir(DATA_DIR):
-    app.mount("/api/data", StaticFiles(directory=os.path.abspath(DATA_DIR)), name="data")
+REPORT_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "report_outputs")
+if os.path.isdir(REPORT_DIR):
+    app.mount("/api/data", StaticFiles(directory=os.path.abspath(REPORT_DIR)), name="data")
 
 # ---------------------------------------------------------------------------
 # Singleton agent (one per server process)

@@ -4,16 +4,20 @@
  * Each template defines the stage sections a pipeline report contains.
  * When the pipeline runs, images are matched to stages by prefix/label.
  * The EXAMPLE_MCMICRO_REPORT is pre-populated with the demo images from
- * data/MCMicro/ so there's always something to show.
+ * report_outputs/MCMicro/ so there's always something to show.
  */
 
 import type { PipelineId } from "./types";
 
+/** Cache-bust static images when template changes */
+const V = "?v=2";
+
 /* ── Stage template ──────────────────────────────────── */
 
 export interface StageImage {
-  src: string;       // URL path (relative to /api/data/)
+  src: string;       // URL path (served via /api/data/)
   caption: string;
+  type?: "image" | "html";  // default "image"; "html" = interactive 3D view
 }
 
 export interface ReportStage {
@@ -53,9 +57,9 @@ const MCMICRO_STAGES: Omit<ReportStage, "images">[] = [
   {
     id: "probmap",
     stageNumber: 3,
-    title: "Probability Maps (Single Core)",
+    title: "Probability Maps",
     description:
-      "UnMicst generates nuclei and contour probability maps from the DNA channel, predicting where cell boundaries lie at each pixel.",
+      "UnMicst generates nuclei and contour probability maps from the DNA channel, predicting where cell boundaries lie at each pixel. Maps are generated for both individual cores and the full TMA.",
   },
   {
     id: "segmentation",
@@ -69,18 +73,25 @@ const MCMICRO_STAGES: Omit<ReportStage, "images">[] = [
     stageNumber: 5,
     title: "Marker Quantification",
     description:
-      "mcquant measures per-cell intensities for every marker channel across the segmentation mask, producing a single-cell feature matrix.",
+      "mcquant measures per-cell intensities for every marker channel across the segmentation mask, producing a single-cell feature matrix with marker correlations.",
   },
   {
     id: "clustering",
     stageNumber: 6,
     title: "Cell Clustering & Annotation",
     description:
-      "Cells are clustered by marker expression using PhenoGraph/Leiden and projected into UMAP space for visualization and cell-type annotation.",
+      "Cells are clustered by marker expression using PhenoGraph/Leiden and projected into UMAP space. Cell types are annotated and spatial distributions are mapped across the tissue.",
+  },
+  {
+    id: "visualization",
+    stageNumber: 7,
+    title: "3D Visualization",
+    description:
+      "Interactive 3D views of the tissue. The cell point cloud renders every cell in spatial x/y with marker intensity as height; the volume render shows multi-channel fluorescence as a pseudo-3D projection. Open each view in a new tab to orbit, zoom, and switch markers.",
   },
 ];
 
-/* ── Example MCMicro report (pre-populated with data/ images) ── */
+/* ── Example MCMicro report (pre-populated with report_outputs/ images) ── */
 
 export const EXAMPLE_MCMICRO_REPORT: PipelineReport = {
   id: "example-mcmicro-chl1",
@@ -92,57 +103,67 @@ export const EXAMPLE_MCMICRO_REPORT: PipelineReport = {
     "imaged with MIBI-TOF (Multiplexed Ion Beam Imaging). The 40-channel panel includes immune " +
     "markers (CD45, CD3D, CD8A, CD4, CD163), structural markers (KERATIN, SMA, ECAD), and " +
     "metabolic markers (FDX1, LDH, VDAC1). Segmentation identified cell populations across 4 TMA " +
-    "cores, and clustering revealed distinct immune and stromal compartments.",
+    "cores, and clustering revealed distinct immune and stromal compartments with spatial mapping " +
+    "of cell type distributions and marker expression patterns.",
   stages: [
     {
       ...MCMICRO_STAGES[0],
       images: [
-        { src: "/api/data/MCMicro/1Stitched/stitch_1.png", caption: "Channel composite 1" },
-        { src: "/api/data/MCMicro/1Stitched/stitch_2.png", caption: "Channel composite 2" },
-        { src: "/api/data/MCMicro/1Stitched/stitch_3.png", caption: "Channel composite 3" },
-        { src: "/api/data/MCMicro/1Stitched/stitch_4.png", caption: "Channel composite 4" },
+        { src: `/api/data/MCMicro/1Stitched/stitch_1.png${V}`, caption: "Channel composite 1" },
+        { src: `/api/data/MCMicro/1Stitched/stitch_2.png${V}`, caption: "Channel composite 2" },
+        { src: `/api/data/MCMicro/1Stitched/stitch_3.png${V}`, caption: "Channel composite 3" },
+        { src: `/api/data/MCMicro/1Stitched/stitch_4.png${V}`, caption: "Channel composite 4" },
       ],
     },
     {
       ...MCMICRO_STAGES[1],
       images: [
-        { src: "/api/data/MCMicro/2TMA_dearrayed/centroids.png", caption: "Detected core centroids" },
-        { src: "/api/data/MCMicro/2TMA_dearrayed/core_1.png", caption: "Core 1" },
-        { src: "/api/data/MCMicro/2TMA_dearrayed/core_2.png", caption: "Core 2" },
-        { src: "/api/data/MCMicro/2TMA_dearrayed/core_3.png", caption: "Core 3" },
-        { src: "/api/data/MCMicro/2TMA_dearrayed/core_4.png", caption: "Core 4" },
+        { src: `/api/data/MCMicro/2TMA_dearrayed/centroids.png${V}`, caption: "Detected core centroids" },
+        { src: `/api/data/MCMicro/2TMA_dearrayed/core_1.png${V}`, caption: "Core 1" },
+        { src: `/api/data/MCMicro/2TMA_dearrayed/core_2.png${V}`, caption: "Core 2" },
+        { src: `/api/data/MCMicro/2TMA_dearrayed/core_3.png${V}`, caption: "Core 3" },
+        { src: `/api/data/MCMicro/2TMA_dearrayed/core_4.png${V}`, caption: "Core 4" },
       ],
     },
     {
       ...MCMICRO_STAGES[2],
       images: [
-        { src: "/api/data/MCMicro/3probabilitymap/nuclei_pm.png", caption: "Nuclei probability map" },
-        { src: "/api/data/MCMicro/3probabilitymap/contours_pm.png", caption: "Contour probability map" },
+        { src: `/api/data/MCMicro/3probabilitymap/full_TMA_nuclei.png${V}`, caption: "Full TMA — nuclei probability" },
+        { src: `/api/data/MCMicro/3probabilitymap/full_TMA_contours.png${V}`, caption: "Full TMA — contour probability" },
+        { src: `/api/data/MCMicro/3probabilitymap/nuclei_pm.png${V}`, caption: "Single core — nuclei probability" },
+        { src: `/api/data/MCMicro/3probabilitymap/contours_pm.png${V}`, caption: "Single core — contour probability" },
       ],
     },
     {
       ...MCMICRO_STAGES[3],
       images: [
-        { src: "/api/data/MCMicro/4segmentation/segmentation1.png", caption: "Segmentation overlay" },
-        { src: "/api/data/MCMicro/4segmentation/segmentation_summary.png", caption: "Segmentation summary" },
-        { src: "/api/data/MCMicro/4segmentation/nuclear_size_histogram.png", caption: "Nuclear size distribution" },
+        { src: `/api/data/MCMicro/4segmentation/segmentation1.png${V}`, caption: "Segmentation overlay" },
+        { src: `/api/data/MCMicro/4segmentation/segmentation_summary.png${V}`, caption: "Segmentation summary" },
+        { src: `/api/data/MCMicro/4segmentation/nuclear_size_histogram.png${V}`, caption: "Nuclear size distribution" },
       ],
     },
     {
       ...MCMICRO_STAGES[4],
       images: [
-        { src: "/api/data/MCMicro/5quantification/marker_intensity_heatmap.png", caption: "Marker intensity heatmap" },
-        { src: "/api/data/MCMicro/5quantification/marker_correlation_matrix.png", caption: "Marker correlation matrix" },
-        { src: "/api/data/MCMicro/5quantification/spatial_and_morphology.png", caption: "Spatial & morphology features" },
-        { src: "/api/data/MCMicro/5quantification/top_expressing_markers.png", caption: "Top expressing markers" },
+        { src: `/api/data/MCMicro/5quantification/marker_intensity_heatmap.png${V}`, caption: "Marker intensity heatmap" },
+        { src: `/api/data/MCMicro/5quantification/marker_correlation_matrix.png${V}`, caption: "Marker correlation matrix" },
       ],
     },
     {
       ...MCMICRO_STAGES[5],
       images: [
-        { src: "/api/data/MCMicro/6clustering/cHL1_MIBI_clustered_umap.png", caption: "Clustered UMAP projection" },
-        { src: "/api/data/MCMicro/6clustering/clustering_analysis.png", caption: "Cluster analysis overview" },
-        { src: "/api/data/MCMicro/6clustering/comprehensive_clustering_analysis.png", caption: "Comprehensive clustering" },
+        { src: `/api/data/MCMicro/6clustering_analysis/clustered_umap.png${V}`, caption: "Clustered UMAP projection" },
+        { src: `/api/data/MCMicro/6clustering_analysis/cell_type_composition.png${V}`, caption: "Cell type composition" },
+        { src: `/api/data/MCMicro/6clustering_analysis/cell_morphology_analysis.png${V}`, caption: "Cell morphology analysis" },
+        { src: `/api/data/MCMicro/6clustering_analysis/spatial_cell_types.png${V}`, caption: "Spatial cell type distribution" },
+        { src: `/api/data/MCMicro/6clustering_analysis/spatial_FDX1_expression.png${V}`, caption: "Spatial FDX1 expression" },
+      ],
+    },
+    {
+      ...MCMICRO_STAGES[6],
+      images: [
+        { src: `/api/data/MCMicro/7-3dvisualization/cells_3d.html${V}`, caption: "3D Cell Point Cloud", type: "html" },
+        { src: `/api/data/MCMicro/7-3dvisualization/volume_3d.html${V}`, caption: "3D Volume Render", type: "html" },
       ],
     },
   ],
@@ -158,8 +179,9 @@ export const MCMICRO_STAGE_TEMPLATES = MCMICRO_STAGES;
 export const STAGE_MATCHERS: Record<string, string[]> = {
   stitched: ["stitch", "ashlar", "registered"],
   tma: ["core", "centroid", "dearray"],
-  probmap: ["probability", "nucleipm", "contourspm", "unmicst"],
+  probmap: ["probability", "nucleipm", "contourspm", "unmicst", "full_tma"],
   segmentation: ["segment", "mask", "nuclear_size"],
-  quantification: ["marker", "quantif", "heatmap", "correlation", "spatial", "mcquant"],
-  clustering: ["cluster", "umap", "phenograph", "leiden", "annotation"],
+  quantification: ["marker", "quantif", "heatmap", "correlation", "mcquant"],
+  clustering: ["cluster", "umap", "phenograph", "leiden", "annotation", "cell_type", "spatial", "morphology"],
+  visualization: ["3d", "point_cloud", "volume", "cells_3d", "volume_3d", "visualization"],
 };
