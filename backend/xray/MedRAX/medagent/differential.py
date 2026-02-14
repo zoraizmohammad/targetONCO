@@ -1,0 +1,299 @@
+"""
+Bayesian differential ranking.
+
+Computes P(c|f) ∝ prior(c) × ∏ likelihood(f_i | c)
+"""
+
+from typing import List, Dict
+from medagent.types import DifferentialItem, StructuredFinding
+
+
+# Condition priors (small, conservative)
+CONDITION_PRIORS: Dict[str, float] = {
+    "Normal": 0.30,
+    "Pneumonia": 0.20,
+    "Atelectasis": 0.15,
+    "Pleural Effusion": 0.10,
+    "Pneumothorax": 0.05,
+    "Cardiomegaly": 0.08,
+    "Pulmonary Edema": 0.07,
+    "Mass/Nodule": 0.05,
+}
+
+# Likelihood mappings: P(finding | condition)
+# Values are conservative probabilities
+LIKELIHOODS: Dict[str, Dict[str, float]] = {
+    "opacity": {
+        "Normal": 0.1,
+        "Pneumonia": 0.85,
+        "Atelectasis": 0.75,
+        "Pleural Effusion": 0.3,
+        "Pneumothorax": 0.1,
+        "Cardiomegaly": 0.2,
+        "Pulmonary Edema": 0.9,
+        "Mass/Nodule": 0.7,
+    },
+    "normal_lungs": {
+        "Normal": 0.95,
+        "Pneumonia": 0.05,
+        "Atelectasis": 0.1,
+        "Pleural Effusion": 0.2,
+        "Pneumothorax": 0.1,
+        "Cardiomegaly": 0.3,
+        "Pulmonary Edema": 0.05,
+        "Mass/Nodule": 0.1,
+    },
+    "pleural_effusion": {
+        "Normal": 0.0,
+        "Pneumonia": 0.3,
+        "Atelectasis": 0.2,
+        "Pleural Effusion": 0.9,
+        "Pneumothorax": 0.0,
+        "Cardiomegaly": 0.4,
+        "Pulmonary Edema": 0.7,
+        "Mass/Nodule": 0.1,
+    },
+    "pneumothorax": {
+        "Normal": 0.0,
+        "Pneumonia": 0.0,
+        "Atelectasis": 0.0,
+        "Pleural Effusion": 0.0,
+        "Pneumothorax": 0.95,
+        "Cardiomegaly": 0.0,
+        "Pulmonary Edema": 0.0,
+        "Mass/Nodule": 0.0,
+    },
+    "cardiomegaly": {
+        "Normal": 0.0,
+        "Pneumonia": 0.1,
+        "Atelectasis": 0.05,
+        "Pleural Effusion": 0.3,
+        "Pneumothorax": 0.0,
+        "Cardiomegaly": 0.9,
+        "Pulmonary Edema": 0.6,
+        "Mass/Nodule": 0.05,
+    },
+    "normal_heart_size": {
+        "Normal": 0.95,
+        "Pneumonia": 0.7,
+        "Atelectasis": 0.8,
+        "Pleural Effusion": 0.5,
+        "Pneumothorax": 0.9,
+        "Cardiomegaly": 0.0,
+        "Pulmonary Edema": 0.2,
+        "Mass/Nodule": 0.8,
+    },
+    "air_bronchogram": {
+        "Normal": 0.0,
+        "Pneumonia": 0.7,
+        "Atelectasis": 0.3,
+        "Pleural Effusion": 0.1,
+        "Pneumothorax": 0.0,
+        "Cardiomegaly": 0.0,
+        "Pulmonary Edema": 0.4,
+        "Mass/Nodule": 0.0,
+    },
+    "volume_loss": {
+        "Normal": 0.0,
+        "Pneumonia": 0.2,
+        "Atelectasis": 0.8,
+        "Pleural Effusion": 0.3,
+        "Pneumothorax": 0.0,
+        "Cardiomegaly": 0.0,
+        "Pulmonary Edema": 0.1,
+        "Mass/Nodule": 0.3,
+    },
+    "kerley_b_lines": {
+        "Normal": 0.0,
+        "Pneumonia": 0.1,
+        "Atelectasis": 0.0,
+        "Pleural Effusion": 0.2,
+        "Pneumothorax": 0.0,
+        "Cardiomegaly": 0.3,
+        "Pulmonary Edema": 0.85,
+        "Mass/Nodule": 0.0,
+    },
+    "cavitation": {
+        "Normal": 0.0,
+        "Pneumonia": 0.3,
+        "Atelectasis": 0.0,
+        "Pleural Effusion": 0.0,
+        "Pneumothorax": 0.0,
+        "Cardiomegaly": 0.0,
+        "Pulmonary Edema": 0.0,
+        "Mass/Nodule": 0.4,
+    },
+    "lymphadenopathy": {
+        "Normal": 0.0,
+        "Pneumonia": 0.2,
+        "Atelectasis": 0.1,
+        "Pleural Effusion": 0.1,
+        "Pneumothorax": 0.0,
+        "Cardiomegaly": 0.0,
+        "Pulmonary Edema": 0.0,
+        "Mass/Nodule": 0.6,
+    },
+    "mediastinal_shift": {
+        "Normal": 0.0,
+        "Pneumonia": 0.1,
+        "Atelectasis": 0.3,
+        "Pleural Effusion": 0.2,
+        "Pneumothorax": 0.7,
+        "Cardiomegaly": 0.0,
+        "Pulmonary Edema": 0.0,
+        "Mass/Nodule": 0.2,
+    },
+    "air_fluid_level": {
+        "Normal": 0.0,
+        "Pneumonia": 0.4,
+        "Atelectasis": 0.0,
+        "Pleural Effusion": 0.0,
+        "Pneumothorax": 0.0,
+        "Cardiomegaly": 0.0,
+        "Pulmonary Edema": 0.0,
+        "Mass/Nodule": 0.5,
+    },
+}
+
+# Default likelihood for unknown findings
+DEFAULT_LIKELIHOOD = 0.5
+
+
+def get_likelihood(finding_label: str, condition: str) -> float:
+    """
+    Get likelihood P(finding | condition).
+    
+    Args:
+        finding_label: Finding label (e.g., "opacity", "normal_lungs")
+        condition: Condition name (e.g., "Pneumonia")
+    
+    Returns:
+        Likelihood value (0.0 - 1.0)
+    """
+    finding_key = finding_label.lower().replace(" ", "_")
+    
+    if finding_key in LIKELIHOODS:
+        return LIKELIHOODS[finding_key].get(condition, DEFAULT_LIKELIHOOD)
+    
+    return DEFAULT_LIKELIHOOD
+
+
+def compute_differential(
+    structured_findings: List[StructuredFinding]
+) -> List[DifferentialItem]:
+    """
+    Compute Bayesian-style differential ranking.
+    
+    Formula: P(c|f) ∝ prior(c) × ∏ likelihood(f_i | c)
+    
+    Steps:
+    1. Define condition priors (small, conservative)
+    2. Define likelihoods (finding → condition mappings)
+    3. Compute unnormalized scores
+    4. Normalize to sum to 1.0
+    5. Generate rationale (top contributing findings)
+    6. Sort by probability (descending)
+    
+    Args:
+        structured_findings: List of structured findings
+    
+    Returns:
+        List of DifferentialItem sorted by probability
+    """
+    if not structured_findings:
+        # Return empty differential with disclaimer
+        return [
+            DifferentialItem(
+                condition="Normal",
+                probability=1.0,
+                rationale="No findings detected. For research/demo purposes only. Not medical advice.",
+                supporting_findings=[]
+            )
+        ]
+    
+    # Step 1: Compute unnormalized scores
+    scores: Dict[str, float] = {}
+    
+    for condition, prior in CONDITION_PRIORS.items():
+        score = prior
+        
+        # Multiply by likelihoods for each finding
+        for finding in structured_findings:
+            likelihood = get_likelihood(finding.label, condition)
+            # Weight by confidence if available
+            weighted_likelihood = likelihood * finding.confidence + (1 - finding.confidence) * DEFAULT_LIKELIHOOD
+            score *= weighted_likelihood
+        
+        scores[condition] = score
+    
+    # Step 2: Normalize to sum to 1.0
+    total_score = sum(scores.values())
+    if total_score == 0:
+        # Fallback: uniform distribution
+        num_conditions = len(CONDITION_PRIORS)
+        normalized = {c: 1.0 / num_conditions for c in CONDITION_PRIORS.keys()}
+    else:
+        normalized = {c: s / total_score for c, s in scores.items()}
+    
+    # Step 3: Generate rationale and supporting findings
+    differential_items = []
+    
+    for condition, probability in sorted(normalized.items(), key=lambda x: x[1], reverse=True):
+        # Find top contributing findings for this condition
+        contributing_findings = []
+        for finding in structured_findings:
+            likelihood = get_likelihood(finding.label, condition)
+            if likelihood > 0.6:  # Threshold for "supporting"
+                contributing_findings.append(finding.label)
+        
+        # Generate rationale
+        if contributing_findings:
+            rationale = f"Supported by: {', '.join(contributing_findings[:3])}. "
+        else:
+            rationale = "Based on prior probability. "
+        
+        rationale += "For research/demo purposes only. Not medical advice."
+        
+        differential_items.append(
+            DifferentialItem(
+                condition=condition,
+                probability=round(probability, 4),
+                rationale=rationale,
+                supporting_findings=contributing_findings[:5]  # Top 5 supporting findings
+            )
+        )
+    
+    # Step 4: Verify normalization (should sum to ~1.0)
+    total_prob = sum(item.probability for item in differential_items)
+    if abs(total_prob - 1.0) > 0.01:
+        # Renormalize if needed
+        for item in differential_items:
+            item.probability = round(item.probability / total_prob, 4)
+    
+    return differential_items
+
+
+def compute_entropy(differential: List[DifferentialItem]) -> float:
+    """
+    Compute entropy (uncertainty measure) of differential.
+    
+    Higher entropy = more uncertainty (more uniform distribution)
+    Lower entropy = less uncertainty (one condition dominates)
+    
+    Args:
+        differential: List of differential items
+    
+    Returns:
+        Entropy value (0.0 - log2(num_conditions))
+    """
+    import math
+    
+    if not differential:
+        return 0.0
+    
+    entropy = 0.0
+    for item in differential:
+        if item.probability > 0:
+            entropy -= item.probability * math.log2(item.probability)
+    
+    return round(entropy, 4)

@@ -1,0 +1,103 @@
+[
+  {
+    "case_id": "case_001",
+    "findings_text": "Bilateral lower lobe opacities with air bronchograms. No pleural effusion. Heart size normal. No pneumothorax.",
+    "impression_text": "Bilateral lower lobe pneumonia, likely bacterial. Recommend antibiotics and follow-up.",
+    "structured_findings": [
+      {"label": "opacity", "confidence": 0.9, "location": "bilateral lower lobes"},
+      {"label": "air_bronchogram", "confidence": 0.85, "location": "bilateral lower lobes"},
+      {"label": "normal_heart_size", "confidence": 0.95, "location": "mediastinum"}
+    ]
+  },
+  {
+    "case_id": "case_002",
+    "findings_text": "Clear lung fields bilaterally. Heart size normal. No acute cardiopulmonary abnormalities.",
+    "impression_text": "Normal chest X-ray. No acute findings.",
+    "structured_findings": [
+      {"label": "normal_lungs", "confidence": 0.95, "location": "bilateral"},
+      {"label": "normal_heart_size", "confidence": 0.95, "location": "mediastinum"}
+    ]
+  },
+  {
+    "case_id": "case_003",
+    "findings_text": "Right lower lobe opacity with volume loss. Left lung clear. Heart size normal. No pleural effusion.",
+    "impression_text": "Right lower lobe atelectasis. Consider clinical correlation.",
+    "structured_findings": [
+      {"label": "opacity", "confidence": 0.8, "location": "right lower lobe"},
+      {"label": "volume_loss", "confidence": 0.75, "location": "right lower lobe"},
+      {"label": "normal_heart_size", "confidence": 0.9, "location": "mediastinum"}
+    ]
+  },
+  {
+    "case_id": "case_004",
+    "findings_text": "Bilateral pleural effusions, larger on the right. Heart size enlarged. Bilateral lower lobe opacities.",
+    "impression_text": "Bilateral pleural effusions with cardiomegaly. Consider congestive heart failure.",
+    "structured_findings": [
+      {"label": "pleural_effusion", "confidence": 0.9, "location": "bilateral"},
+      {"label": "cardiomegaly", "confidence": 0.85, "location": "mediastinum"},
+      {"label": "opacity", "confidence": 0.7, "location": "bilateral lower lobes"}
+    ]
+  },
+  {
+    "case_id": "case_005",
+    "findings_text": "Left pneumothorax with mediastinal shift to the right. Right lung clear. Heart size normal.",
+    "impression_text": "Left tension pneumothorax. Urgent intervention required.",
+    "structured_findings": [
+      {"label": "pneumothorax", "confidence": 0.95, "location": "left"},
+      {"label": "mediastinal_shift", "confidence": 0.9, "location": "mediastinum"},
+      {"label": "normal_heart_size", "confidence": 0.85, "location": "mediastinum"}
+    ]
+  },
+  {
+    "case_id": "case_006",
+    "findings_text": "Right upper lobe opacity with cavitation. Left lung clear. Heart size normal. No pleural effusion.",
+    "impression_text": "Right upper lobe cavitary lesion. Consider tuberculosis or fungal infection.",
+    "structured_findings": [
+      {"label": "opacity", "confidence": 0.85, "location": "right upper lobe"},
+      {"label": "cavitation", "confidence": 0.8, "location": "right upper lobe"},
+      {"label": "normal_heart_size", "confidence": 0.9, "location": "mediastinum"}
+    ]
+  },
+  {
+    "case_id": "case_007",
+    "findings_text": "Bilateral hilar lymphadenopathy. Lungs clear. Heart size normal. No pleural effusion.",
+    "impression_text": "Bilateral hilar lymphadenopathy. Consider sarcoidosis or lymphoma.",
+    "structured_findings": [
+      {"label": "lymphadenopathy", "confidence": 0.9, "location": "bilateral hila"},
+      {"label": "normal_lungs", "confidence": 0.85, "location": "bilateral"},
+      {"label": "normal_heart_size", "confidence": 0.9, "location": "mediastinum"}
+    ]
+  },
+  {
+    "case_id": "case_008",
+    "findings_text": "Diffuse bilateral opacities with Kerley B lines. Heart size enlarged. Bilateral pleural effusions.",
+    "impression_text": "Pulmonary edema with cardiomegaly. Consistent with congestive heart failure.",
+    "structured_findings": [
+      {"label": "opacity", "confidence": 0.9, "location": "bilateral"},
+      {"label": "kerley_b_lines", "confidence": 0.85, "location": "bilateral"},
+      {"label": "cardiomegaly", "confidence": 0.9, "location": "mediastinum"},
+      {"label": "pleural_effusion", "confidence": 0.8, "location": "bilateral"}
+    ]
+  },
+  {
+    "case_id": "case_009",
+    "findings_text": "Right lower lobe opacity with air-fluid level. Left lung clear. Heart size normal.",
+    "impression_text": "Right lower lobe lung abscess. Recommend antibiotics and drainage.",
+    "structured_findings": [
+      {"label": "opacity", "confidence": 0.9, "location": "right lower lobe"},
+      {"label": "air_fluid_level", "confidence": 0.85, "location": "right lower lobe"},
+      {"label": "normal_heart_size", "confidence": 0.9, "location": "mediastinum"}
+    ]
+  },
+  {
+    "case_id": "case_010",
+    "findings_text": "Bilateral upper lobe opacities with volume loss. Heart size normal. No pleural effusion.",
+    "impression_text": "Bilateral upper lobe atelectasis. Consider post-surgical or post-inflammatory changes.",
+    "structured_findings": [
+      {"label": "opacity", "confidence": 0.8, "location": "bilateral upper lobes"},
+      {"label": "volume_loss", "confidence": 0.75, "location": "bilateral upper lobes"},
+      {"label": "normal_heart_size", "confidence": 0.9, "location": "mediastinum"}
+    ]
+  }
+]
+
