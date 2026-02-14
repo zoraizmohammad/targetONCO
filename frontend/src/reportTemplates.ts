@@ -53,7 +53,7 @@ const MCMICRO_STAGES: Omit<ReportStage, "images">[] = [
   {
     id: "probmap",
     stageNumber: 3,
-    title: "Probability Maps",
+    title: "Probability Maps (Single Core)",
     description:
       "UnMicst generates nuclei and contour probability maps from the DNA channel, predicting where cell boundaries lie at each pixel.",
   },
