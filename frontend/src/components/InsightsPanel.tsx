@@ -42,7 +42,7 @@ export default function InsightsPanel({ artifacts, pipeline, report }: Props) {
             d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5"
           />
         </svg>
-        <span className="text-xs font-medium text-gray-300">
+        <span className="text-xs font-medium text-fg-1">
           Insights Dashboard
         </span>
         <span className={`text-[10px] ml-auto ${pipeline.color} opacity-60`}>
@@ -59,7 +59,7 @@ export default function InsightsPanel({ artifacts, pipeline, report }: Props) {
             className={`px-4 py-2 text-xs font-medium transition-colors relative ${
               activeTab === tab.key
                 ? "text-accent"
-                : "text-gray-500 hover:text-gray-300"
+                : "text-fg-muted hover:text-fg-1"
             }`}
           >
             {tab.label}
@@ -68,7 +68,7 @@ export default function InsightsPanel({ artifacts, pipeline, report }: Props) {
                 className={`ml-1.5 px-1.5 py-0.5 rounded-full text-[10px] ${
                   activeTab === tab.key
                     ? "bg-accent/15 text-accent"
-                    : "bg-surface-3 text-gray-500"
+                    : "bg-surface-3 text-fg-muted"
                 }`}
               >
                 {tab.count}
@@ -108,7 +108,7 @@ export default function InsightsPanel({ artifacts, pipeline, report }: Props) {
             alt="Expanded plot"
             className="max-w-full max-h-full object-contain rounded-lg shadow-2xl"
           />
-          <button className="absolute top-6 right-6 text-gray-400 hover:text-white text-2xl">
+          <button className="absolute top-6 right-6 text-fg-2 hover:text-fg text-2xl">
             &times;
           </button>
         </div>
@@ -143,12 +143,12 @@ function PipelineTab({
         <h3 className={`text-sm font-semibold mb-1 ${pipeline.color}`}>
           {pipeline.label}
         </h3>
-        <p className="text-xs text-gray-500 leading-relaxed">
+        <p className="text-xs text-fg-2 leading-relaxed">
           {pipeline.description}
         </p>
-        <div className="mt-3 flex items-center gap-1 text-[10px] text-gray-600">
+        <div className="mt-3 flex items-center gap-1 text-[10px] text-fg-muted">
           <span>Input:</span>
-          <code className="bg-surface-2 px-1.5 py-0.5 rounded text-gray-400">
+          <code className="bg-surface-2 px-1.5 py-0.5 rounded text-fg-2">
             {pipeline.inputLabel}
           </code>
           <span className="ml-1">({pipeline.acceptedFiles})</span>
@@ -157,7 +157,7 @@ function PipelineTab({
 
       {/* Pipeline stages */}
       <div>
-        <h4 className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-3">
+        <h4 className="text-xs font-medium text-fg-2 uppercase tracking-wider mb-3">
           Pipeline Stages
         </h4>
         <div className="space-y-0">
@@ -176,13 +176,13 @@ function PipelineTab({
                         ? "bg-accent border-accent"
                         : isCurrent
                           ? "bg-transparent border-accent status-pulse"
-                          : "bg-transparent border-gray-600"
+                          : "bg-transparent border-fg-muted"
                     }`}
                   />
                   {i < pipeline.stages.length - 1 && (
                     <div
                       className={`w-px flex-1 min-h-[24px] ${
-                        isComplete ? "bg-accent/40" : "bg-gray-700"
+                        isComplete ? "bg-accent/40" : "bg-border"
                       }`}
                     />
                   )}
@@ -195,8 +195,8 @@ function PipelineTab({
                       isComplete
                         ? "text-accent"
                         : isCurrent
-                          ? "text-gray-200 font-medium"
-                          : "text-gray-600"
+                          ? "text-fg font-medium"
+                          : "text-fg-muted"
                     }`}
                   >
                     {stage}
@@ -252,9 +252,9 @@ function VisualizationsTab({
             className="w-full h-auto"
           />
           {img.label && (
-            <div className="px-3 py-2 text-xs text-gray-500 border-t border-border flex items-center justify-between">
+            <div className="px-3 py-2 text-xs text-fg-muted border-t border-border flex items-center justify-between">
               <span>{img.label}</span>
-              <span className="text-gray-600 opacity-0 group-hover:opacity-100 transition-opacity">
+              <span className="text-fg-muted opacity-0 group-hover:opacity-100 transition-opacity">
                 Click to expand
               </span>
             </div>
@@ -293,7 +293,7 @@ function DataTab({ tables }: { tables: Artifact[] }) {
               className="rounded-lg border border-border overflow-x-auto"
             >
               {t.label && (
-                <div className="px-3 py-2 text-xs text-gray-400 bg-surface-1 border-b border-border font-medium">
+                <div className="px-3 py-2 text-xs text-fg-2 bg-surface-1 border-b border-border font-medium">
                   {t.label}
                 </div>
               )}
@@ -303,7 +303,7 @@ function DataTab({ tables }: { tables: Artifact[] }) {
                     {parsed.headers.map((h, i) => (
                       <th
                         key={i}
-                        className="text-left px-3 py-2 text-gray-400 font-medium border-b border-border"
+                        className="text-left px-3 py-2 text-fg-2 font-medium border-b border-border"
                       >
                         {h}
                       </th>
@@ -317,7 +317,7 @@ function DataTab({ tables }: { tables: Artifact[] }) {
                       className="border-b border-border last:border-0 hover:bg-surface-1 transition-colors"
                     >
                       {row.map((cell, ci) => (
-                        <td key={ci} className="px-3 py-1.5 text-gray-400">
+                        <td key={ci} className="px-3 py-1.5 text-fg-2">
                           {cell}
                         </td>
                       ))}
@@ -334,7 +334,7 @@ function DataTab({ tables }: { tables: Artifact[] }) {
             key={t.id}
             className="rounded-lg border border-border p-3 bg-surface-1"
           >
-            <pre className="text-xs text-gray-400 whitespace-pre-wrap font-mono">
+            <pre className="text-xs text-fg-2 whitespace-pre-wrap font-mono">
               {t.data}
             </pre>
           </div>
@@ -363,7 +363,7 @@ function FilesTab({ files }: { files: Artifact[] }) {
           className="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-surface-1 transition-colors"
         >
           <svg
-            className="w-4 h-4 text-gray-500 shrink-0"
+            className="w-4 h-4 text-fg-muted shrink-0"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -376,9 +376,9 @@ function FilesTab({ files }: { files: Artifact[] }) {
             />
           </svg>
           <div className="min-w-0">
-            <p className="text-xs text-gray-300 truncate font-mono">{f.data}</p>
+            <p className="text-xs text-fg-1 truncate font-mono">{f.data}</p>
             {f.label && (
-              <p className="text-[11px] text-gray-600 truncate">{f.label}</p>
+              <p className="text-[11px] text-fg-muted truncate">{f.label}</p>
             )}
           </div>
         </div>
@@ -406,7 +406,7 @@ function EmptyState({
   return (
     <div className="flex flex-col items-center justify-center h-full text-center gap-3 opacity-40">
       <svg
-        className="w-10 h-10 text-gray-600"
+        className="w-10 h-10 text-fg-muted"
         fill="none"
         viewBox="0 0 24 24"
         stroke="currentColor"
@@ -418,7 +418,7 @@ function EmptyState({
           d={iconPaths[icon]}
         />
       </svg>
-      <p className="text-xs text-gray-600 max-w-[240px]">{text}</p>
+      <p className="text-xs text-fg-muted max-w-[240px]">{text}</p>
     </div>
   );
 }

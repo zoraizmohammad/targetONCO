@@ -88,7 +88,7 @@ export default function ChatPanel({ messages, status, onSend, pipeline }: Props)
             d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"
           />
         </svg>
-        <span className="text-xs font-medium text-gray-300">Agent Chat</span>
+        <span className="text-xs font-medium text-fg-1">Agent Chat</span>
         <span className={`text-[10px] ml-auto ${pipeline.color} opacity-60`}>
           {pipeline.label}
         </span>
@@ -102,11 +102,11 @@ export default function ChatPanel({ messages, status, onSend, pipeline }: Props)
             <div className="flex items-center gap-1.5 flex-wrap justify-center px-4">
               {pipeline.stages.map((stage, i) => (
                 <span key={stage} className="flex items-center gap-1.5">
-                  <span className="text-[10px] text-gray-500 bg-surface-2 px-2 py-0.5 rounded-full border border-border">
+                  <span className="text-[10px] text-fg-muted bg-surface-2 px-2 py-0.5 rounded-full border border-border">
                     {stage}
                   </span>
                   {i < pipeline.stages.length - 1 && (
-                    <svg className="w-3 h-3 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <svg className="w-3 h-3 text-fg-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
                     </svg>
                   )}
@@ -114,9 +114,9 @@ export default function ChatPanel({ messages, status, onSend, pipeline }: Props)
               ))}
             </div>
             <div>
-              <p className="text-sm text-gray-400">{hints.empty}</p>
-              <p className="text-xs text-gray-600 mt-2">
-                Accepted: <code className="text-gray-500">{pipeline.acceptedFiles}</code>
+              <p className="text-sm text-fg-2">{hints.empty}</p>
+              <p className="text-xs text-fg-muted mt-2">
+                Accepted: <code className="text-fg-muted">{pipeline.acceptedFiles}</code>
               </p>
             </div>
           </div>
@@ -128,7 +128,7 @@ export default function ChatPanel({ messages, status, onSend, pipeline }: Props)
 
         {/* Streaming indicator */}
         {busy && (
-          <div className="flex items-center gap-2 text-xs text-gray-500 pl-1">
+          <div className="flex items-center gap-2 text-xs text-fg-muted pl-1">
             <span className="flex gap-1">
               <span className="w-1.5 h-1.5 rounded-full bg-accent status-pulse" />
               <span
@@ -161,12 +161,12 @@ export default function ChatPanel({ messages, status, onSend, pipeline }: Props)
             placeholder={busy ? "Pipeline is running..." : hints.placeholder}
             disabled={busy}
             rows={1}
-            className="flex-1 bg-transparent text-sm text-gray-200 placeholder:text-gray-600 px-3 py-2.5 resize-none outline-none disabled:opacity-40"
+            className="flex-1 bg-transparent text-sm text-fg placeholder:text-fg-muted px-3 py-2.5 resize-none outline-none disabled:opacity-40"
           />
           <button
             type="submit"
             disabled={busy || !input.trim()}
-            className="px-3 py-2 text-accent hover:text-accent-glow disabled:text-gray-600 transition-colors"
+            className="px-3 py-2 text-accent hover:text-accent-glow disabled:text-fg-muted transition-colors"
           >
             <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
               <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z" />
@@ -187,8 +187,8 @@ function MessageBubble({ message }: { message: Message }) {
       <div
         className={`max-w-[85%] rounded-lg px-3 py-2 text-sm leading-relaxed ${
           isUser
-            ? "bg-accent/10 text-gray-200 border border-accent/20"
-            : "bg-surface-1 text-gray-300 border border-border"
+            ? "bg-accent/10 text-fg border border-accent/20"
+            : "bg-surface-1 text-fg-1 border border-border"
         }`}
       >
         {isUser ? (

@@ -4,6 +4,7 @@ import TerminalPanel from "./components/TerminalPanel";
 import InsightsPanel from "./components/InsightsPanel";
 import PipelineSelector from "./components/PipelineSelector";
 import { useAgentSocket } from "./hooks/useAgentSocket";
+import { useTheme } from "./hooks/useTheme";
 import { PIPELINES } from "./types";
 
 export default function App() {
@@ -19,6 +20,7 @@ export default function App() {
     selectPipeline,
   } = useAgentSocket();
 
+  const { theme, toggleTheme } = useTheme();
   const pipelineConfig = PIPELINES.find((p) => p.id === activePipeline)!;
 
   /* ── Resizable left column ──────────────────────────── */
@@ -83,7 +85,7 @@ export default function App() {
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-2">
             <div className="w-2 h-2 rounded-full bg-accent status-pulse" />
-            <h1 className="text-sm font-semibold tracking-wide text-gray-100">
+            <h1 className="text-sm font-semibold tracking-wide text-fg">
               target<span className="text-accent">ONCO</span>
             </h1>
           </div>
@@ -96,11 +98,29 @@ export default function App() {
           />
         </div>
 
-        <div className="flex items-center gap-4 text-xs text-gray-500">
+        <div className="flex items-center gap-4 text-xs text-fg-muted">
           <StatusBadge status={status} />
+
+          {/* Theme toggle */}
+          <button
+            onClick={toggleTheme}
+            title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            className="p-1.5 rounded bg-surface-2 hover:bg-surface-3 text-fg-2 hover:text-fg transition-colors border border-border"
+          >
+            {theme === "dark" ? (
+              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+              </svg>
+            ) : (
+              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+              </svg>
+            )}
+          </button>
+
           <button
             onClick={resetSession}
-            className="px-2 py-1 rounded bg-surface-2 hover:bg-surface-3 text-gray-400 hover:text-gray-200 transition-colors border border-border"
+            className="px-2 py-1 rounded bg-surface-2 hover:bg-surface-3 text-fg-2 hover:text-fg transition-colors border border-border"
           >
             New session
           </button>
@@ -133,7 +153,7 @@ export default function App() {
 
           {/* Terminal panel (bottom-left) */}
           <div className="flex-1 overflow-hidden min-h-0">
-            <TerminalPanel lines={terminalLines} status={status} />
+            <TerminalPanel lines={terminalLines} status={status} theme={theme} />
           </div>
         </div>
 
@@ -156,7 +176,7 @@ export default function App() {
 /* ── Tiny status badge ────────────────────────────────── */
 function StatusBadge({ status }: { status: string }) {
   const map: Record<string, { color: string; label: string }> = {
-    idle: { color: "bg-gray-500", label: "Idle" },
+    idle: { color: "bg-fg-muted", label: "Idle" },
     thinking: { color: "bg-yellow-400", label: "Thinking..." },
     executing: { color: "bg-blue-400", label: "Executing..." },
     done: { color: "bg-green-400", label: "Done" },
@@ -170,7 +190,7 @@ function StatusBadge({ status }: { status: string }) {
           status === "thinking" || status === "executing" ? "status-pulse" : ""
         }`}
       />
-      <span className="text-gray-400">{s.label}</span>
+      <span className="text-fg-2">{s.label}</span>
     </span>
   );
 }
