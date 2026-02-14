@@ -233,12 +233,12 @@ def stitch_and_register_tiles_ashlar(
             "ashlar"
         ]
     else:  # apptainer or singularity
-        cmd = [
+    cmd = [
             container_cmd, "exec",
-            "--bind", f"{common_parent}:/data",
-            singularity_image,
-            "ashlar"
-        ]
+        "--bind", f"{common_parent}:/data",
+        singularity_image,
+        "ashlar"
+    ]
     
     # Add input files (with /data prefix)
     for f_rel in input_rel:

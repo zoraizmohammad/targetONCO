@@ -182,16 +182,16 @@ def dearray_tma(
     else:  # apptainer or singularity
         cmd = [
             container_cmd, "exec",
-            "--nv",  # Enable GPU support
-            "--bind", f"{common_parent}:/data",
-            singularity_image,
-            "python", "/app/UNetCoreograph.py",
-            "--imagePath", f"/data/{input_rel}",
-            "--outputPath", f"/data/{output_rel}/",
-            "--downsampleFactor", str(downsample_factor),
-            "--channel", str(channel),
-            "--buffer", str(buffer),
-        ]
+        "--nv",  # Enable GPU support
+        "--bind", f"{common_parent}:/data",
+        singularity_image,
+        "python", "/app/UNetCoreograph.py",
+        "--imagePath", f"/data/{input_rel}",
+        "--outputPath", f"/data/{output_rel}/",
+        "--downsampleFactor", str(downsample_factor),
+        "--channel", str(channel),
+        "--buffer", str(buffer),
+    ]
 
     # Add output channel specification
     if output_channels == "-1":

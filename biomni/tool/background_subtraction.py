@@ -175,18 +175,18 @@ def subtract_background(
             "--chunk-size", str(chunk_size)
         ]
     else:  # apptainer or singularity
-        cmd = [
+    cmd = [
             container_cmd, "exec",
-            "--bind", f"{common_parent}:/data",
-            singularity_image,
-            "python", "/background_subtraction/background_sub.py",
-            "-r", f"/data/{input_rel}",
-            "-o", f"/data/{output_rel}",
-            "-m", f"/data/{markers_rel}",
-            "-mo", f"/data/{output_markers_rel}",
-            "--tile-size", str(tile_size),
-            "--chunk-size", str(chunk_size)
-        ]
+        "--bind", f"{common_parent}:/data",
+        singularity_image,
+        "python", "/background_subtraction/background_sub.py",
+        "-r", f"/data/{input_rel}",
+        "-o", f"/data/{output_rel}",
+        "-m", f"/data/{markers_rel}",
+        "-mo", f"/data/{output_markers_rel}",
+        "--tile-size", str(tile_size),
+        "--chunk-size", str(chunk_size)
+    ]
 
     # Add optional pixel size
     if pixel_size is not None:

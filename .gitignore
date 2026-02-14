@@ -3,35 +3,20 @@ __pycache__/
 *.py[cod]
 *$py.class
 *.so
+*.egg-info/
+*.egg
 .Python
 build/
-develop-eggs/
 dist/
-downloads/
+develop-eggs/
 eggs/
 .eggs/
-lib/
-lib64/
-parts/
 sdist/
-var/
 wheels/
-*.egg-info/
 .installed.cfg
-*.egg
 
 # Data and logs
 data/
-agent_logs/
-*.log
-
-# Tools folder (excluded from this repo)
-biomni/tool/
-
-# Other biomni components (excluded from this repo)
-biomni/model/
-biomni/skills/
-biomni/utils.py
 
 # IDE
 .vscode/
@@ -46,21 +31,9 @@ Thumbs.db
 
 # Environment
 .env
-*.env
 
 # Node
 node_modules/
 
 # Jupyter
 .ipynb_checkpoints/
-
-#Frontend testing
-frontend/
-frontend-build/
-frontend-dist/
-**/frontend/
-**/frontend-build/
-**/frontend-dist/
-*.frontend.*
-*.frontend
-
