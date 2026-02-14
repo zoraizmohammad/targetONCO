@@ -50,3 +50,14 @@ Thumbs.db
 
 # Jupyter
 .ipynb_checkpoints/
+
+#Frontend testing
+frontend/
+frontend-build/
+frontend-dist/
+**/frontend/
+**/frontend-build/
+**/frontend-dist/
+*.frontend.*
+*.frontend
+
