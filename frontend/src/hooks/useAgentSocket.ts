@@ -4,10 +4,10 @@ import type {
   Artifact,
   Message,
   PipelineId,
-  Report,
-  ReportSection,
   ServerEvent,
 } from "../types";
+import type { PipelineReport, ReportStage } from "../reportTemplates";
+import { MCMICRO_STAGE_TEMPLATES, STAGE_MATCHERS } from "../reportTemplates";
 
 const WS_URL =
   (window.location.protocol === "https:" ? "wss://" : "ws://") +
@@ -16,6 +16,17 @@ const WS_URL =
 
 let _msgId = 0;
 const nextId = () => String(++_msgId);
+
+/**
+ * Given a label string, find the best matching stage ID.
+ */
+function matchStage(label: string): string | null {
+  const lower = label.toLowerCase();
+  for (const [stageId, keywords] of Object.entries(STAGE_MATCHERS)) {
+    if (keywords.some((kw) => lower.includes(kw))) return stageId;
+  }
+  return null;
+}
 
 export function useAgentSocket() {
   const wsRef = useRef<WebSocket | null>(null);
@@ -26,7 +37,7 @@ export function useAgentSocket() {
   const [artifacts, setArtifacts] = useState<Artifact[]>([]);
   const [status, setStatus] = useState<AgentStatus>("idle");
   const [activePipeline, setActivePipeline] = useState<PipelineId>("mcmicro");
-  const [report, setReport] = useState<Report | null>(null);
+  const [liveReport, setLiveReport] = useState<PipelineReport | null>(null);
 
   // Buffer for accumulating streaming assistant text within one turn
   const assistantBuffer = useRef("");
@@ -123,26 +134,35 @@ export function useAgentSocket() {
         };
         setArtifacts((prev) => [...prev, artifact]);
 
-        // Accumulate images into the report automatically
+        // Auto-accumulate images into the live report by matching stage
         if (event.artifact_type === "image") {
-          setReport((prev) => {
+          setLiveReport((prev) => {
             if (!prev) return prev;
-            // Append to the latest section, or create one
-            const sections = [...prev.sections];
-            if (sections.length === 0) {
-              sections.push({
-                id: nextId(),
-                title: "Analysis Results",
-                content: "",
-                images: [artifact],
-                timestamp: Date.now(),
-              });
-            } else {
-              const last = { ...sections[sections.length - 1] };
-              last.images = [...last.images, artifact];
-              sections[sections.length - 1] = last;
+            const stageId = matchStage(event.label ?? "");
+            const stages = prev.stages.map((s) => {
+              if (stageId && s.id === stageId) {
+                return {
+                  ...s,
+                  images: [
+                    ...s.images,
+                    { src: event.data, caption: event.label ?? "Pipeline output" },
+                  ],
+                };
+              }
+              return s;
+            });
+
+            // If no stage matched, append to the last stage
+            if (!stageId && stages.length > 0) {
+              const last = { ...stages[stages.length - 1] };
+              last.images = [
+                ...last.images,
+                { src: event.data, caption: event.label ?? "Pipeline output" },
+              ];
+              stages[stages.length - 1] = last;
             }
-            return { ...prev, sections };
+
+            return { ...prev, stages };
           });
         }
         break;
@@ -153,12 +173,12 @@ export function useAgentSocket() {
           assistantBuffer.current = "";
           currentAssistantId.current = null;
 
-          // When done, update report summary from last assistant message
+          // When done, update live report summary from last assistant message
           if (event.status === "done") {
             setMessages((msgs) => {
               const lastAssistant = [...msgs].reverse().find((m) => m.role === "assistant");
               if (lastAssistant) {
-                setReport((prev) => {
+                setLiveReport((prev) => {
                   if (!prev) return prev;
                   return { ...prev, summary: lastAssistant.content };
                 });
@@ -202,7 +222,7 @@ export function useAgentSocket() {
     setMessages([]);
     setTerminalLines([]);
     setArtifacts([]);
-    setReport(null);
+    setLiveReport(null);
     assistantBuffer.current = "";
     currentAssistantId.current = null;
     setStatus("idle");
@@ -212,26 +232,39 @@ export function useAgentSocket() {
     (id: PipelineId) => {
       if (id !== activePipeline) {
         setActivePipeline(id);
-        // Initialize a fresh report for this pipeline
-        setReport({
-          pipeline: id,
-          sections: [],
-          summary: "",
-          generatedAt: Date.now(),
-        });
+        // Initialize a fresh live report with empty stage templates
+        initLiveReport(id);
       }
     },
     [activePipeline],
   );
 
-  // Initialize report on mount
-  useEffect(() => {
-    setReport({
-      pipeline: activePipeline,
-      sections: [],
+  /** Build an empty live report from stage templates */
+  function initLiveReport(pipelineId: PipelineId) {
+    // Currently only MCMicro has templates; others get generic stages
+    const stageTemplates =
+      pipelineId === "mcmicro"
+        ? MCMICRO_STAGE_TEMPLATES
+        : [{ id: "results", stageNumber: 1, title: "Results", description: "Pipeline output" }];
+
+    const stages: ReportStage[] = stageTemplates.map((t) => ({
+      ...t,
+      images: [],
+    }));
+
+    setLiveReport({
+      id: `live-${pipelineId}-${Date.now()}`,
+      pipeline: pipelineId,
+      title: `Live — ${pipelineId.toUpperCase()} Run`,
+      timestamp: Date.now(),
       summary: "",
-      generatedAt: Date.now(),
+      stages,
     });
+  }
+
+  // Initialize live report on mount
+  useEffect(() => {
+    initLiveReport(activePipeline);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -241,7 +274,7 @@ export function useAgentSocket() {
     artifacts,
     status,
     activePipeline,
-    report,
+    liveReport,
     sendChat,
     resetSession,
     selectPipeline,
