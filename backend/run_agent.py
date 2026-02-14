@@ -67,8 +67,8 @@ API Configuration:
     parser.add_argument(
         "--output-dir", "-o",
         type=str,
-        default="data/logs",
-        help="Directory to save logs (default: data/logs)",
+        default="biomni/data/logs",
+        help="Directory to save logs (default: biomni/data/logs)",
     )
     
     parser.add_argument(
@@ -226,6 +226,10 @@ API Configuration:
     if args.commercial:
         cmd.append("--commercial")
     
+    # Set the correct data path (biomni/data under backend dir)
+    data_path = str(BACKEND_DIR / "biomni" / "data")
+    cmd.extend(["--path", data_path])
+
     # Add the prompt
     cmd.append(prompt)
     

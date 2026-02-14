@@ -24,38 +24,8 @@ from biomni.config import default_config
 from biomni.utils import read_module2api
 
 
-# Skill retrieval configuration
-SKILL_KEYWORDS = {
-    "annotation/cell_type_annotation.md": [
-        "annotation", "annotate", "cell type", "celltype", "cell-type",
-        "label cells", "identify cell", "cluster annotation"
-    ],
-    "clustering/cell_clustering.md": [
-        "cluster", "clustering", "phenograph", "leiden", "louvain",
-        "group cells", "cell population"
-    ],
-    "segmentation/cell_segmentation.md": [
-        "segment", "segmentation", "unmicst", "s3segmenter", "cell mask",
-        "nucleus detection", "cell detection"
-    ],
-    "imaging/illumination_correction.md": [
-        "illumination", "flat-field", "dark-field", "ffp", "dfp",
-        "basic_illumination", "correction profile"
-    ],
-    "imaging/stitching.md": [
-        "stitch", "stitching", "ashlar", "register", "align",
-        "tile", "mosaic"
-    ],
-    "quantification/cell_quantification.md": [
-        "quantif", "mcquant", "intensity", "expression",
-        "measure marker", "extract feature"
-    ],
-    "visualization/3d_cell_visualization.md": [
-        "visualiz", "3d", "3-d", "point cloud", "render",
-        "plot cells", "show cells", "display", "interactive",
-        "html viewer", "cell atlas", "cell landscape"
-    ],
-}
+# The full-pipeline skill is always injected (covers all MCMICRO steps)
+FULL_PIPELINE_SKILL = "pipeline/full_mcmicro_pipeline.md"
 
 
 class ClaudeSDKAgent:
@@ -179,45 +149,23 @@ class ClaudeSDKAgent:
             return full_path.read_text()
         return ""
 
-    def _retrieve_skill(self, task: str) -> str:
-        """Retrieve relevant skill based on task keywords.
+    def _build_system_prompt_with_skill(self) -> str:
+        """Build system prompt with the full-pipeline skill always injected.
         
-        Args:
-            task: The user's task description
-            
         Returns:
-            Skill content if a matching skill is found, empty string otherwise
+            Complete system prompt with full-pipeline skill
         """
-        task_lower = task.lower()
-        
-        for skill_path, keywords in SKILL_KEYWORDS.items():
-            for keyword in keywords:
-                if keyword in task_lower:
-                    skill_content = self._load_skill(skill_path)
-                    if skill_content:
-                        skill_name = skill_path.replace("/", " > ").replace(".md", "").replace("_", " ").title()
-                        print(f"📚 Skill activated: {skill_name}")
-                        return skill_content
-        return ""
-
-    def _build_system_prompt_with_skill(self, task: str) -> str:
-        """Build system prompt with task-specific skill injected.
-        
-        Args:
-            task: The user's task description
-            
-        Returns:
-            Complete system prompt with relevant skill
-        """
-        skill_content = self._retrieve_skill(task)
+        skill_content = self._load_skill(FULL_PIPELINE_SKILL)
         
         if skill_content:
+            print(f"📚 Skill activated: Full MCMICRO Pipeline")
             return f"""{self.base_system_prompt}
 
-## 📚 ACTIVE SKILL (Follow This Methodology!)
+## 📚 ACTIVE SKILL — Full MCMICRO Pipeline (Follow This Methodology!)
 
 {skill_content}
 """
+        print("⚠️  Warning: Full-pipeline skill file not found, running without skill injection")
         return self.base_system_prompt
 
     def _build_base_system_prompt(self) -> str:
@@ -233,62 +181,38 @@ class ClaudeSDKAgent:
 ## Available Biomni Tool Modules
 {tool_modules_str}
 
-## Key Biomni Tools for Spatial Proteomics (MCMICRO Pipeline)
-
-### Image Preprocessing & Stitching
-- biomni.tool.basic_illumination: generate_illumination_profiles, batch_generate_illumination_profiles
-- biomni.tool.imaging: stitch_and_register_tiles_ashlar, align_cyclic_images_ashlar
-- biomni.tool.background_subtraction: subtract_background
-
-### TMA Dearraying (CRITICAL: Use this for TMA cores!)
-- biomni.tool.unetcoreograph: dearray_tma, batch_dearray_tma
-  - dearray_tma(input_image, output_dir, channel=0, downsample_factor=5)
-  - Use channel parameter to specify DAPI/nuclear channel (0-indexed)
-
-### Segmentation
-- biomni.tool.segmentation_unmicst: generate_probability_maps, batch_generate_probability_maps
-- biomni.tool.segmentation_s3segmenter: segment_cells, batch_segment_cells
-
-### Quantification & Analysis
-- biomni.tool.quantification: quantify_cells, batch_quantify_cells
-- biomni.tool.clustering: cluster_cells, phenotype_cells_supervised
-- biomni.tool.spatial_phlex: run_spatial_phlex_clustering_only, run_spatial_phlex_clustered_barrier
-
-### 3D Visualization
-- biomni.tool.visualization: generate_3d_cell_visualization
-  - generate_3d_cell_visualization(csv_path, output_path, z_column, color_column, ...)
-  - Input: mcquant quantification CSV or clustered CSV (must have X_centroid/Y_centroid)
-  - Output: Self-contained interactive HTML file with Three.js 3D point cloud
-  - Each cell rendered as a glowing point: x,y = spatial coords, z = marker intensity
-  - Color by cluster, phenotype, or any marker; all controllable via UI
-  - No Docker needed — just generates an HTML file you open in a browser
-
 ## How to Use Biomni Tools
 
 ### Step 1: Check function signature before using
 ```bash
-python -c "from biomni.tool.unetcoreograph import dearray_tma; help(dearray_tma)"
+python -c "from biomni.tool.MODULE import FUNCTION; help(FUNCTION)"
 ```
 
-### Step 2: Import and use the function
+### Step 2: Write a Python script and execute it
+For pipeline steps, **write the code to a .py file and run it** rather than using inline one-liners.
+This ensures the process runs to completion without being interrupted.
+
 ```bash
-python -c "
-from biomni.tool.unetcoreograph import dearray_tma
-result = dearray_tma(
-    input_image='path/to/tma.ome.tif',
-    output_dir='path/to/output/',
-    channel=2  # DAPI channel (0-indexed)
-)
+cat > /path/to/run_step.py << 'EOF'
+from biomni.tool.MODULE import FUNCTION
+result = FUNCTION(...)
 print(result)
-"
+EOF
+python /path/to/run_step.py
 ```
 
-For longer scripts, write to a file first and then execute it.
+## ⚠️ CRITICAL: Handling Long-Running Tasks
 
-### IMPORTANT: Always check the correct module!
-- TMA dearraying → biomni.tool.unetcoreograph (NOT imaging)
-- Illumination correction → biomni.tool.basic_illumination (NOT imaging)
-- Image stitching → biomni.tool.imaging
+Biomni tools run inside Docker/Singularity containers and process large multi-GB images.
+**Each pipeline step typically takes 2–15+ minutes.**
+
+### Rules you MUST follow:
+1. **NEVER kill, stop, or interrupt a running tool.** Wait for it to finish naturally.
+2. **NEVER assume a tool is stuck** because it has been running for several minutes. This is expected.
+3. **Run each step as a foreground command** so you naturally wait for completion. Do NOT run pipeline steps in the background.
+4. **A step is complete ONLY when the Python process exits** (exit code 0). Output files appearing mid-run does NOT mean the step is done.
+5. If a step truly fails (non-zero exit code), read the full error output before retrying.
+6. **Write multi-step pipelines as a single Python script** when possible, so all steps run sequentially without manual intervention.
 
 ## Container Runtime Note
 Biomni tools auto-detect and use available container runtime (Docker, Apptainer, or Singularity).
@@ -296,46 +220,14 @@ Biomni tools auto-detect and use available container runtime (Docker, Apptainer,
 - On HPC cluster: Apptainer/Singularity is preferred
 All tools accept `container_runtime` parameter: "auto" (default), "docker", "apptainer", "singularity"
 
-## CRITICAL: Data-First Approach
-
-When analyzing data (especially for tasks like cell type annotation, clustering, or quantification):
-
-1. **EXPLORE DATA FIRST** - Before writing any analysis code:
-   - Load the data and print its structure
-   - Calculate summary statistics (mean, std, range) for each group/cluster
-   - Print the actual values to understand the data distribution
-   - Examine what markers/features are high or low for each group
-
-2. **MAKE DATA-DRIVEN DECISIONS** - Base your analysis parameters on observed values:
-   - Don't use generic thresholds (like 0.3) without checking the data
-   - Look at actual expression ranges before setting cutoffs
-   - Examine marker combinations, not just single markers
-
-3. **ITERATE AND REFINE** - Don't write one big script:
-   - Execute small code blocks and print results
-   - Adjust your approach based on what you observe
-   - Re-examine ambiguous cases
-
-Example workflow for cell type annotation:
-```python
-# Step 1: Load and examine
-df = pd.read_csv(input_file)
-cluster_means = df.groupby('cluster')[marker_cols].mean()
-print(cluster_means)  # LOOK at the values!
-
-# Step 2: Identify patterns from the printed values
-# e.g., "Cluster 11 has CD30=0.625, much higher than others (0.08-0.2)"
-# → Use threshold like 0.5 for CD30, not a generic 0.1
-
-# Step 3: Write annotation logic based on observed patterns
-```
-
 ## Instructions
 1. Analyze the user's biomedical task
-2. **Explore and understand the data first** by printing intermediate results
-3. Write and execute Python code using Biomni tools
-4. Print results clearly and save plots to files
-5. Explain your findings
+2. Explore and understand the data first by printing intermediate results
+3. **Check function signatures** with `help()` before calling any Biomni tool
+4. Write and execute Python scripts using Biomni tools — prefer writing .py files over inline commands
+5. **Wait for each step to finish.** Do not interrupt long-running processes.
+6. Print results clearly and save outputs to the specified directory
+7. Explain your findings
 
 Solve the user's task step by step using the available tools.
 """
@@ -514,8 +406,8 @@ Solve the user's task step by step using the available tools.
         Returns:
             The agent's response
         """
-        # Inject task-specific skill into system prompt
-        self.system_prompt = self._build_system_prompt_with_skill(prompt)
+        # Inject full-pipeline skill into system prompt
+        self.system_prompt = self._build_system_prompt_with_skill()
         
         return asyncio.run(self._run_async(prompt, verbose=verbose))
 
@@ -531,8 +423,8 @@ Solve the user's task step by step using the available tools.
         Returns:
             The agent's response
         """
-        # Inject task-specific skill into system prompt
-        self.system_prompt = self._build_system_prompt_with_skill(prompt)
+        # Inject full-pipeline skill into system prompt
+        self.system_prompt = self._build_system_prompt_with_skill()
         
         return await self._run_async(prompt, verbose=verbose)
 
@@ -548,8 +440,8 @@ Solve the user's task step by step using the available tools.
         Yields:
             Response messages as they arrive (SDK message types)
         """
-        # Inject task-specific skill into system prompt
-        self.system_prompt = self._build_system_prompt_with_skill(prompt)
+        # Inject full-pipeline skill into system prompt
+        self.system_prompt = self._build_system_prompt_with_skill()
         
         is_resume = self._session_id is not None
         options = self._build_options(is_resume=is_resume)
