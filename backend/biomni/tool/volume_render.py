@@ -349,14 +349,14 @@ def generate_interactive_volume_render(
     channels: dict | None = None,
     n_slices: int = 32,
     downsample: int = 8,
-    brightness: float = 1.5,
+    brightness: float = 1.0,
     title: str = "Target-ONCO Volume Render",
 ) -> str:
     """Generate an interactive 3D volume render as a self-contained HTML file.
 
     Creates a pseudo-volume from a 2D multiplexed image, encodes slices as
-    base64 PNG textures, and renders them in an interactive Three.js viewer
-    with additive blending, auto-rotation, and real-time controls.
+    base64 JPEG textures, and renders them in an interactive Three.js viewer
+    with Scientific (normal) / Cinematic (additive) blending modes.
 
     Parameters
     ----------
@@ -373,7 +373,7 @@ def generate_interactive_volume_render(
         Spatial downsample factor. Use higher values for smaller HTML files.
         Default: 8
     brightness : float, optional
-        Per-slice brightness multiplier. Default: 1.5
+        Per-slice brightness multiplier. Default: 1.0
     title : str, optional
         Display title. Default: "Target-ONCO Volume Render"
 
@@ -481,7 +481,8 @@ def generate_interactive_volume_render(
             rgb[:, :, 1] += intensity * g
             rgb[:, :, 2] += intensity * b
 
-        rgb_clip = np.clip(rgb, 0, 1).astype(np.float32)
+        # Gamma compress: tames highlights, preserves structure detail
+        rgb_clip = np.power(np.clip(rgb, 0, 1), 0.55).astype(np.float32)
 
         # Encode as JPEG (much smaller than PNG for gradient data)
         buf = io.BytesIO()
@@ -594,19 +595,25 @@ canvas{display:block}
 <div id="controls">
   <div class="ct">Volume Controls</div>
   <div class="cr"><label>Brightness</label>
-    <input type="range" id="br" min="0.2" max="3" step="0.05" value="1.0">
-    <span class="v" id="bv">1.0</span></div>
+    <input type="range" id="br" min="0.2" max="3" step="0.05" value="1.5">
+    <span class="v" id="bv">1.5</span></div>
   <div class="cr"><label>Opacity</label>
-    <input type="range" id="op" min="0.03" max="1" step="0.02" value="0.35">
-    <span class="v" id="ov">0.35</span></div>
+    <input type="range" id="op" min="0.03" max="1" step="0.02" value="0.5">
+    <span class="v" id="ov">0.50</span></div>
   <div class="cr"><label>Z Height</label>
     <input type="range" id="zs" min="0.2" max="4" step="0.1" value="1.0">
     <span class="v" id="zv">1.0</span></div>
   <div class="cr"><label>Auto Rotate</label>
     <input type="checkbox" id="ar" checked></div>
   <div class="cr"><label>Speed</label>
-    <input type="range" id="sp" min="0.1" max="5" step="0.1" value="1.5">
-    <span class="v" id="sv">1.5</span></div>
+    <input type="range" id="sp" min="0.1" max="5" step="0.1" value="0.8">
+    <span class="v" id="sv">0.8</span></div>
+  <div class="cr"><label>Blending</label>
+    <select id="bl" style="background:#181830;color:#ccc;
+      border:1px solid rgba(255,255,255,.1);border-radius:4px;padding:2px 6px;font-size:12px">
+      <option value="normal" selected>Scientific</option>
+      <option value="additive">Cinematic</option>
+    </select></div>
 </div>
 
 <div id="legend">
@@ -633,7 +640,7 @@ const W = __SLICE_W__, H = __SLICE_H__, N = __N_SLICES__;
 /* ── Scene ── */
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x080818);
-scene.fog = new THREE.FogExp2(0x080818, 0.0006);
+scene.fog = new THREE.FogExp2(0x080818, 0.0003);
 
 const camera = new THREE.PerspectiveCamera(50, innerWidth/innerHeight, 0.1, 5000);
 const renderer = new THREE.WebGLRenderer({antialias:true});
@@ -643,7 +650,7 @@ document.body.appendChild(renderer.domElement);
 
 const ctrl = new OrbitControls(camera, renderer.domElement);
 ctrl.autoRotate = true;
-ctrl.autoRotateSpeed = 1.5;
+ctrl.autoRotateSpeed = 0.8;
 ctrl.enableDamping = true;
 ctrl.dampingFactor = 0.05;
 ctrl.minDistance = 50;
@@ -654,7 +661,7 @@ const S = 300 / Math.max(W, H);
 const pW = W * S, pH = H * S;
 const baseZ = 150 / N;
 
-camera.position.set(pW*0.7, 130, pH*0.7);
+camera.position.set(pW*0.7, 200, pH*0.7);
 ctrl.target.set(0, 0, 0);
 
 /* ── Build volume ── */
@@ -676,8 +683,9 @@ for (let i = 0; i < N; i++) {
   tex.generateMipmaps = false;
 
   const mat = new THREE.MeshBasicMaterial({
-    map: tex, transparent: true, opacity: 0.35,
-    blending: THREE.AdditiveBlending,
+    map: tex, transparent: true, opacity: 0.5,
+    color: new THREE.Color(1.5, 1.5, 1.5),
+    blending: THREE.NormalBlending,
     depthWrite: false, side: THREE.DoubleSide,
   });
   mats.push(mat);
@@ -723,10 +731,29 @@ $sp.oninput = () => {
   ctrl.autoRotateSpeed = v;
 };
 
+const $bl = document.getElementById('bl');
+$bl.onchange = () => {
+  const mode = $bl.value;
+  const blend = mode === 'additive' ? THREE.AdditiveBlending : THREE.NormalBlending;
+  const op = mode === 'additive' ? 0.35 : 0.5;
+  mats.forEach(m => { m.blending = blend; m.opacity = op; m.needsUpdate = true; });
+  $op.value = op;
+  document.getElementById('ov').textContent = op.toFixed(2);
+};
+
 /* ── Animate ── */
+const _tmpV = new THREE.Vector3();
+const _camDir = new THREE.Vector3();
 function animate() {
   requestAnimationFrame(animate);
   ctrl.update();
+
+  // Dynamic depth sort: re-order slices back-to-front for correct alpha compositing
+  camera.getWorldDirection(_camDir);
+  meshes.forEach(m => {
+    m.renderOrder = -_camDir.dot(m.getWorldPosition(_tmpV));
+  });
+
   renderer.render(scene, camera);
 }
 
