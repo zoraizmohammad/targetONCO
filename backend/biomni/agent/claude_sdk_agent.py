@@ -50,6 +50,11 @@ SKILL_KEYWORDS = {
         "quantif", "mcquant", "intensity", "expression",
         "measure marker", "extract feature"
     ],
+    "visualization/3d_cell_visualization.md": [
+        "visualiz", "3d", "3-d", "point cloud", "render",
+        "plot cells", "show cells", "display", "interactive",
+        "html viewer", "cell atlas", "cell landscape"
+    ],
 }
 
 
@@ -248,6 +253,15 @@ class ClaudeSDKAgent:
 - biomni.tool.quantification: quantify_cells, batch_quantify_cells
 - biomni.tool.clustering: cluster_cells, phenotype_cells_supervised
 - biomni.tool.spatial_phlex: run_spatial_phlex_clustering_only, run_spatial_phlex_clustered_barrier
+
+### 3D Visualization
+- biomni.tool.visualization: generate_3d_cell_visualization
+  - generate_3d_cell_visualization(csv_path, output_path, z_column, color_column, ...)
+  - Input: mcquant quantification CSV or clustered CSV (must have X_centroid/Y_centroid)
+  - Output: Self-contained interactive HTML file with Three.js 3D point cloud
+  - Each cell rendered as a glowing point: x,y = spatial coords, z = marker intensity
+  - Color by cluster, phenotype, or any marker; all controllable via UI
+  - No Docker needed — just generates an HTML file you open in a browser
 
 ## How to Use Biomni Tools
 

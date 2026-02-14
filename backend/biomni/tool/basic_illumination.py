@@ -150,14 +150,14 @@ def generate_illumination_profiles(
             log.append(f"✗ Error: Singularity image not found: {singularity_image}")
             log.append(f"  Please pull it: singularity pull docker://labsyspharm/basic-illumination")
             return "\n".join(log)
-        cmd = [
+    cmd = [
             runtime, "exec",
-            "--bind", f"{common_parent}:/data",
-            singularity_image,
-            "ImageJ-linux64", "--ij2", "--headless",
-            "--run", "/opt/fiji/imagej_basic_ashlar.py",
-            f"filename='/data/{input_rel}',output_dir='/data/{output_rel}/',experiment_name='{experiment_name}',lambda_flat={lambda_flat},lambda_dark={lambda_dark}"
-        ]
+        "--bind", f"{common_parent}:/data",
+        singularity_image,
+        "ImageJ-linux64", "--ij2", "--headless",
+        "--run", "/opt/fiji/imagej_basic_ashlar.py",
+        f"filename='/data/{input_rel}',output_dir='/data/{output_rel}/',experiment_name='{experiment_name}',lambda_flat={lambda_flat},lambda_dark={lambda_dark}"
+    ]
         container_image = singularity_image
 
     log.append("## Input Parameters")

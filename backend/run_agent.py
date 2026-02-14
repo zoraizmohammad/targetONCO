@@ -30,6 +30,10 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+# Determine the backend directory (where biomni package lives).
+# This makes the script work regardless of CWD.
+BACKEND_DIR = Path(__file__).resolve().parent
+
 
 def main():
     parser = argparse.ArgumentParser(
@@ -151,6 +155,18 @@ API Configuration:
     api_mode = "unknown"
     env = os.environ.copy()
     
+    # --- KEY FIX: Add backend dir to PYTHONPATH so biomni is importable ---
+    # This ensures that any subprocess (including those spawned by the
+    # Claude Agent SDK) can import biomni.tool.* modules regardless of CWD.
+    existing_pythonpath = env.get("PYTHONPATH", "")
+    backend_str = str(BACKEND_DIR)
+    if backend_str not in existing_pythonpath.split(os.pathsep):
+        env["PYTHONPATH"] = (
+            f"{backend_str}{os.pathsep}{existing_pythonpath}"
+            if existing_pythonpath
+            else backend_str
+        )
+    
     # Priority: command-line args > environment variables
     if args.api_key:
         # Native Anthropic API via command-line
@@ -180,10 +196,10 @@ API Configuration:
         print("   Set ANTHROPIC_BASE_URL + ANTHROPIC_AUTH_TOKEN for proxy API.")
         print()
     
-    # Create output directory (relative to project root)
+    # Create output directory (relative to backend dir)
     output_dir = Path(args.output_dir)
     if not output_dir.is_absolute():
-        output_dir = Path(__file__).parent / output_dir
+        output_dir = BACKEND_DIR / output_dir
     
     output_dir.mkdir(parents=True, exist_ok=True)
     
@@ -230,6 +246,8 @@ BIOMNI AGENT RUNNER
 Timestamp: {datetime.now().isoformat()}
 Model: {args.model or 'default'}
 API: {api_info}
+Backend dir: {BACKEND_DIR}
+PYTHONPATH: {env.get('PYTHONPATH', 'not set')}
 Log file: {log_file}
 {'=' * 70}
 
@@ -259,6 +277,7 @@ PROMPT:
                 bufsize=1,
                 universal_newlines=True,
                 env=env,
+                cwd=str(BACKEND_DIR),  # Run from backend dir so biomni package is found
             )
         
             # Stream output to both console and log file

@@ -1,7 +1,0 @@
-squidpy==1.1.2
-descartes
-shapely
-scikit-learn
-scikit-image
-alphashape
-scanpy
