@@ -147,7 +147,7 @@ def init_agent(
     import contextlib
 
     with contextlib.redirect_stdout(io.StringIO()):
-            from biomni.agent import ClaudeSDKAgent
+        from biomni.agent import ClaudeSDKAgent
         agent = ClaudeSDKAgent(
             path=path,
             commercial_mode=commercial,
