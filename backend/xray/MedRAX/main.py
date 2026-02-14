@@ -7,7 +7,6 @@ from transformers import logging
 from langgraph.checkpoint.memory import MemorySaver
 from langchain_openai import ChatOpenAI
 
-from interface import create_demo
 from medrax.agent import *
 from medrax.tools import *
 from medrax.utils import *
@@ -92,6 +91,9 @@ if __name__ == "__main__":
     This is the main entry point for the MedRAX application.
     It initializes the agent with the selected tools and creates the demo.
     """
+    # Only import interface when running the demo (not when importing initialize_agent)
+    from interface import create_demo
+    
     print("Starting server...")
 
     # Example: initialize with only specific tools

@@ -34,7 +34,7 @@ dependencies = [
     "markdown2[all]>=2.4.0",
     "protobuf>=3.15.0",
     "scikit-learn>=0.24.0",
-    "gradio>=3.0.0",
+    "gradio>=5.0.0",
     "gradio_client>=0.2.0",
     "httpx>=0.23.0",
     "uvicorn>=0.15.0",
@@ -48,12 +48,10 @@ dependencies = [
     "torch>=2.2.0",
     "torchvision>=0.10.0",
     "scikit-image>=0.18.0",
-    "gradio>=5.0.0",
     "opencv-python>=4.8.0",
     "matplotlib>=3.8.0",
     "diffusers>=0.20.0",
     "pydicom>=2.3.0",
-    "gdcm>=1.0.0",
     "pylibjpeg>=1.0.0",
     "jupyter>=1.0.0",
     "albumentations>=1.0.0",
@@ -67,6 +65,9 @@ dev = [
     "isort",
     "flake8",
     "mypy",
+]
+dicom = [
+    "gdcm>=1.0.0; python_version<'3.14'",
 ]
 
 [tool.setuptools.packages.find]
