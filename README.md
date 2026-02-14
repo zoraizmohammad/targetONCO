@@ -14,6 +14,10 @@ targetONCO helps researchers identify and validate therapeutic targets for cance
 
 ```
 targetONCO/
+├── frontend/         # React UI + FastAPI server
+│   ├── dev.sh        # One-command dev launcher
+│   ├── server/       # FastAPI WebSocket bridge to agent
+│   └── src/          # React + TypeScript + Tailwind
 ├── backend/          # Biomni-based agent backend
 │   ├── biomni/       # Core Python package
 │   │   ├── cli.py    # Interactive & non-interactive CLI
@@ -57,7 +61,15 @@ python -m pip install -e .
 export ANTHROPIC_API_KEY="sk-ant-..."
 ```
 
-### Run
+### Run the Frontend
+
+```bash
+./frontend/dev.sh
+```
+
+This starts both the FastAPI backend (`:8000`) and Vite dev server (`:5173`) in one terminal. Open **http://localhost:5173**. Press `Ctrl+C` to stop both.
+
+### Run the CLI
 
 ```bash
 # Interactive session
