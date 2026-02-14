@@ -17,6 +17,7 @@ import traceback
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 # ---------------------------------------------------------------------------
 # Ensure the backend package is importable
@@ -37,6 +38,13 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# ---------------------------------------------------------------------------
+# Serve pipeline output images from data/ directory
+# ---------------------------------------------------------------------------
+DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "data")
+if os.path.isdir(DATA_DIR):
+    app.mount("/api/data", StaticFiles(directory=os.path.abspath(DATA_DIR)), name="data")
 
 # ---------------------------------------------------------------------------
 # Singleton agent (one per server process)

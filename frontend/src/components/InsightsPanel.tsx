@@ -1,16 +1,17 @@
 import { useState } from "react";
-import type { Artifact, PipelineConfig, Report } from "../types";
+import type { Artifact, PipelineConfig } from "../types";
+import type { PipelineReport } from "../reportTemplates";
 import ReportDrawer from "./ReportDrawer";
 
 interface Props {
   artifacts: Artifact[];
   pipeline: PipelineConfig;
-  report: Report | null;
+  reports: PipelineReport[];
 }
 
 type Tab = "pipeline" | "visualizations" | "data" | "files";
 
-export default function InsightsPanel({ artifacts, pipeline, report }: Props) {
+export default function InsightsPanel({ artifacts, pipeline, reports }: Props) {
   const [activeTab, setActiveTab] = useState<Tab>("pipeline");
   const [expandedImg, setExpandedImg] = useState<string | null>(null);
 
@@ -95,7 +96,7 @@ export default function InsightsPanel({ artifacts, pipeline, report }: Props) {
       </div>
 
       {/* ── Report drawer at bottom ────────────────────── */}
-      <ReportDrawer report={report} images={images} />
+      <ReportDrawer reports={reports} />
 
       {/* ── Lightbox ───────────────────────────────────── */}
       {expandedImg && (

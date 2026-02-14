@@ -6,6 +6,7 @@ import PipelineSelector from "./components/PipelineSelector";
 import { useAgentSocket } from "./hooks/useAgentSocket";
 import { useTheme } from "./hooks/useTheme";
 import { PIPELINES } from "./types";
+import { EXAMPLE_MCMICRO_REPORT } from "./reportTemplates";
 
 export default function App() {
   const {
@@ -14,7 +15,7 @@ export default function App() {
     artifacts,
     status,
     activePipeline,
-    report,
+    liveReport,
     sendChat,
     resetSession,
     selectPipeline,
@@ -22,6 +23,9 @@ export default function App() {
 
   const { theme, toggleTheme } = useTheme();
   const pipelineConfig = PIPELINES.find((p) => p.id === activePipeline)!;
+
+  // Build reports list: example report + any live pipeline report
+  const reports = [EXAMPLE_MCMICRO_REPORT, ...(liveReport ? [liveReport] : [])];
 
   /* ── Resizable left column ──────────────────────────── */
   const containerRef = useRef<HTMLDivElement>(null);
@@ -165,7 +169,7 @@ export default function App() {
           <InsightsPanel
             artifacts={artifacts}
             pipeline={pipelineConfig}
-            report={report}
+            reports={reports}
           />
         </div>
       </div>
