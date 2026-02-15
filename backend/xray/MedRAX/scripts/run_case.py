@@ -125,6 +125,10 @@ def main():
             "doctor_report_json": output.doctor_report_json
         }
         
+        # Create output directory if it doesn't exist
+        output_path = Path(args.output)
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        
         with open(args.output, "w") as f:
             json.dump(output_dict, f, indent=2)
         
