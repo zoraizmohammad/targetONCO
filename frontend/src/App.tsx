@@ -71,11 +71,6 @@ export default function App() {
     [sendChat, viewMode],
   );
 
-  // Show landing page
-  if (showLanding) {
-    return <LandingPage onEnter={handleLandingEnter} />;
-  }
-
   /* ── Resizable left column ──────────────────────────── */
   const containerRef = useRef<HTMLDivElement>(null);
   const [leftWidth, setLeftWidth] = useState(50);
@@ -132,6 +127,11 @@ export default function App() {
   );
 
   const isDoctor = viewMode === "doctor";
+
+  // Show landing page (after all hooks so we never violate rules-of-hooks)
+  if (showLanding) {
+    return <LandingPage onEnter={handleLandingEnter} />;
+  }
 
   return (
     <div ref={containerRef} className="h-full flex flex-col overflow-hidden">
