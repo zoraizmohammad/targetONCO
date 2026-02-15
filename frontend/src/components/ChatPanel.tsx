@@ -14,6 +14,10 @@ interface Props {
   status: AgentStatus;
   onSend: (content: string) => void;
   pipeline: PipelineConfig;
+  /** Externally-set text to prefill into the input (e.g. from insight click) */
+  prefill?: string;
+  /** Called after the prefill has been consumed */
+  onPrefillConsumed?: () => void;
 }
 
 const PIPELINE_HINTS: Record<string, { empty: string; placeholder: string }> = {
@@ -27,7 +31,7 @@ const PIPELINE_HINTS: Record<string, { empty: string; placeholder: string }> = {
   },
 };
 
-export default function ChatPanel({ messages, status, onSend, pipeline }: Props) {
+export default function ChatPanel({ messages, status, onSend, pipeline, prefill, onPrefillConsumed }: Props) {
   const [input, setInput] = useState("");
   const bottomRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -38,6 +42,19 @@ export default function ChatPanel({ messages, status, onSend, pipeline }: Props)
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
+
+  // Handle external prefill from insight clicks
+  useEffect(() => {
+    if (prefill) {
+      setInput((prev) => prev ? `${prev}\n\n${prefill}` : prefill);
+      onPrefillConsumed?.();
+      // Focus and scroll to textarea
+      setTimeout(() => {
+        textareaRef.current?.focus();
+        textareaRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 50);
+    }
+  }, [prefill, onPrefillConsumed]);
 
   // Auto-resize textarea
   useEffect(() => {

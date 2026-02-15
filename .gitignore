@@ -36,27 +36,10 @@ node_modules/
 # Jupyter
 .ipynb_checkpoints/
 
-# ── Pipeline inputs & large raw outputs ──────────────────
-# Never track raw OME-TIFF input images
-report_demo/inputs/
+# ── Demo data (served locally, not tracked) ──────────────
+report_demo/
 
-# Raw pipeline TIF outputs (masks, probability maps, segmentation)
+# ── Large files ──────────────────────────────────────────
 *.ome.tif
 *.ome.tiff
-report_demo/outputs/**/probability_maps/
-report_demo/outputs/**/segmentation/
-
-# Large CSVs from quantification / clustering / annotation
-report_demo/outputs/**/quantification/*.csv
-report_demo/outputs/**/clustering/*.csv
-report_demo/outputs/**/analysis/*_annotated.csv
-
-# Auto-generated pipeline step scripts
-report_demo/outputs/**/step*.py
-
-# Keep: PNGs (report images), HTML (3D viz), small JSON/MD/log metadata
-# These are tracked on purpose for the demo UI
-
-# ── General large file guard ─────────────────────────────
-# Spillover matrices and other large binary blobs
 backend/biomni/tool/deep-imcyto/assets/spillover/*.tiff

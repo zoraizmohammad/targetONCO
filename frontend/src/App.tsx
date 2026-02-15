@@ -43,6 +43,12 @@ export default function App() {
   // Build reports list: demo reports + live report (only when pipeline has been started)
   const reports = [...DEMO_REPORTS, ...(liveReport ? [liveReport] : [])];
 
+  // Chat prefill — set by insight panels when user clicks "ask agent"
+  const [chatPrefill, setChatPrefill] = useState("");
+  const handleAskAgent = useCallback((context: string) => {
+    setChatPrefill(context);
+  }, []);
+
   /* ── Resizable left column ──────────────────────────── */
   const containerRef = useRef<HTMLDivElement>(null);
   const [leftWidth, setLeftWidth] = useState(50);
@@ -174,6 +180,8 @@ export default function App() {
                   status={status}
                   onSend={sendChat}
                   pipeline={pipelineConfig}
+                  prefill={chatPrefill}
+                  onPrefillConsumed={() => setChatPrefill("")}
                 />
               </div>
               <div className="resize-handle-h" onMouseDown={onDragRow} />
@@ -189,6 +197,7 @@ export default function App() {
                 artifacts={artifacts}
                 pipeline={pipelineConfig}
                 reports={reports}
+                onAskAgent={handleAskAgent}
               />
             </div>
           </>
@@ -204,13 +213,15 @@ export default function App() {
                 status={status}
                 onSend={sendChat}
                 pipeline={pipelineConfig}
+                prefill={chatPrefill}
+                onPrefillConsumed={() => setChatPrefill("")}
               />
             </div>
 
             <div className="resize-handle" onMouseDown={onDragCol} />
 
             <div className="flex-1 overflow-hidden min-w-0">
-              <PatientInsightsPanel reports={reports} />
+              <PatientInsightsPanel reports={reports} onAskAgent={handleAskAgent} />
             </div>
           </>
         )}
