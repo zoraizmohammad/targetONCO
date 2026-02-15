@@ -1,4 +1,4 @@
-# targetONCO
+# TargetONCO: Turning Weeks of Cancer Analysis into Minutes
 
 We built TargetONCO, the world's FIRST and ONLY fully automated agentic AI system for end-to-end precision oncology radiation & pathological analysis: from X-ray radiology to complex spatial proteomics tissue analysis and treatment insights — all orchestrated autonomously by a single AI agent system, powered by VLMs, Machine Learning & Deep Learning, pathological & proteomics tools, clinical big-data, and more.
 
