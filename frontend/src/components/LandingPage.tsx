@@ -46,35 +46,35 @@ interface ThemeColors {
   /** Logo icon color */ logoIcon: string;
 }
 
-/** Neutral (nothing selected) — dark text on white */
+/** Neutral (nothing selected) — white text on dark greyscale */
 const NEUTRAL: ThemeColors = {
-  cardBg: "bg-black/[0.03]",
-  cardBorder: "border-black/10",
+  cardBg: "bg-white/[0.06]",
+  cardBorder: "border-white/10",
   cardShadow: "",
-  iconBg: "bg-black/[0.06]",
-  iconColor: "text-black/40",
-  checkColor: "text-violet-500",
-  textMuted: "text-black/50",
-  textSoft: "text-black/40",
-  textSoftest: "text-black/25",
-  uploadBorder: "border-black/10",
-  uploadBorderHover: "hover:border-black/20",
-  uploadIcon: "text-black/25",
-  uploadIconHover: "group-hover:text-black/40",
-  fileBorder: "border-black/10",
-  fileIcon: "text-black/30",
-  fileDim: "text-black/25",
-  runBg: "bg-gradient-to-r from-violet-500 to-purple-500",
-  runBgHover: "hover:from-violet-400 hover:to-purple-400",
-  runShadow: "shadow-[0_0_40px_rgba(124,58,237,0.15)]",
-  runShadowHover: "hover:shadow-[0_0_60px_rgba(124,58,237,0.25)]",
-  titleAccent: "text-violet-500",
-  subtitle: "text-black/40",
-  sectionLabel: "text-black/30",
-  tagline: "text-black/20",
-  logoBg: "bg-black/[0.04]",
-  logoBorder: "border-black/[0.06]",
-  logoIcon: "text-violet-400",
+  iconBg: "bg-white/[0.08]",
+  iconColor: "text-white/50",
+  checkColor: "text-white/70",
+  textMuted: "text-white/40",
+  textSoft: "text-white/30",
+  textSoftest: "text-white/20",
+  uploadBorder: "border-white/15",
+  uploadBorderHover: "hover:border-white/25",
+  uploadIcon: "text-white/30",
+  uploadIconHover: "group-hover:text-white/50",
+  fileBorder: "border-white/15",
+  fileIcon: "text-white/35",
+  fileDim: "text-white/25",
+  runBg: "bg-gradient-to-r from-gray-500 to-gray-600",
+  runBgHover: "hover:from-gray-400 hover:to-gray-500",
+  runShadow: "shadow-[0_0_40px_rgba(150,150,170,0.1)]",
+  runShadowHover: "hover:shadow-[0_0_60px_rgba(150,150,170,0.2)]",
+  titleAccent: "text-gray-400",
+  subtitle: "text-white/40",
+  sectionLabel: "text-white/30",
+  tagline: "text-white/20",
+  logoBg: "bg-white/[0.06]",
+  logoBorder: "border-white/[0.08]",
+  logoIcon: "text-gray-400",
 };
 
 /** MedRAX selected — white text on deep blue */
@@ -181,7 +181,6 @@ export default function LandingPage({ onEnter }: Props) {
 
   const pipeline = PIPELINES.find((p) => p.id === selected);
   const t = useMemo(() => (selected ? COLOR_MAP[selected] : NEUTRAL), [selected]);
-  const isDark = selected !== null; // dark bg when a pipeline is chosen
 
   const handleFileChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) setFiles(Array.from(e.target.files));
@@ -234,7 +233,7 @@ export default function LandingPage({ onEnter }: Props) {
 
         {/* Title */}
         <div className="landing-fade-up" style={{ animationDelay: "0.35s" }}>
-          <h1 className={`text-5xl md:text-6xl font-bold tracking-tight transition-colors duration-500 ${isDark ? "text-white" : "text-gray-900"}`}>
+          <h1 className="text-5xl md:text-6xl font-bold tracking-tight transition-colors duration-500 text-white">
             target<span className={`${t.titleAccent} transition-colors duration-500`}>ONCO</span>
           </h1>
           <p className={`mt-3 text-base max-w-md mx-auto leading-relaxed transition-colors duration-500 ${t.subtitle}`}>
@@ -258,28 +257,26 @@ export default function LandingPage({ onEnter }: Props) {
                   className={`group relative text-left rounded-2xl border p-5 transition-all duration-300 backdrop-blur-sm ${
                     isThis
                       ? `${ct.cardBg} ${ct.cardBorder} ${ct.cardShadow}`
-                      : isDark
-                        ? "bg-white/5 border-white/10 hover:bg-white/10 hover:border-white/20"
-                        : "bg-black/[0.02] border-black/[0.06] hover:bg-black/[0.05] hover:border-black/10"
+                      : "bg-white/5 border-white/10 hover:bg-white/10 hover:border-white/20"
                   }`}
                 >
                   <div className="flex items-center gap-3 mb-2">
                     <div className={`w-9 h-9 rounded-xl flex items-center justify-center transition-colors duration-300 ${
-                      isThis ? ct.iconBg : isDark ? "bg-white/10" : "bg-black/[0.06]"
+                      isThis ? ct.iconBg : "bg-white/10"
                     }`}>
-                      <svg className={`w-4.5 h-4.5 transition-colors duration-300 ${isThis ? ct.iconColor : isDark ? "text-white/60" : "text-black/40"}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                      <svg className={`w-4.5 h-4.5 transition-colors duration-300 ${isThis ? ct.iconColor : "text-white/60"}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                         <path strokeLinecap="round" strokeLinejoin="round" d={p.icon} />
                       </svg>
                     </div>
-                    <span className={`text-sm font-semibold transition-colors duration-300 ${isDark ? "text-white" : "text-gray-900"}`}>{p.short}</span>
+                    <span className="text-sm font-semibold transition-colors duration-300 text-white">{p.short}</span>
                     {isThis && (
                       <svg className={`w-4 h-4 ${ct.checkColor} ml-auto`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                         <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                       </svg>
                     )}
                   </div>
-                  <p className={`text-xs leading-relaxed transition-colors duration-300 ${isThis ? ct.textMuted : isDark ? "text-white/40" : "text-black/40"}`}>{p.desc}</p>
-                  <p className={`text-[10px] mt-2 font-mono transition-colors duration-300 ${isThis ? ct.textSoftest : isDark ? "text-white/25" : "text-black/20"}`}>{p.hint}</p>
+                  <p className={`text-xs leading-relaxed transition-colors duration-300 ${isThis ? ct.textMuted : "text-white/40"}`}>{p.desc}</p>
+                  <p className={`text-[10px] mt-2 font-mono transition-colors duration-300 ${isThis ? ct.textSoftest : "text-white/25"}`}>{p.hint}</p>
                 </button>
               );
             })}

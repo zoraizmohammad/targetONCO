@@ -257,8 +257,8 @@ html {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  /* Default: clean white/light neutral */
-  background: radial-gradient(ellipse at 50% 40%, #f8f8fc 0%, #ededf5 40%, #e4e4ee 100%);
+  /* Default: dark greyscale — same moody vibe as the pipeline variants */
+  background: radial-gradient(ellipse at 50% 40%, #1e1e2a 0%, #141420 40%, #0a0a12 100%);
   transition: background 0.6s ease;
 }
 
@@ -274,11 +274,11 @@ html {
   position: absolute;
   border-radius: 50%;
   filter: blur(80px);
-  opacity: 0;
+  opacity: 0.25;
   animation: orb-float 8s ease-in-out infinite;
   transition: opacity 0.6s ease, background 0.6s ease;
 }
-/* Orbs only visible when a pipeline is selected */
+/* Brighter orbs when a pipeline is selected */
 .landing-medrax .landing-orb,
 .landing-mcmicro .landing-orb { opacity: 0.4; }
 
@@ -292,9 +292,9 @@ html {
 .landing-medrax .landing-orb-2 { background: #3b82f6; }
 .landing-medrax .landing-orb-3 { background: #1d4ed8; }
 
-.landing-orb-1 { width: 500px; height: 500px; background: #94a3b8; top: -10%; left: -5%; animation-delay: 0s; }
-.landing-orb-2 { width: 400px; height: 400px; background: #a0aec0; bottom: -10%; right: -5%; animation-delay: -3s; }
-.landing-orb-3 { width: 300px; height: 300px; background: #94a3b8; top: 40%; left: 50%; transform: translateX(-50%); animation-delay: -5s; opacity: 0; }
+.landing-orb-1 { width: 500px; height: 500px; background: #4a4a5a; top: -10%; left: -5%; animation-delay: 0s; }
+.landing-orb-2 { width: 400px; height: 400px; background: #3a3a4a; bottom: -10%; right: -5%; animation-delay: -3s; }
+.landing-orb-3 { width: 300px; height: 300px; background: #555565; top: 40%; left: 50%; transform: translateX(-50%); animation-delay: -5s; }
 
 @keyframes orb-float {
   0%, 100% { transform: translateY(0) scale(1); }
@@ -324,14 +324,13 @@ html {
   border-radius: 24px;
   -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
           mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
-  mix-blend-mode: multiply;
-  opacity: 0.12;
-  transition: opacity 0.6s ease, mix-blend-mode 0.6s ease;
+  mix-blend-mode: screen;
+  opacity: 0.3;
+  transition: opacity 0.6s ease;
 }
-/* On dark pipeline backgrounds, switch to screen blend */
+/* Slightly brighter when a pipeline is selected */
 .landing-medrax .landing-hero-img img,
 .landing-mcmicro .landing-hero-img img {
-  mix-blend-mode: screen;
   opacity: 0.45;
 }
 .landing-hero-left { width: min(44vw, 520px); height: min(34vw, 400px); left: 2%; top: 50%; transform: translateY(-55%) rotate(-3deg); --rot: -3deg; }
