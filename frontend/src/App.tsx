@@ -2,12 +2,14 @@ import { useState, useCallback, useRef, useEffect } from "react";
 import ChatPanel from "./components/ChatPanel";
 import TerminalPanel from "./components/TerminalPanel";
 import DoctorInsightsPanel from "./components/DoctorInsightsPanel";
+import MedraxInsightsPanel from "./components/MedraxInsightsPanel";
 import PatientInsightsPanel from "./components/PatientInsightsPanel";
 import PipelineSelector from "./components/PipelineSelector";
+import LandingPage from "./components/LandingPage";
 import { useAgentSocket } from "./hooks/useAgentSocket";
 import { useTheme } from "./hooks/useTheme";
 import { PIPELINES } from "./types";
-import type { ViewMode } from "./types";
+import type { PipelineId, ViewMode } from "./types";
 import { DEMO_REPORTS } from "./reportTemplates";
 
 export default function App() {
@@ -26,6 +28,17 @@ export default function App() {
   const { theme, toggleTheme } = useTheme();
   const pipelineConfig = PIPELINES.find((p) => p.id === activePipeline)!;
 
+  // Landing page state — shown on first load
+  const [showLanding, setShowLanding] = useState(true);
+
+  const handleLandingEnter = useCallback(
+    (pipeline: PipelineId) => {
+      selectPipeline(pipeline);
+      setShowLanding(false);
+    },
+    [selectPipeline],
+  );
+
   // View mode: doctor (full clinical) vs patient (simplified)
   const [viewMode, setViewMode] = useState<ViewMode>("doctor");
 
@@ -40,8 +53,11 @@ export default function App() {
     return () => html.classList.remove("view-patient");
   }, [viewMode]);
 
-  // Build reports list: demo reports + live report (only when pipeline has been started)
-  const reports = [...DEMO_REPORTS, ...(liveReport ? [liveReport] : [])];
+  // Build reports list: demo reports filtered by active pipeline + live report
+  const reports = [
+    ...DEMO_REPORTS.filter((r) => r.pipeline === activePipeline),
+    ...(liveReport ? [liveReport] : []),
+  ];
 
   // Chat prefill — set by insight panels when user clicks "ask agent"
   const [chatPrefill, setChatPrefill] = useState("");
@@ -49,11 +65,16 @@ export default function App() {
     setChatPrefill(context);
   }, []);
 
-  // Wrap sendChat to always pass the current viewMode
+  // Wrap sendChat to always pass the current viewMode and pipeline
   const handleSend = useCallback(
     (content: string) => sendChat(content, viewMode),
     [sendChat, viewMode],
   );
+
+  // Show landing page
+  if (showLanding) {
+    return <LandingPage onEnter={handleLandingEnter} />;
+  }
 
   /* ── Resizable left column ──────────────────────────── */
   const containerRef = useRef<HTMLDivElement>(null);
@@ -199,12 +220,19 @@ export default function App() {
             <div className="resize-handle" onMouseDown={onDragCol} />
 
             <div className="flex-1 overflow-hidden min-w-0">
-              <DoctorInsightsPanel
-                artifacts={artifacts}
-                pipeline={pipelineConfig}
-                reports={reports}
-                onAskAgent={handleAskAgent}
-              />
+              {activePipeline === "medrax" ? (
+                <MedraxInsightsPanel
+                  reports={reports}
+                  onAskAgent={handleAskAgent}
+                />
+              ) : (
+                <DoctorInsightsPanel
+                  artifacts={artifacts}
+                  pipeline={pipelineConfig}
+                  reports={reports}
+                  onAskAgent={handleAskAgent}
+                />
+              )}
             </div>
           </>
         ) : (

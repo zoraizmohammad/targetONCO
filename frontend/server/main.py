@@ -55,6 +55,11 @@ DEMO_DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "report_demo
 if os.path.isdir(DEMO_DATA_DIR):
     app.mount("/api/demo-data", StaticFiles(directory=os.path.abspath(DEMO_DATA_DIR)), name="demo-data")
 
+# Serve MedRAX outputs (visualizations, logs)
+MEDRAX_DIR = os.path.join(BACKEND_DIR, "xray", "MedRAX")
+if os.path.isdir(MEDRAX_DIR):
+    app.mount("/api/medrax", StaticFiles(directory=os.path.abspath(MEDRAX_DIR)), name="medrax")
+
 # ---------------------------------------------------------------------------
 # Singleton agent (one per server process)
 # ---------------------------------------------------------------------------
@@ -263,10 +268,11 @@ async def chat_endpoint(request: Request):
     body = await request.json()
     messages = body.get("messages", [])
     view_mode = body.get("viewMode", "doctor")
+    pipeline = body.get("pipeline", "mcmicro")
 
     async def generate():
         try:
-            async for event in stream_chat(messages, view_mode):
+            async for event in stream_chat(messages, view_mode, pipeline):
                 yield f"data: {json.dumps(event)}\n\n"
         except Exception as exc:
             yield f"data: {json.dumps({'type': 'error', 'message': str(exc)})}\n\n"

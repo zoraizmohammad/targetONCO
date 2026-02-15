@@ -247,3 +247,71 @@ html {
 .view-patient.dark .focus-ring:focus-within {
   box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.15);
 }
+
+/* ── Landing / teaser page ───────────────────────────── */
+.landing-page {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 40%, #2e1065 0%, #1a0a3e 40%, #0c0518 100%);
+}
+
+.landing-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.4;
+  animation: orb-float 8s ease-in-out infinite;
+}
+.landing-orb-1 { width: 500px; height: 500px; background: #7c3aed; top: -10%; left: -5%; animation-delay: 0s; }
+.landing-orb-2 { width: 400px; height: 400px; background: #a855f7; bottom: -10%; right: -5%; animation-delay: -3s; }
+.landing-orb-3 { width: 300px; height: 300px; background: #6d28d9; top: 40%; left: 50%; transform: translateX(-50%); animation-delay: -5s; opacity: 0.25; }
+
+@keyframes orb-float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%      { transform: translateY(-30px) scale(1.05); }
+}
+
+.landing-fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: fade-up 0.8s ease-out forwards;
+}
+@keyframes fade-up {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.landing-hero-img {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  animation: hero-drift 12s ease-in-out infinite;
+}
+.landing-hero-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 24px;
+  -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+          mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  mix-blend-mode: screen;
+  opacity: 0.45;
+}
+.landing-hero-left { width: min(44vw, 520px); height: min(34vw, 400px); left: 2%; top: 50%; transform: translateY(-55%) rotate(-3deg); --rot: -3deg; }
+.landing-hero-right { width: min(36vw, 420px); height: min(40vw, 460px); right: 2%; top: 50%; transform: translateY(-45%) rotate(2deg); animation-delay: -4s; --rot: 2deg; }
+
+@keyframes hero-drift {
+  0%, 100% { transform: translateY(-50%) rotate(var(--rot, 0deg)) scale(1); }
+  50%      { transform: translateY(calc(-50% - 12px)) rotate(var(--rot, 0deg)) scale(1.02); }
+}
+@media (max-width: 900px) { .landing-hero-img { display: none; } }
+
+.landing-enter { animation: landing-in 0.6s ease-out forwards; }
+.landing-exit  { animation: landing-out 0.7s ease-in forwards; }
+@keyframes landing-in  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes landing-out { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(1.05); } }

@@ -9,6 +9,7 @@ import type {
 import type { PipelineReport } from "../reportTemplates";
 import { MCMICRO_STAGE_TEMPLATES, STAGE_MATCHERS } from "../reportTemplates";
 import { DEMO_TERMINAL_LINES } from "../demoTerminalLog";
+import { DEMO_MEDRAX_TERMINAL_LINES } from "../demoMedraxTerminalLog";
 
 let _msgId = 0;
 const nextId = () => String(++_msgId);
@@ -98,7 +99,7 @@ export function useAgentSocket() {
         const response = await fetch("/api/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ messages: allMessages, viewMode }),
+          body: JSON.stringify({ messages: allMessages, viewMode, pipeline: activePipeline }),
           signal: controller.signal,
         });
 
@@ -219,6 +220,10 @@ export function useAgentSocket() {
       if (id !== activePipeline) {
         setActivePipeline(id);
         setLiveReport(null);
+        // Swap demo terminal lines based on the selected pipeline
+        setTerminalLines(
+          id === "medrax" ? DEMO_MEDRAX_TERMINAL_LINES : DEMO_TERMINAL_LINES,
+        );
       }
     },
     [activePipeline],
