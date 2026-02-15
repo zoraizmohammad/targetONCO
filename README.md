@@ -988,20 +988,20 @@ If you use targetONCO, please cite:
 }
 ```
 
-**OncoPathology Extensions**:
+**OncoPathology & OncoPath Extensions**:
 ```bibtex
 @software{targetonco2025,
   title={targetONCO: Extended Biomni for Spatial Proteomics and Oncology},
-  author={targetONCO Contributors},
+  author={Mohammad Zoraiz, YuCheng (Tom) Yuan, Sheldon Lewis, Suhas Kurapati},
   year={2025},
   url={https://github.com/tomtommyyuan/targetONCO}
 }
 ```
 
-**OncoRAX**:
+**MedRAX**:
 ```bibtex
 @misc{fallahpour2025OncoRAX,
-  title={OncoRAX: Medical Reasoning Agent for Chest X-ray},
+  title={MedRAX: Medical Reasoning Agent for Chest X-ray},
   author={Fallahpour, Adibvafa and Ma, Jun and Munim, Alif and Lyu, Hongwei and Wang, Bo},
   year={2025},
   eprint={2502.02673},
