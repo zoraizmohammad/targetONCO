@@ -262,8 +262,14 @@ hits = vs.search_cell_from_csv("path/to/quantification.csv", cell_index=0, k=10)
 
 See the Vector Search skill section below for full API details and filtering options.
 
-## Modal Sandbox (Isolated Cloud Execution)
-For running code in an isolated cloud environment instead of locally:
+## ☁️ Modal Cloud Execution (USE ONLY WHEN USER SAYS "cloud" / "remote" / "Modal")
+
+**⚠️ IMPORTANT: Do NOT use Modal tools unless the user explicitly asks to run in the cloud.**
+By default, always run pipeline steps locally with Docker/Singularity.
+Only use the Modal tools below if the user says something like "run in the cloud",
+"execute remotely", "use Modal", or "run on cloud".
+
+### Modal Sandbox (Isolated Cloud REPL)
 ```python
 from biomni.tool.modal_sandbox import create_sandbox, run_in_sandbox, terminate_sandbox
 
@@ -273,10 +279,8 @@ result = run_in_sandbox("x = 1 + 1; print(x)")  # continues same session
 terminate_sandbox()                              # cleanup when done
 ```
 The sandbox has numpy, pandas, tifffile, scikit-image pre-installed.
-Use this when you need isolated execution or the user requests cloud execution.
 
-## Modal Cloud Compute (Batch Pipeline Processing)
-For running heavy pipeline steps on Modal cloud with parallel batch processing:
+### Modal Cloud Compute (Batch Pipeline Processing)
 ```python
 from biomni.tool.modal_compute import run_unmicst, run_s3segmenter, run_mcquant
 
@@ -289,7 +293,6 @@ logs = list(run_unmicst.map(
     [out1, out2, out3],           # output_dir list
 ))
 ```
-Use this when processing multiple images or when local Docker/GPU is unavailable.
 
 ## Instructions
 1. Analyze the user's biomedical task

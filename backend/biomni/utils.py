@@ -861,7 +861,9 @@ def read_module2api():
         "genetics",
         "bioimaging",
         "pathology",
-        "database"
+        "database",
+        "modal_sandbox",
+        "modal_compute",
     ]
 
     module2api = {}
