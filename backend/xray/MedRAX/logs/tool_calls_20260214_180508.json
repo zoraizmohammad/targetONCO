@@ -1,0 +1,20 @@
+[
+    {
+        "tool_call_id": "call_LXtj6wKtSrOrLr9OQ5d5BFDF",
+        "name": "chest_xray_classifier",
+        "args": {
+            "image_path": "demo/chest/cancer.png"
+        },
+        "content": "({'Atelectasis': np.float32(0.01079583), 'Consolidation': np.float32(0.02935157), 'Infiltration': np.float32(0.39451328), 'Pneumothorax': np.float32(0.5007763), 'Edema': np.float32(0.00083947094), 'Emphysema': np.float32(0.22337592), 'Fibrosis': np.float32(0.087196216), 'Effusion': np.float32(0.02658146), 'Pneumonia': np.float32(0.0026077954), 'Pleural_Thickening': np.float32(0.043502696), 'Cardiomegaly': np.float32(0.009891262), 'Nodule': np.float32(0.14735441), 'Mass': np.float32(0.07603751), 'Hernia': np.float32(0.00035999116), 'Lung Lesion': np.float32(0.0030468), 'Fracture': np.float32(0.14969932), 'Lung Opacity': np.float32(0.054603823), 'Enlarged Cardiomediastinum': np.float32(0.026057193)}, {'image_path': 'demo/chest/cancer.png', 'analysis_status': 'completed', 'note': 'Probabilities range from 0 to 1, with higher values indicating higher likelihood of the condition.'})",
+        "timestamp": "2026-02-14T18:05:08.225850"
+    },
+    {
+        "tool_call_id": "call_SGvJP4EP4J9eQgKcsB6M3c4L",
+        "name": "chest_xray_report_generator",
+        "args": {
+            "image_path": "demo/chest/cancer.png"
+        },
+        "content": "(\"Error generating report: 'VisionEncoderDecoderConfig' object has no attribute 'bos_token_id'\", {'image_path': 'demo/chest/cancer.png', 'analysis_status': 'failed', 'error': \"'VisionEncoderDecoderConfig' object has no attribute 'bos_token_id'\"})",
+        "timestamp": "2026-02-14T18:05:08.225857"
+    }
+]

@@ -1,0 +1,20 @@
+[
+    {
+        "tool_call_id": "call_Z4bYu1ZPAVVMe3JK3SV6N6JS",
+        "name": "chest_xray_report_generator",
+        "args": {
+            "image_path": "demo/chest/cancer2.jpeg"
+        },
+        "content": "(\"Error generating report: 'VisionEncoderDecoderConfig' object has no attribute 'bos_token_id'\", {'image_path': 'demo/chest/cancer2.jpeg', 'analysis_status': 'failed', 'error': \"'VisionEncoderDecoderConfig' object has no attribute 'bos_token_id'\"})",
+        "timestamp": "2026-02-14T18:05:39.688615"
+    },
+    {
+        "tool_call_id": "call_1GaZZlv0BEB9MPmttjY8o388",
+        "name": "chest_xray_classifier",
+        "args": {
+            "image_path": "demo/chest/cancer2.jpeg"
+        },
+        "content": "({'Atelectasis': np.float32(0.5546092), 'Consolidation': np.float32(0.5253953), 'Infiltration': np.float32(0.55252814), 'Pneumothorax': np.float32(0.51893806), 'Edema': np.float32(0.44191363), 'Emphysema': np.float32(0.5531525), 'Fibrosis': np.float32(0.5054798), 'Effusion': np.float32(0.5555862), 'Pneumonia': np.float32(0.5054463), 'Pleural_Thickening': np.float32(0.33679023), 'Cardiomegaly': np.float32(0.58296525), 'Nodule': np.float32(0.57606256), 'Mass': np.float32(0.7010493), 'Hernia': np.float32(0.5408457), 'Lung Lesion': np.float32(0.6192491), 'Fracture': np.float32(0.52933), 'Lung Opacity': np.float32(0.6253915), 'Enlarged Cardiomediastinum': np.float32(0.53532106)}, {'image_path': 'demo/chest/cancer2.jpeg', 'analysis_status': 'completed', 'note': 'Probabilities range from 0 to 1, with higher values indicating higher likelihood of the condition.'})",
+        "timestamp": "2026-02-14T18:05:39.688622"
+    }
+]
