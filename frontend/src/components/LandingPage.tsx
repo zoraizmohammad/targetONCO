@@ -12,6 +12,7 @@ import type { PipelineId } from "../types";
 
 interface Props {
   onEnter: (pipeline: PipelineId, files: File[]) => void;
+  onViewPast?: (pipeline: PipelineId) => void;
 }
 
 /* ── Per-pipeline color tokens ────────────────────────── */
@@ -180,7 +181,7 @@ const ORB_COLORS: Record<PipelineId, [string, string, string]> = {
 };
 const ORB_NEUTRAL: [string, string, string] = ["#4a4a5a", "#3a3a4a", "#555565"];
 
-export default function LandingPage({ onEnter }: Props) {
+export default function LandingPage({ onEnter, onViewPast }: Props) {
   const [selected, setSelected] = useState<PipelineId | null>(null);
   const [hovered, setHovered] = useState<PipelineId | null>(null);
   const [files, setFiles] = useState<File[]>([]);
@@ -307,6 +308,24 @@ export default function LandingPage({ onEnter }: Props) {
             })}
           </div>
         </div>
+
+        {/* View past analyses — subtle link */}
+        {selected && onViewPast && (
+          <div className="landing-fade-up" style={{ animationDelay: "0.05s" }}>
+            <button
+              onClick={() => {
+                setExiting(true);
+                setTimeout(() => onViewPast(selected), 350);
+              }}
+              className={`text-[11px] ${t.textSoft} hover:opacity-100 transition-all flex items-center gap-1.5 mx-auto mt-1`}
+            >
+              <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              View past analyses
+            </button>
+          </div>
+        )}
 
         {/* File upload + Run */}
         {selected && pipeline && (

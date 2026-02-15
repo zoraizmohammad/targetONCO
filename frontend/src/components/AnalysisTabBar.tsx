@@ -19,6 +19,12 @@ interface Props {
   onSwitch: (sessionId: string) => boolean; // returns false if blocked
   onRename: (sessionId: string, name: string) => void;
   onNewSession: (files: File[]) => boolean; // returns false if blocked (unnamed active)
+  /** Count of running sessions in the other pipeline */
+  otherPipelineRunning: number;
+  /** Which other pipeline has running sessions */
+  otherRunningPipeline: PipelineId | null;
+  /** Switch to the other pipeline */
+  onSwitchPipeline: (id: PipelineId) => void;
 }
 
 /** Accepted file extensions per pipeline — must mirror LandingPage */
@@ -32,6 +38,11 @@ const ACCEPT_HINT: Record<string, string> = {
   mcmicro: ".ome.tif + markers .csv",
 };
 
+const PIPELINE_LABELS: Record<string, string> = {
+  medrax: "MedRAX",
+  mcmicro: "MCMicro",
+};
+
 export default function AnalysisTabBar({
   sessions,
   activeSessionId,
@@ -39,6 +50,9 @@ export default function AnalysisTabBar({
   onSwitch,
   onRename,
   onNewSession,
+  otherPipelineRunning,
+  otherRunningPipeline,
+  onSwitchPipeline,
 }: Props) {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editValue, setEditValue] = useState("");
@@ -228,6 +242,26 @@ export default function AnalysisTabBar({
         </svg>
         <span className="hidden sm:inline">New</span>
       </button>
+
+      {/* ── Cross-pipeline running indicator ─────────── */}
+      {otherPipelineRunning > 0 && otherRunningPipeline && (
+        <>
+          <div className="shrink-0 w-px h-5 bg-border mx-1.5" />
+          <button
+            onClick={() => onSwitchPipeline(otherRunningPipeline)}
+            className="shrink-0 flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[10px] font-medium text-accent-2/70 hover:text-accent-2 hover:bg-accent-2/5 border border-accent-2/10 hover:border-accent-2/20 transition-all"
+            title={`Switch to ${PIPELINE_LABELS[otherRunningPipeline] ?? otherRunningPipeline}`}
+          >
+            <span className="flex items-center gap-0.5">
+              <span className="w-1 h-1 rounded-full bg-accent-2 typing-dot" />
+              <span className="w-1 h-1 rounded-full bg-accent-2 typing-dot" style={{ animationDelay: "0.15s" }} />
+            </span>
+            <span className="hidden sm:inline">
+              {otherPipelineRunning} {PIPELINE_LABELS[otherRunningPipeline] ?? otherRunningPipeline}
+            </span>
+          </button>
+        </>
+      )}
 
       {/* Hidden file input */}
       <input

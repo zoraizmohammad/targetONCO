@@ -177,17 +177,13 @@ export function useAgentSocket() {
      ══════════════════════════════════════════════════════ */
 
   /**
-   * Called from the landing page. Sets up demo sessions + a new running session.
+   * Called from the landing page. Adds demo sessions (if needed) + a new running session.
+   * Preserves sessions from other pipelines.
    */
   const initPipeline = useCallback(
     (pipeline: PipelineId, files: File[]) => {
-      stopAllStreams();
       setActivePipeline(pipeline);
 
-      // Build demo "ready" sessions
-      const demoSessions = buildDemoSessions(pipeline);
-
-      // Build new "running" session
       const liveId = nextSessionId();
       const liveSession: AnalysisSession = {
         id: liveId,
@@ -206,15 +202,16 @@ export function useAgentSocket() {
         createdAt: Date.now(),
       };
 
-      // Live session first, then demos
-      setSessions([liveSession, ...demoSessions]);
+      setSessions((prev) => {
+        const hasForPipeline = prev.some((s) => s.pipeline === pipeline);
+        const demos = hasForPipeline ? [] : buildDemoSessions(pipeline);
+        return [liveSession, ...demos, ...prev];
+      });
       setActiveSessionId(liveId);
 
-      // Start streaming demo log into the live session
-      // (needs a tick so state is flushed before appendLines fires)
       setTimeout(() => startStream(liveId, pipeline), 50);
     },
-    [stopAllStreams, startStream],
+    [startStream],
   );
 
   /**
@@ -283,19 +280,24 @@ export function useAgentSocket() {
 
   /**
    * Switch pipelines (from header selector).
+   * Preserves sessions from all pipelines — just switches the active view.
    */
   const selectPipeline = useCallback(
     (id: PipelineId) => {
       if (id === activePipeline) return;
-      stopAllStreams();
       setActivePipeline(id);
 
-      // Rebuild sessions for the new pipeline
-      const demoSessions = buildDemoSessions(id);
-      setSessions(demoSessions);
-      setActiveSessionId(demoSessions[0]?.id ?? null);
+      // If no sessions exist for this pipeline yet, add demos
+      const existingForPipeline = sessions.filter((s) => s.pipeline === id);
+      if (existingForPipeline.length === 0) {
+        const demos = buildDemoSessions(id);
+        setSessions((prev) => [...prev, ...demos]);
+        setActiveSessionId(demos[0]?.id ?? null);
+      } else {
+        setActiveSessionId(existingForPipeline[0].id);
+      }
     },
-    [activePipeline, stopAllStreams],
+    [activePipeline, sessions],
   );
 
   /**
@@ -485,12 +487,51 @@ export function useAgentSocket() {
     ? DEMO_REPORTS.find((r) => r.id === activeSession.reportId) ?? null
     : null;
 
+  // Sessions filtered to the active pipeline (for tab bar)
+  const pipelineSessions = sessions.filter((s) => s.pipeline === activePipeline);
+
+  // Count of running sessions in OTHER pipelines
+  const otherPipelineRunning = sessions.filter(
+    (s) => s.pipeline !== activePipeline && s.running,
+  ).length;
+
+  // Which other pipeline has running sessions (for the indicator label)
+  const otherRunningPipeline: PipelineId | null = otherPipelineRunning > 0
+    ? (sessions.find((s) => s.pipeline !== activePipeline && s.running)?.pipeline ?? null)
+    : null;
+
+  /**
+   * Load demo sessions for a pipeline without starting a new run.
+   * Used by the "view past analyses" landing page shortcut.
+   */
+  const loadDemos = useCallback(
+    (pipeline: PipelineId) => {
+      setActivePipeline(pipeline);
+
+      // Build demos outside setSessions so we can reference their IDs
+      const existing = sessions.filter((s) => s.pipeline === pipeline);
+      if (existing.length > 0) {
+        setActiveSessionId(existing[0].id);
+      } else {
+        const demos = buildDemoSessions(pipeline);
+        setSessions((prev) => [...prev, ...demos]);
+        setActiveSessionId(demos[0]?.id ?? null);
+      }
+    },
+    [sessions],
+  );
+
   return {
     // Session management
     sessions,
+    pipelineSessions,
     activeSessionId,
     activeSession,
     activeReport,
+
+    // Cross-pipeline indicator
+    otherPipelineRunning,
+    otherRunningPipeline,
 
     // Derived state (from active session, for backward compat)
     messages,
@@ -502,6 +543,7 @@ export function useAgentSocket() {
 
     // Actions
     initPipeline,
+    loadDemos,
     addSession,
     switchSession,
     renameSession,
