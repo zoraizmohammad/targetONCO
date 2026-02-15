@@ -49,6 +49,12 @@ export default function App() {
     setChatPrefill(context);
   }, []);
 
+  // Wrap sendChat to always pass the current viewMode
+  const handleSend = useCallback(
+    (content: string) => sendChat(content, viewMode),
+    [sendChat, viewMode],
+  );
+
   /* ── Resizable left column ──────────────────────────── */
   const containerRef = useRef<HTMLDivElement>(null);
   const [leftWidth, setLeftWidth] = useState(50);
@@ -178,7 +184,7 @@ export default function App() {
                 <ChatPanel
                   messages={messages}
                   status={status}
-                  onSend={sendChat}
+                  onSend={handleSend}
                   pipeline={pipelineConfig}
                   prefill={chatPrefill}
                   onPrefillConsumed={() => setChatPrefill("")}
@@ -211,7 +217,7 @@ export default function App() {
               <ChatPanel
                 messages={messages}
                 status={status}
-                onSend={sendChat}
+                onSend={handleSend}
                 pipeline={pipelineConfig}
                 prefill={chatPrefill}
                 onPrefillConsumed={() => setChatPrefill("")}
@@ -279,7 +285,7 @@ function StatusBadge({ status }: { status: string }) {
   const map: Record<string, { color: string; label: string }> = {
     idle: { color: "bg-fg-muted", label: "Idle" },
     thinking: { color: "bg-accent", label: "Thinking..." },
-    executing: { color: "bg-accent-2", label: "Executing..." },
+    executing: { color: "bg-accent-2", label: "Searching web..." },
     done: { color: "bg-accent-2", label: "Done" },
     error: { color: "bg-red-400", label: "Error" },
   };
