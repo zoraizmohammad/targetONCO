@@ -14,11 +14,13 @@ import { useState } from "react";
 import type { Artifact, PipelineConfig } from "../types";
 import type { PipelineReport } from "../reportTemplates";
 import ReportDrawer from "./ReportDrawer";
+import AskableInsight from "./AskableInsight";
 
 interface Props {
   artifacts: Artifact[];
   pipeline: PipelineConfig;
   reports: PipelineReport[];
+  onAskAgent: (context: string) => void;
 }
 
 type Tab = "findings" | "biomarkers" | "pipeline" | "data";
@@ -54,7 +56,7 @@ const CLINICAL_RECS = [
   { priority: "low" as const, text: "SMA+ CAF population suggests potential TGF-β pathway involvement" },
 ];
 
-export default function DoctorInsightsPanel({ artifacts, pipeline, reports }: Props) {
+export default function DoctorInsightsPanel({ artifacts, pipeline, reports, onAskAgent }: Props) {
   const [activeTab, setActiveTab] = useState<Tab>("findings");
   const [expandedImg, setExpandedImg] = useState<string | null>(null);
 
@@ -109,8 +111,8 @@ export default function DoctorInsightsPanel({ artifacts, pipeline, reports }: Pr
 
       {/* ── Content ──────────────────────────────────────── */}
       <div className="flex-1 overflow-y-auto min-h-0 p-5">
-        {activeTab === "findings" && <FindingsTab />}
-        {activeTab === "biomarkers" && <BiomarkersTab />}
+        {activeTab === "findings" && <FindingsTab onAsk={onAskAgent} />}
+        {activeTab === "biomarkers" && <BiomarkersTab onAsk={onAskAgent} />}
         {activeTab === "pipeline" && <PipelineOverviewTab pipeline={pipeline} artifacts={artifacts} />}
         {activeTab === "data" && <DataArtifactsTab images={images} tables={tables} setExpandedImg={setExpandedImg} />}
       </div>
@@ -136,25 +138,27 @@ export default function DoctorInsightsPanel({ artifacts, pipeline, reports }: Pr
    FINDINGS TAB
    ═══════════════════════════════════════════════════════ */
 
-function FindingsTab() {
+function FindingsTab({ onAsk }: { onAsk: (ctx: string) => void }) {
   return (
     <div className="space-y-5">
       {/* Tissue classification banner */}
-      <div className="bg-amber-500/10 border border-amber-500/20 rounded-xl p-4">
-        <div className="flex items-start gap-3">
-          <svg className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
-          </svg>
-          <div>
-            <h3 className="text-sm font-semibold text-fg">Tissue Classification: Mixed Tumor Type</h3>
-            <p className="text-xs text-fg-2 mt-1 leading-relaxed">
-              Confidence: <span className="text-amber-500 font-medium">Moderate</span> — requires additional
-              markers for definitive diagnosis. Pattern consistent with stromal-rich adenocarcinoma or
-              desmoplastic carcinoma.
-            </p>
+      <AskableInsight context="Tell me more about the tissue classification 'Mixed Tumor Type' — what does moderate confidence mean and what additional markers would clarify the diagnosis?" onAsk={onAsk}>
+        <div className="bg-amber-500/10 border border-amber-500/20 rounded-xl p-4">
+          <div className="flex items-start gap-3">
+            <svg className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+            </svg>
+            <div>
+              <h3 className="text-sm font-semibold text-fg">Tissue Classification: Mixed Tumor Type</h3>
+              <p className="text-xs text-fg-2 mt-1 leading-relaxed">
+                Confidence: <span className="text-amber-500 font-medium">Moderate</span> — requires additional
+                markers for definitive diagnosis. Pattern consistent with stromal-rich adenocarcinoma or
+                desmoplastic carcinoma.
+              </p>
+            </div>
           </div>
         </div>
-      </div>
+      </AskableInsight>
 
       {/* Cell composition */}
       <div className="bg-surface-1 rounded-xl border border-border p-5">
@@ -167,23 +171,29 @@ function FindingsTab() {
         </h3>
         <div className="space-y-3">
           {CELL_POPULATIONS.map((pop) => (
-            <div key={pop.name}>
-              <div className="flex items-center justify-between mb-1">
-                <span className="text-xs text-fg-1 font-medium">{pop.name}</span>
-                <div className="flex items-center gap-2">
-                  {pop.flag && (
-                    <span className="px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-500 text-[10px] font-medium">
-                      {pop.flag}
-                    </span>
-                  )}
-                  <span className="text-xs text-fg-muted">{pop.count.toLocaleString()} ({pop.pct}%)</span>
+            <AskableInsight
+              key={pop.name}
+              context={`Explain the ${pop.name} cell population (${pop.pct}%, ${pop.count.toLocaleString()} cells). Markers: ${pop.markers}.${pop.flag ? ` Flag: ${pop.flag}.` : ""} What does this mean clinically?`}
+              onAsk={onAsk}
+            >
+              <div>
+                <div className="flex items-center justify-between mb-1">
+                  <span className="text-xs text-fg-1 font-medium">{pop.name}</span>
+                  <div className="flex items-center gap-2">
+                    {pop.flag && (
+                      <span className="px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-500 text-[10px] font-medium">
+                        {pop.flag}
+                      </span>
+                    )}
+                    <span className="text-xs text-fg-muted">{pop.count.toLocaleString()} ({pop.pct}%)</span>
+                  </div>
                 </div>
+                <div className="h-2 bg-surface-3 rounded-full overflow-hidden">
+                  <div className={`h-full ${pop.color} rounded-full transition-all`} style={{ width: `${pop.pct}%` }} />
+                </div>
+                <p className="text-[10px] text-fg-muted mt-1">{pop.markers}</p>
               </div>
-              <div className="h-2 bg-surface-3 rounded-full overflow-hidden">
-                <div className={`h-full ${pop.color} rounded-full transition-all`} style={{ width: `${pop.pct}%` }} />
-              </div>
-              <p className="text-[10px] text-fg-muted mt-1">{pop.markers}</p>
-            </div>
+            </AskableInsight>
           ))}
         </div>
       </div>
@@ -198,10 +208,16 @@ function FindingsTab() {
         </h3>
         <div className="space-y-3">
           {SPATIAL_FINDINGS.map((f) => (
-            <div key={f.title} className="bg-surface rounded-lg border border-border p-3">
-              <h4 className="text-xs font-semibold text-fg-1">{f.title}</h4>
-              <p className="text-[11px] text-fg-2 mt-1 leading-relaxed">{f.detail}</p>
-            </div>
+            <AskableInsight
+              key={f.title}
+              context={`Explain the spatial finding "${f.title}": ${f.detail} What is the clinical significance?`}
+              onAsk={onAsk}
+            >
+              <div className="bg-surface rounded-lg border border-border p-3">
+                <h4 className="text-xs font-semibold text-fg-1">{f.title}</h4>
+                <p className="text-[11px] text-fg-2 mt-1 leading-relaxed">{f.detail}</p>
+              </div>
+            </AskableInsight>
           ))}
         </div>
       </div>
@@ -216,12 +232,18 @@ function FindingsTab() {
         </h3>
         <div className="space-y-2">
           {CLINICAL_RECS.map((rec, i) => (
-            <div key={i} className="flex items-start gap-3 p-2.5 rounded-lg hover:bg-surface transition-colors">
-              <span className={`mt-0.5 w-2 h-2 rounded-full shrink-0 ${
-                rec.priority === "high" ? "bg-red-400" : rec.priority === "moderate" ? "bg-amber-400" : "bg-fg-muted"
-              }`} />
-              <p className="text-xs text-fg-1 leading-relaxed">{rec.text}</p>
-            </div>
+            <AskableInsight
+              key={i}
+              context={`Tell me more about this recommendation: "${rec.text}" (priority: ${rec.priority}). Why is this recommended and what would the next steps be?`}
+              onAsk={onAsk}
+            >
+              <div className="flex items-start gap-3 p-2.5 rounded-lg hover:bg-surface transition-colors">
+                <span className={`mt-0.5 w-2 h-2 rounded-full shrink-0 ${
+                  rec.priority === "high" ? "bg-red-400" : rec.priority === "moderate" ? "bg-amber-400" : "bg-fg-muted"
+                }`} />
+                <p className="text-xs text-fg-1 leading-relaxed">{rec.text}</p>
+              </div>
+            </AskableInsight>
           ))}
         </div>
       </div>
@@ -233,7 +255,7 @@ function FindingsTab() {
    BIOMARKERS TAB
    ═══════════════════════════════════════════════════════ */
 
-function BiomarkersTab() {
+function BiomarkersTab({ onAsk }: { onAsk: (ctx: string) => void }) {
   return (
     <div className="space-y-5">
       <div className="bg-surface-1 rounded-xl border border-border p-5">
@@ -246,24 +268,30 @@ function BiomarkersTab() {
 
         <div className="space-y-3">
           {BIOMARKER_FLAGS.map((b) => (
-            <div key={b.marker} className="bg-surface rounded-xl border border-border p-4">
-              <div className="flex items-center gap-2 mb-2">
-                <code className="px-2 py-0.5 rounded-md bg-accent/10 text-accent text-xs font-mono font-medium">
-                  {b.marker}
-                </code>
-                <span className={`px-2 py-0.5 rounded-full text-[10px] font-medium ${
-                  b.severity === "high"
-                    ? "bg-red-500/10 text-red-400"
-                    : b.severity === "moderate"
-                      ? "bg-amber-500/10 text-amber-400"
-                      : "bg-surface-3 text-fg-muted"
-                }`}>
-                  {b.severity}
-                </span>
+            <AskableInsight
+              key={b.marker}
+              context={`Tell me about the ${b.marker} biomarker: "${b.finding}" — significance: "${b.significance}" (severity: ${b.severity}). What does this mean for diagnosis and treatment?`}
+              onAsk={onAsk}
+            >
+              <div className="bg-surface rounded-xl border border-border p-4">
+                <div className="flex items-center gap-2 mb-2">
+                  <code className="px-2 py-0.5 rounded-md bg-accent/10 text-accent text-xs font-mono font-medium">
+                    {b.marker}
+                  </code>
+                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-medium ${
+                    b.severity === "high"
+                      ? "bg-red-500/10 text-red-400"
+                      : b.severity === "moderate"
+                        ? "bg-amber-500/10 text-amber-400"
+                        : "bg-surface-3 text-fg-muted"
+                  }`}>
+                    {b.severity}
+                  </span>
+                </div>
+                <p className="text-xs text-fg-1 font-medium">{b.finding}</p>
+                <p className="text-[11px] text-fg-2 mt-1 leading-relaxed">{b.significance}</p>
               </div>
-              <p className="text-xs text-fg-1 font-medium">{b.finding}</p>
-              <p className="text-[11px] text-fg-2 mt-1 leading-relaxed">{b.significance}</p>
-            </div>
+            </AskableInsight>
           ))}
         </div>
       </div>
@@ -279,7 +307,8 @@ function BiomarkersTab() {
             return (
               <span
                 key={m}
-                className={`px-2.5 py-1 rounded-full text-[11px] font-mono border ${
+                onClick={() => onAsk(`Tell me about the ${m} marker — what does it indicate and what were the findings from this analysis?`)}
+                className={`px-2.5 py-1 rounded-full text-[11px] font-mono border cursor-pointer hover:ring-1 hover:ring-accent/40 transition-all ${
                   flagged
                     ? flagged.severity === "high"
                       ? "bg-red-500/5 border-red-500/20 text-red-400"
@@ -288,6 +317,7 @@ function BiomarkersTab() {
                         : "bg-surface-2 border-border text-fg-2"
                     : "bg-surface-2 border-border text-fg-muted"
                 }`}
+                title="Click to ask agent"
               >
                 {m}
               </span>

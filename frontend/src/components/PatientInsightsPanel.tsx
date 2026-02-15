@@ -12,9 +12,11 @@
 import { useState } from "react";
 import type { PipelineReport, StageImage } from "../reportTemplates";
 import ReportDrawer from "./ReportDrawer";
+import AskableInsight from "./AskableInsight";
 
 interface Props {
   reports: PipelineReport[];
+  onAskAgent: (context: string) => void;
 }
 
 /** Collect patient-friendly images from reports (skip empty stages) */
@@ -30,7 +32,7 @@ function collectImages(reports: PipelineReport[]): { src: string; caption: strin
   return imgs;
 }
 
-export default function PatientInsightsPanel({ reports }: Props) {
+export default function PatientInsightsPanel({ reports, onAskAgent }: Props) {
   const [showFullSummary, setShowFullSummary] = useState(false);
   const [showVisuals, setShowVisuals] = useState(false);
   const [expandedImg, setExpandedImg] = useState<string | null>(null);
@@ -56,23 +58,28 @@ export default function PatientInsightsPanel({ reports }: Props) {
       <div className="flex-1 overflow-y-auto min-h-0 p-5 space-y-5">
 
         {/* Status card */}
-        <div className="bg-accent/5 border border-accent/15 rounded-xl p-5">
-          <div className="flex items-center gap-3 mb-3">
-            <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center">
-              <svg className="w-5 h-5 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
+        <AskableInsight
+          context="Can you explain what the analysis of my tissue sample found? 3,520 cells were examined — what does that mean?"
+          onAsk={onAskAgent}
+        >
+          <div className="bg-accent/5 border border-accent/15 rounded-xl p-5">
+            <div className="flex items-center gap-3 mb-3">
+              <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center">
+                <svg className="w-5 h-5 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div>
+                <h2 className="text-base font-semibold text-fg">Analysis Complete</h2>
+                <p className="text-xs text-fg-2">Your tissue sample has been fully analyzed</p>
+              </div>
             </div>
-            <div>
-              <h2 className="text-base font-semibold text-fg">Analysis Complete</h2>
-              <p className="text-xs text-fg-2">Your tissue sample has been fully analyzed</p>
-            </div>
+            <p className="text-sm text-fg-1 leading-relaxed">
+              We examined <strong>3,520 individual cells</strong> from your tissue sample using
+              advanced imaging technology. Here's what we found.
+            </p>
           </div>
-          <p className="text-sm text-fg-1 leading-relaxed">
-            We examined <strong>3,520 individual cells</strong> from your tissue sample using
-            advanced imaging technology. Here's what we found.
-          </p>
-        </div>
+        </AskableInsight>
 
         {/* Key findings */}
         <div className="bg-surface-1 rounded-xl border border-border p-5">
@@ -83,21 +90,36 @@ export default function PatientInsightsPanel({ reports }: Props) {
             What We Found
           </h3>
           <div className="space-y-4">
-            <FindingCard
-              icon="cells"
-              title="Three types of cells identified"
-              description="Your tissue sample contains a mix of structural cells (68%), surface lining cells (18%), and immune cells (14%). This mix of cell types is important for understanding your tissue."
-            />
-            <FindingCard
-              icon="immune"
-              title="Immune system activity detected"
-              description="About 14% of the cells in your sample are immune cells (specifically macrophages). These are cells your body uses to respond to changes in tissue. Your doctor will evaluate what this means for your care."
-            />
-            <FindingCard
-              icon="structure"
-              title="Tissue structure analyzed"
-              description="The cells show a specific pattern of organization. The immune cells are found around clusters of other cells. Your care team will use this information alongside other tests."
-            />
+            <AskableInsight
+              context="What does it mean that three types of cells were found — structural (68%), surface lining (18%), and immune (14%)? Is this normal?"
+              onAsk={onAskAgent}
+            >
+              <FindingCard
+                icon="cells"
+                title="Three types of cells identified"
+                description="Your tissue sample contains a mix of structural cells (68%), surface lining cells (18%), and immune cells (14%). This mix of cell types is important for understanding your tissue."
+              />
+            </AskableInsight>
+            <AskableInsight
+              context="I see that 14% of cells are immune cells (macrophages). What are macrophages and what does immune system activity in my tissue mean?"
+              onAsk={onAskAgent}
+            >
+              <FindingCard
+                icon="immune"
+                title="Immune system activity detected"
+                description="About 14% of the cells in your sample are immune cells (specifically macrophages). These are cells your body uses to respond to changes in tissue. Your doctor will evaluate what this means for your care."
+              />
+            </AskableInsight>
+            <AskableInsight
+              context="The results mention that immune cells are found around clusters of other cells. What does this tissue structure pattern mean?"
+              onAsk={onAskAgent}
+            >
+              <FindingCard
+                icon="structure"
+                title="Tissue structure analyzed"
+                description="The cells show a specific pattern of organization. The immune cells are found around clusters of other cells. Your care team will use this information alongside other tests."
+              />
+            </AskableInsight>
           </div>
         </div>
 
@@ -131,17 +153,26 @@ export default function PatientInsightsPanel({ reports }: Props) {
                   {images.map((img, i) => (
                     <div
                       key={`${img.src}-${i}`}
-                      className="group rounded-xl border border-border bg-surface overflow-hidden cursor-pointer hover:border-accent/40 transition-all hover:shadow-lg hover:shadow-accent/5"
-                      onClick={() => setExpandedImg(img.src)}
+                      className="group/img relative rounded-xl border border-border bg-surface overflow-hidden cursor-pointer hover:border-accent/40 transition-all hover:shadow-lg hover:shadow-accent/5"
                     >
                       <img
                         src={img.src}
                         alt={img.caption}
                         className="w-full h-auto"
                         loading="lazy"
+                        onClick={() => setExpandedImg(img.src)}
                       />
-                      <div className="px-3 py-2 text-[10px] text-fg-muted border-t border-border">
-                        {img.caption}
+                      <div className="px-3 py-2 text-[10px] text-fg-muted border-t border-border flex items-center justify-between">
+                        <span>{img.caption}</span>
+                        <button
+                          onClick={(e) => { e.stopPropagation(); onAskAgent(`What does this image show? Image: "${img.caption}"`); }}
+                          className="opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center gap-1 px-2 py-0.5 rounded-full bg-accent text-white text-[9px] font-medium"
+                        >
+                          <svg className="w-2.5 h-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" />
+                          </svg>
+                          Ask
+                        </button>
                       </div>
                     </div>
                   ))}
@@ -152,19 +183,24 @@ export default function PatientInsightsPanel({ reports }: Props) {
         )}
 
         {/* What happens next */}
-        <div className="bg-surface-1 rounded-xl border border-border p-5">
-          <h3 className="text-sm font-semibold text-fg mb-4 flex items-center gap-2">
-            <svg className="w-4 h-4 text-accent-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
-            </svg>
-            What Happens Next
-          </h3>
-          <div className="space-y-3">
-            <NextStep number={1} text="Your doctor will review these detailed results along with your other medical information." />
-            <NextStep number={2} text="Additional tests may be recommended to get the most complete picture possible." />
-            <NextStep number={3} text="Your care team will discuss the findings and any next steps with you at your appointment." />
+        <AskableInsight
+          context="What are the next steps after my tissue analysis is complete? What should I expect at my next appointment?"
+          onAsk={onAskAgent}
+        >
+          <div className="bg-surface-1 rounded-xl border border-border p-5">
+            <h3 className="text-sm font-semibold text-fg mb-4 flex items-center gap-2">
+              <svg className="w-4 h-4 text-accent-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+              </svg>
+              What Happens Next
+            </h3>
+            <div className="space-y-3">
+              <NextStep number={1} text="Your doctor will review these detailed results along with your other medical information." />
+              <NextStep number={2} text="Additional tests may be recommended to get the most complete picture possible." />
+              <NextStep number={3} text="Your care team will discuss the findings and any next steps with you at your appointment." />
+            </div>
           </div>
-        </div>
+        </AskableInsight>
 
         {/* Helpful facts */}
         <div className="bg-surface-1 rounded-xl border border-border p-5">
@@ -175,9 +211,24 @@ export default function PatientInsightsPanel({ reports }: Props) {
             Good to Know
           </h3>
           <div className="space-y-3">
-            <FactCard text="This analysis used spatial proteomics — a technology that can identify proteins on the surface of individual cells and map where they are in your tissue." />
-            <FactCard text="Having immune cells in your tissue is completely normal. Your doctor uses the specific type and amount to inform your care plan." />
-            <FactCard text="This test looked at 19 different protein markers on each cell, providing much more detail than traditional tests." />
+            <AskableInsight
+              context="What is spatial proteomics and how does it work? How is it different from a regular biopsy?"
+              onAsk={onAskAgent}
+            >
+              <FactCard text="This analysis used spatial proteomics — a technology that can identify proteins on the surface of individual cells and map where they are in your tissue." />
+            </AskableInsight>
+            <AskableInsight
+              context="Is it normal to have immune cells in tissue? What do the types and amounts of immune cells tell my doctor?"
+              onAsk={onAskAgent}
+            >
+              <FactCard text="Having immune cells in your tissue is completely normal. Your doctor uses the specific type and amount to inform your care plan." />
+            </AskableInsight>
+            <AskableInsight
+              context="What are the 19 protein markers that were tested? What can they tell us about my tissue?"
+              onAsk={onAskAgent}
+            >
+              <FactCard text="This test looked at 19 different protein markers on each cell, providing much more detail than traditional tests." />
+            </AskableInsight>
           </div>
         </div>
 
