@@ -24,8 +24,9 @@ from biomni.config import default_config
 from biomni.utils import read_module2api
 
 
-# The full-pipeline skill is always injected (covers all MCMICRO steps)
+# Skills always injected into the system prompt
 FULL_PIPELINE_SKILL = "pipeline/full_mcmicro_pipeline.md"
+VECTOR_SEARCH_SKILL = "search/vector_search.md"
 
 
 class ClaudeSDKAgent:
@@ -150,23 +151,40 @@ class ClaudeSDKAgent:
         return ""
 
     def _build_system_prompt_with_skill(self) -> str:
-        """Build system prompt with the full-pipeline skill always injected.
+        """Build system prompt with always-on skills injected.
         
         Returns:
-            Complete system prompt with full-pipeline skill
+            Complete system prompt with pipeline + vector search skills
         """
-        skill_content = self._load_skill(FULL_PIPELINE_SKILL)
-        
-        if skill_content:
+        prompt = self.base_system_prompt
+
+        # Inject full MCMICRO pipeline skill
+        pipeline_content = self._load_skill(FULL_PIPELINE_SKILL)
+        if pipeline_content:
             print(f"📚 Skill activated: Full MCMICRO Pipeline")
-            return f"""{self.base_system_prompt}
+            prompt += f"""
 
 ## 📚 ACTIVE SKILL — Full MCMICRO Pipeline (Follow This Methodology!)
 
-{skill_content}
+{pipeline_content}
 """
-        print("⚠️  Warning: Full-pipeline skill file not found, running without skill injection")
-        return self.base_system_prompt
+        else:
+            print("⚠️  Warning: Full-pipeline skill file not found")
+
+        # Inject vector search skill
+        search_content = self._load_skill(VECTOR_SEARCH_SKILL)
+        if search_content:
+            print(f"📚 Skill activated: Vector Search (Elasticsearch)")
+            prompt += f"""
+
+## 📚 ACTIVE SKILL — Vector Search (Find Similar Tissues & Cells)
+
+{search_content}
+"""
+        else:
+            print("⚠️  Warning: Vector search skill file not found")
+
+        return prompt
 
     def _build_base_system_prompt(self) -> str:
         """Build the system prompt for the biomedical agent."""
@@ -220,6 +238,30 @@ Biomni tools auto-detect and use available container runtime (Docker, Apptainer,
 - On HPC cluster: Apptainer/Singularity is preferred
 All tools accept `container_runtime` parameter: "auto" (default), "docker", "apptainer", "singularity"
 
+## Vector Search — Find Similar Patients & Cells
+
+You have access to an Elasticsearch-backed vector search system that compares tissue
+quantification profiles against a database of Orion-CRC colorectal cancer patients.
+
+**When to use:** After MCMICRO quantification produces a CSV, or when the user asks
+to find similar patients/cells, compare tissue profiles, or look up clinical outcomes.
+
+**Quick usage:**
+```python
+from vector_search.elastic import VectorSearchClient
+vs = VectorSearchClient()
+
+# Tissue-level: find patients with similar overall marker profiles
+hits = vs.search_tissue_from_csv("path/to/quantification.csv", patient_id="sample", k=5)
+
+# Cell-level: find similar individual cells
+hits = vs.search_cell_from_csv("path/to/quantification.csv", cell_index=0, k=10)
+
+# Each hit contains: patient_id, _score, clinical (diagnosis, stage, mmr_status, pfs_days, treatment, recurrence)
+```
+
+See the Vector Search skill section below for full API details and filtering options.
+
 ## Instructions
 1. Analyze the user's biomedical task
 2. Explore and understand the data first by printing intermediate results
@@ -228,6 +270,7 @@ All tools accept `container_runtime` parameter: "auto" (default), "docker", "app
 5. **Wait for each step to finish.** Do not interrupt long-running processes.
 6. Print results clearly and save outputs to the specified directory
 7. Explain your findings
+8. If the user asks to compare or search for similar tissues/cells, use the Vector Search API
 
 Solve the user's task step by step using the available tools.
 """
