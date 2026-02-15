@@ -210,7 +210,7 @@ export default function App() {
             <div className="resize-handle" onMouseDown={onDragCol} />
 
             <div className="flex-1 overflow-hidden min-w-0">
-              <PatientInsightsPanel />
+              <PatientInsightsPanel reports={reports} />
             </div>
           </>
         )}

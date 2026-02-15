@@ -3,17 +3,39 @@
  *
  * Presents analysis results in plain, reassuring language:
  *  - Key findings explained simply
+ *  - Visual results from the analysis (images patients can explore)
  *  - What the results mean for them
  *  - Actionable next-step recommendations
- *  - Optional expandable summary for those who want more detail
- *
- * All medical jargon is translated to patient-friendly language.
+ *  - Optional expandable detailed summary
  */
 
 import { useState } from "react";
+import type { PipelineReport, StageImage } from "../reportTemplates";
+import ReportDrawer from "./ReportDrawer";
 
-export default function PatientInsightsPanel() {
+interface Props {
+  reports: PipelineReport[];
+}
+
+/** Collect patient-friendly images from reports (skip empty stages) */
+function collectImages(reports: PipelineReport[]): { src: string; caption: string; type?: "image" | "html" }[] {
+  const imgs: StageImage[] = [];
+  for (const r of reports) {
+    for (const s of r.stages) {
+      for (const img of s.images) {
+        if (img.type !== "html") imgs.push(img);
+      }
+    }
+  }
+  return imgs;
+}
+
+export default function PatientInsightsPanel({ reports }: Props) {
   const [showFullSummary, setShowFullSummary] = useState(false);
+  const [showVisuals, setShowVisuals] = useState(false);
+  const [expandedImg, setExpandedImg] = useState<string | null>(null);
+
+  const images = collectImages(reports);
 
   return (
     <div className="flex flex-col h-full bg-surface">
@@ -79,6 +101,56 @@ export default function PatientInsightsPanel() {
           </div>
         </div>
 
+        {/* Visualizations from the analysis */}
+        {images.length > 0 && (
+          <div className="bg-surface-1 rounded-xl border border-border overflow-hidden">
+            <button
+              onClick={() => setShowVisuals(!showVisuals)}
+              className="w-full flex items-center justify-between p-5 hover:bg-surface-2 transition-colors"
+            >
+              <span className="text-sm font-semibold text-fg flex items-center gap-2">
+                <svg className="w-4 h-4 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.41a2.25 2.25 0 013.182 0l2.909 2.91m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+                </svg>
+                Your Analysis Images
+                <span className="px-1.5 py-0.5 rounded-full bg-accent/15 text-accent text-[10px]">
+                  {images.length}
+                </span>
+              </span>
+              <svg className={`w-4 h-4 text-fg-muted transition-transform ${showVisuals ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+              </svg>
+            </button>
+            {showVisuals && (
+              <div className="px-5 pb-5 border-t border-border pt-4">
+                <p className="text-[11px] text-fg-muted mb-4 leading-relaxed">
+                  These images were generated during the analysis of your tissue sample.
+                  Tap any image to see it larger. Your doctor can explain what each one shows.
+                </p>
+                <div className="grid grid-cols-2 gap-3">
+                  {images.map((img, i) => (
+                    <div
+                      key={`${img.src}-${i}`}
+                      className="group rounded-xl border border-border bg-surface overflow-hidden cursor-pointer hover:border-accent/40 transition-all hover:shadow-lg hover:shadow-accent/5"
+                      onClick={() => setExpandedImg(img.src)}
+                    >
+                      <img
+                        src={img.src}
+                        alt={img.caption}
+                        className="w-full h-auto"
+                        loading="lazy"
+                      />
+                      <div className="px-3 py-2 text-[10px] text-fg-muted border-t border-border">
+                        {img.caption}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
         {/* What happens next */}
         <div className="bg-surface-1 rounded-xl border border-border p-5">
           <h3 className="text-sm font-semibold text-fg mb-4 flex items-center gap-2">
@@ -103,15 +175,9 @@ export default function PatientInsightsPanel() {
             Good to Know
           </h3>
           <div className="space-y-3">
-            <FactCard
-              text="This analysis used spatial proteomics — a technology that can identify proteins on the surface of individual cells and map where they are in your tissue."
-            />
-            <FactCard
-              text="Having immune cells in your tissue is completely normal. Your doctor uses the specific type and amount to inform your care plan."
-            />
-            <FactCard
-              text="This test looked at 19 different protein markers on each cell, providing much more detail than traditional tests."
-            />
+            <FactCard text="This analysis used spatial proteomics — a technology that can identify proteins on the surface of individual cells and map where they are in your tissue." />
+            <FactCard text="Having immune cells in your tissue is completely normal. Your doctor uses the specific type and amount to inform your care plan." />
+            <FactCard text="This test looked at 19 different protein markers on each cell, providing much more detail than traditional tests." />
           </div>
         </div>
 
@@ -172,6 +238,20 @@ export default function PatientInsightsPanel() {
           </p>
         </div>
       </div>
+
+      {/* ── Report drawer at bottom ──────────────────────── */}
+      <ReportDrawer reports={reports} />
+
+      {/* ── Lightbox ─────────────────────────────────────── */}
+      {expandedImg && (
+        <div
+          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-8 cursor-pointer"
+          onClick={() => setExpandedImg(null)}
+        >
+          <img src={expandedImg} alt="Expanded" className="max-w-full max-h-full object-contain rounded-xl shadow-2xl" />
+          <button className="absolute top-6 right-6 text-white/60 hover:text-white text-2xl transition-colors">&times;</button>
+        </div>
+      )}
     </div>
   );
 }
