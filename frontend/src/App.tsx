@@ -247,8 +247,6 @@ export default function App() {
                 />
               ) : (
                 <DoctorInsightsPanel
-                  artifacts={artifacts}
-                  pipeline={pipelineConfig}
                   reports={reports}
                   onAskAgent={handleAskAgent}
                   pipelineRunning={pipelineRunning}

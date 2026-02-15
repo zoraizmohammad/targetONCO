@@ -11,21 +11,18 @@
  */
 
 import { useState } from "react";
-import type { Artifact, PipelineConfig } from "../types";
 import type { PipelineReport } from "../reportTemplates";
-import ReportDrawer from "./ReportDrawer";
+import { ReportContent } from "./ReportDrawer";
 import AskableInsight from "./AskableInsight";
 import type { InsightContext } from "./AskableInsight";
 
 interface Props {
-  artifacts: Artifact[];
-  pipeline: PipelineConfig;
   reports: PipelineReport[];
   onAskAgent: (ctx: InsightContext) => void;
   pipelineRunning?: boolean;
 }
 
-type Tab = "findings" | "biomarkers" | "pipeline" | "data";
+type Tab = "findings" | "biomarkers" | "report";
 
 /* ── Static demo findings (derived from one_core_demo outputs) ─── */
 
@@ -58,18 +55,16 @@ const CLINICAL_RECS = [
   { priority: "low" as const, text: "SMA+ CAF population suggests potential TGF-β pathway involvement" },
 ];
 
-export default function DoctorInsightsPanel({ artifacts, pipeline, reports, onAskAgent, pipelineRunning = false }: Props) {
+export default function DoctorInsightsPanel({ reports, onAskAgent, pipelineRunning = false }: Props) {
   const [activeTab, setActiveTab] = useState<Tab>("findings");
   const [expandedImg, setExpandedImg] = useState<string | null>(null);
 
-  const images = artifacts.filter((a) => a.type === "image");
-  const tables = artifacts.filter((a) => a.type === "table");
+  const report = reports[0] ?? null;
 
-  const tabs: { key: Tab; label: string; count?: number }[] = [
+  const tabs: { key: Tab; label: string }[] = [
     { key: "findings", label: "Clinical Findings" },
     { key: "biomarkers", label: "Biomarkers" },
-    { key: "pipeline", label: "Pipeline" },
-    { key: "data", label: "Data", count: (images.length + tables.length) || undefined },
+    { key: "report", label: "Full Report" },
   ];
 
   return (
@@ -96,13 +91,6 @@ export default function DoctorInsightsPanel({ artifacts, pipeline, reports, onAs
               }`}
             >
               {tab.label}
-              {tab.count && tab.count > 0 && (
-                <span className={`ml-1.5 px-1.5 py-0.5 rounded-full text-[10px] ${
-                  activeTab === tab.key ? "bg-accent/15 text-accent" : "bg-surface-3 text-fg-muted"
-                }`}>
-                  {tab.count}
-                </span>
-              )}
               {activeTab === tab.key && (
                 <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-accent rounded-full" />
               )}
@@ -127,16 +115,25 @@ export default function DoctorInsightsPanel({ artifacts, pipeline, reports, onAs
           </div>
         </div>
       ) : (
-        <div className="flex-1 overflow-y-auto min-h-0 p-5">
+        <div className={`flex-1 overflow-y-auto min-h-0 ${activeTab === "report" ? "" : "p-5"}`}>
           {activeTab === "findings" && <FindingsTab onAsk={onAskAgent} />}
           {activeTab === "biomarkers" && <BiomarkersTab onAsk={onAskAgent} />}
-          {activeTab === "pipeline" && <PipelineOverviewTab pipeline={pipeline} artifacts={artifacts} />}
-          {activeTab === "data" && <DataArtifactsTab images={images} tables={tables} setExpandedImg={setExpandedImg} />}
+          {activeTab === "report" && (
+            report
+              ? <ReportContent report={report} onImageClick={setExpandedImg} />
+              : (
+                <div className="flex flex-col items-center justify-center h-full text-center gap-4 opacity-40 p-5">
+                  <svg className="w-12 h-12 text-fg-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={0.75}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+                  </svg>
+                  <p className="text-xs text-fg-muted max-w-[260px] leading-relaxed">
+                    No report available — run a pipeline to generate one
+                  </p>
+                </div>
+              )
+          )}
         </div>
       )}
-
-      {/* ── Report drawer at bottom ──────────────────────── */}
-      <ReportDrawer reports={reports} />
 
       {/* ── Lightbox ─────────────────────────────────────── */}
       {expandedImg && (
@@ -351,106 +348,3 @@ function BiomarkersTab({ onAsk }: { onAsk: (ctx: InsightContext) => void }) {
   );
 }
 
-/* ═══════════════════════════════════════════════════════
-   PIPELINE TAB (reuse from old InsightsPanel)
-   ═══════════════════════════════════════════════════════ */
-
-function PipelineOverviewTab({ pipeline, artifacts }: { pipeline: PipelineConfig; artifacts: Artifact[] }) {
-  const imageCount = artifacts.filter((a) => a.type === "image").length;
-  const hasAny = artifacts.length > 0;
-  const activeStage = hasAny
-    ? Math.min(Math.floor((imageCount + 1) * (pipeline.stages.length / 4)), pipeline.stages.length - 1)
-    : 0;
-
-  return (
-    <div className="space-y-6">
-      <div className="bg-surface-1 rounded-xl border border-border p-5">
-        <h3 className="text-sm font-semibold mb-1.5 text-accent">{pipeline.label}</h3>
-        <p className="text-xs text-fg-2 leading-relaxed">{pipeline.description}</p>
-        <div className="mt-3 flex items-center gap-1.5 text-[11px] text-fg-muted">
-          <span>Input:</span>
-          <code className="bg-surface-2 px-2 py-0.5 rounded-md text-fg-2 font-mono">{pipeline.inputLabel}</code>
-        </div>
-      </div>
-
-      <div>
-        <h4 className="text-xs font-medium text-fg-muted uppercase tracking-wider mb-4">Pipeline Stages</h4>
-        <div className="space-y-0">
-          {pipeline.stages.map((stage, i) => {
-            const isComplete = i < activeStage;
-            const isCurrent = i === activeStage && hasAny;
-            return (
-              <div key={stage} className="flex items-stretch">
-                <div className="flex flex-col items-center mr-3 w-5">
-                  <div className={`w-2.5 h-2.5 rounded-full border-2 shrink-0 ${
-                    isComplete ? "bg-accent-2 border-accent-2" : isCurrent ? "bg-transparent border-accent status-pulse" : "bg-transparent border-fg-muted/40"
-                  }`} />
-                  {i < pipeline.stages.length - 1 && (
-                    <div className={`w-px flex-1 min-h-[28px] ${isComplete ? "bg-accent-2/30" : "bg-border"}`} />
-                  )}
-                </div>
-                <div className="pb-5">
-                  <span className={`text-xs ${isComplete ? "text-accent-2" : isCurrent ? "text-fg font-medium" : "text-fg-muted"}`}>
-                    {stage}
-                  </span>
-                  {isCurrent && <span className="ml-2 text-[10px] text-accent/60">in progress</span>}
-                  {isComplete && <span className="ml-2 text-[10px] text-accent-2/40">done</span>}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ═══════════════════════════════════════════════════════
-   DATA TAB
-   ═══════════════════════════════════════════════════════ */
-
-function DataArtifactsTab({
-  images,
-  tables,
-  setExpandedImg,
-}: {
-  images: Artifact[];
-  tables: Artifact[];
-  setExpandedImg: (v: string | null) => void;
-}) {
-  if (images.length === 0 && tables.length === 0) {
-    return (
-      <div className="flex flex-col items-center justify-center h-full text-center gap-4 opacity-40">
-        <svg className="w-12 h-12 text-fg-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={0.75}>
-          <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5" />
-        </svg>
-        <p className="text-xs text-fg-muted max-w-[260px] leading-relaxed">
-          Plots and data tables will appear here as the pipeline generates them
-        </p>
-      </div>
-    );
-  }
-
-  return (
-    <div className="space-y-4">
-      {images.length > 0 && (
-        <div className="grid grid-cols-1 xl:grid-cols-2 gap-3">
-          {images.map((img) => (
-            <div
-              key={img.id}
-              className="group rounded-xl border border-border bg-surface-1 overflow-hidden cursor-pointer hover:border-accent/40 transition-all hover:shadow-lg hover:shadow-accent/5"
-              onClick={() => setExpandedImg(img.data)}
-            >
-              <img src={img.data} alt={img.label || "Plot"} className="w-full h-auto" />
-              {img.label && (
-                <div className="px-3 py-2.5 text-xs text-fg-muted border-t border-border">
-                  {img.label}
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}

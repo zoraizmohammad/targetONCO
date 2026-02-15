@@ -72,7 +72,7 @@ export default function ReportDrawer({ reports }: Props) {
 }
 
 /* ── Full report renderer ─────────────────────────────── */
-function ReportContent({
+export function ReportContent({
   report,
   onImageClick,
 }: {
