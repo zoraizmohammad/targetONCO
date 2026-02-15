@@ -105,6 +105,13 @@ def test_elasticsearch_retrieval() -> Optional[Dict]:
     """Test Elasticsearch retrieval if available."""
     print("\n📊 Testing Elasticsearch retrieval...")
     
+    # Load environment variables from .env file
+    from pathlib import Path
+    from dotenv import load_dotenv
+    env_path = Path(__file__).parent.parent / ".env"
+    if env_path.exists():
+        load_dotenv(env_path)
+    
     # Check if Elasticsearch is configured
     elastic_cloud_id = os.getenv("ELASTIC_CLOUD_ID")
     elastic_api_key = os.getenv("ELASTIC_API_KEY")
@@ -117,11 +124,19 @@ def test_elasticsearch_retrieval() -> Optional[Dict]:
         from elasticsearch import Elasticsearch
         from medagent.retrieval import retrieve_similar_cases
         
-        es_client = Elasticsearch(
-            cloud_id=elastic_cloud_id,
-            api_key=elastic_api_key,
-            request_timeout=30
-        )
+        # Handle both Cloud ID and URL formats
+        if elastic_cloud_id.startswith('http'):
+            es_client = Elasticsearch(
+                hosts=[elastic_cloud_id],
+                api_key=elastic_api_key,
+                request_timeout=30
+            )
+        else:
+            es_client = Elasticsearch(
+                cloud_id=elastic_cloud_id,
+                api_key=elastic_api_key,
+                request_timeout=30
+            )
         
         if not es_client.ping():
             return {"status": "error", "message": "Cannot connect to Elasticsearch"}

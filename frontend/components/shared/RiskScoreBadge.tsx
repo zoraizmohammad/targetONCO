@@ -24,3 +24,4 @@ export function RiskScoreBadge({ riskScore, className }: RiskScoreBadgeProps) {
   )
 }
 
+

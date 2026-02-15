@@ -46,3 +46,4 @@ export function ReasoningBubble({ bubble, summaryMode }: ReasoningBubbleProps) {
   )
 }
 
+

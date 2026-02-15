@@ -35,9 +35,9 @@ def _generate_embedding(text: str) -> List[float]:
                     "Content-Type": "application/json"
                 },
                 json={
-                    "model": "jina-embeddings-v2-base-en",
-                    "input": [text],
-                    "dimensions": 1024
+                    "model": "jina-embeddings-v3",
+                    "task": "text-matching",
+                    "input": [text]
                 },
                 timeout=30
             )

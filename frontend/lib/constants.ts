@@ -36,3 +36,4 @@ export function getConfidenceColor(value: number): string {
   return CONFIDENCE_COLORS.low
 }
 
+

@@ -97,6 +97,11 @@ def create_index(es_client: Elasticsearch, index_name: str) -> bool:
         # Check if index exists
         if es_client.indices.exists(index=index_name):
             print(f"Index '{index_name}' already exists.")
+            # In non-interactive mode, keep existing index
+            import sys
+            if not sys.stdin.isatty():
+                print(f"Keeping existing index '{index_name}' (non-interactive mode)")
+                return True
             response = input("Do you want to delete and recreate it? (yes/no): ")
             if response.lower() == "yes":
                 es_client.indices.delete(index=index_name)
@@ -144,11 +149,21 @@ def main():
     
     try:
         # Create Elasticsearch client
-        es_client = Elasticsearch(
-            cloud_id=elastic_cloud_id,
-            api_key=elastic_api_key,
-            request_timeout=30
-        )
+        # Handle both Cloud ID and URL formats
+        if elastic_cloud_id.startswith('http'):
+            # If it's a URL, use hosts parameter instead
+            es_client = Elasticsearch(
+                hosts=[elastic_cloud_id],
+                api_key=elastic_api_key,
+                request_timeout=30
+            )
+        else:
+            # Use Cloud ID format
+            es_client = Elasticsearch(
+                cloud_id=elastic_cloud_id,
+                api_key=elastic_api_key,
+                request_timeout=30
+            )
         
         # Test connection
         if not es_client.ping():
