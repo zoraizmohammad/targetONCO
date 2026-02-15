@@ -92,6 +92,14 @@ class VisualizationData:
     confidence_band: Dict[str, Any] = field(default_factory=dict)
     finding_map: Dict[str, Any] = field(default_factory=dict)
     retrieval_cards: List[Dict[str, Any]] = field(default_factory=list)
+    # Enhanced visualization paths
+    annotated_image_path: Optional[str] = None
+    differential_chart_path: Optional[str] = None
+    confidence_distribution_path: Optional[str] = None
+    regional_heatmap_path: Optional[str] = None
+    finding_statistics_path: Optional[str] = None
+    finding_statistics: Dict[str, Any] = field(default_factory=dict)
+    oncological_metrics: Dict[str, Any] = field(default_factory=dict)
 
 
 @dataclass

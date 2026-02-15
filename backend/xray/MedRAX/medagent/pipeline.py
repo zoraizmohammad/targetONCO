@@ -521,10 +521,17 @@ def run_pipeline(
             revised_impression,
             differential
         )
+        # Create output directory for visualizations
+        output_viz_dir = os.path.join(log_dir, "visualizations")
+        os.makedirs(output_viz_dir, exist_ok=True)
+        
         viz_data = generate_visualization_data(
             medrax_output.structured_findings,
             differential,
-            retrieved_cases
+            retrieved_cases,
+            image_path=image_path,
+            output_dir=log_dir,
+            case_id=case_id
         )
         
         logger.info(f"[REPORT] Doctor report sections: {len(doctor_report.findings)} findings, {len(doctor_report.differential)} differential items")

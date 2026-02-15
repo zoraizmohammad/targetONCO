@@ -50,6 +50,7 @@ dependencies = [
     "scikit-image>=0.18.0",
     "opencv-python>=4.8.0",
     "matplotlib>=3.8.0",
+    "seaborn>=0.12.0",
     "diffusers>=0.20.0",
     "pydicom>=2.3.0",
     "pylibjpeg>=1.0.0",
