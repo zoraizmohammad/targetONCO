@@ -4,12 +4,15 @@ Bayesian differential ranking.
 Computes P(c|f) ∝ prior(c) × ∏ likelihood(f_i | c)
 """
 
+import json
+from pathlib import Path
 from typing import List, Dict
 from medagent.types import DifferentialItem, StructuredFinding
 
 
-# Condition priors (small, conservative)
-CONDITION_PRIORS: Dict[str, float] = {
+# Default condition priors (small, conservative)
+# These will be overridden by dataset priors if available
+_DEFAULT_CONDITION_PRIORS: Dict[str, float] = {
     "Normal": 0.30,
     "Pneumonia": 0.20,
     "Atelectasis": 0.15,
@@ -19,6 +22,42 @@ CONDITION_PRIORS: Dict[str, float] = {
     "Pulmonary Edema": 0.07,
     "Mass/Nodule": 0.05,
 }
+
+
+def _load_dataset_priors() -> Dict[str, float]:
+    """
+    Load priors from dataset if available, otherwise use defaults.
+    
+    Returns:
+        Dictionary of condition priors
+    """
+    priors_file = Path(__file__).parent.parent / "medagent" / "fixtures" / "differential_priors.json"
+    
+    if priors_file.exists():
+        try:
+            with open(priors_file, "r") as f:
+                dataset_priors = json.load(f)
+            
+            # Merge with defaults, ensuring all conditions are present
+            merged_priors = _DEFAULT_CONDITION_PRIORS.copy()
+            merged_priors.update(dataset_priors)
+            
+            # Ensure Mass/Nodule has minimum boost if dataset has cancer cases
+            if "Mass/Nodule" in dataset_priors and dataset_priors["Mass/Nodule"] > 0:
+                merged_priors["Mass/Nodule"] = max(merged_priors["Mass/Nodule"], 0.15)
+            
+            return merged_priors
+        except Exception as e:
+            print(f"Warning: Could not load dataset priors: {e}, using defaults")
+    
+    # Fallback: use defaults but boost Mass/Nodule for cancer detection
+    default_priors = _DEFAULT_CONDITION_PRIORS.copy()
+    default_priors["Mass/Nodule"] = 0.15  # Boosted from 0.05
+    return default_priors
+
+
+# Load priors (will use dataset if available)
+CONDITION_PRIORS = _load_dataset_priors()
 
 # Likelihood mappings: P(finding | condition)
 # Values are conservative probabilities
@@ -153,6 +192,27 @@ LIKELIHOODS: Dict[str, Dict[str, float]] = {
         "Pulmonary Edema": 0.0,
         "Mass/Nodule": 0.5,
     },
+    # Cancer-specific likelihood mappings
+    "mass": {
+        "Normal": 0.0,
+        "Pneumonia": 0.1,
+        "Atelectasis": 0.05,
+        "Pleural Effusion": 0.05,
+        "Pneumothorax": 0.0,
+        "Cardiomegaly": 0.0,
+        "Pulmonary Edema": 0.05,
+        "Mass/Nodule": 0.95,  # Very high likelihood for cancer
+    },
+    "nodule": {
+        "Normal": 0.0,
+        "Pneumonia": 0.05,
+        "Atelectasis": 0.05,
+        "Pleural Effusion": 0.05,
+        "Pneumothorax": 0.0,
+        "Cardiomegaly": 0.0,
+        "Pulmonary Edema": 0.05,
+        "Mass/Nodule": 0.95,  # Very high likelihood for cancer
+    },
 }
 
 # Default likelihood for unknown findings
@@ -164,13 +224,19 @@ def get_likelihood(finding_label: str, condition: str) -> float:
     Get likelihood P(finding | condition).
     
     Args:
-        finding_label: Finding label (e.g., "opacity", "normal_lungs")
-        condition: Condition name (e.g., "Pneumonia")
+        finding_label: Finding label (e.g., "opacity", "normal_lungs", "mass", "nodule")
+        condition: Condition name (e.g., "Pneumonia", "Mass/Nodule")
     
     Returns:
         Likelihood value (0.0 - 1.0)
     """
     finding_key = finding_label.lower().replace(" ", "_")
+    
+    # Handle variations of mass/nodule labels
+    if finding_key in ["mass", "masses"]:
+        finding_key = "mass"
+    elif finding_key in ["nodule", "nodules"]:
+        finding_key = "nodule"
     
     if finding_key in LIKELIHOODS:
         return LIKELIHOODS[finding_key].get(condition, DEFAULT_LIKELIHOOD)

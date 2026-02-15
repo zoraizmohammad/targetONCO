@@ -1,0 +1,10 @@
+{
+  "Normal": 0.25,
+  "Pneumonia": 0.18,
+  "Atelectasis": 0.12,
+  "Pleural Effusion": 0.08,
+  "Pneumothorax": 0.04,
+  "Cardiomegaly": 0.07,
+  "Pulmonary Edema": 0.06,
+  "Mass/Nodule": 0.2
+}
