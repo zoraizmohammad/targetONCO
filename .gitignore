@@ -35,3 +35,4 @@ node_modules/
 
 # Jupyter
 .ipynb_checkpoints/
+report_demo/inputs/1.ome.tif

@@ -2,7 +2,7 @@
 
 // --- Pipelines ---
 
-export type PipelineId = "medrax" | "mcmicro" | "embedding";
+export type PipelineId = "medrax" | "mcmicro";
 
 export interface PipelineConfig {
   id: PipelineId;
@@ -28,23 +28,23 @@ export const PIPELINES: PipelineConfig[] = [
   },
   {
     id: "mcmicro",
-    label: "Spatial Proteomics",
+    label: "Spatial Proteomics + RAG",
     shortLabel: "MCMicro",
-    description: "OME-TIFF through MCMicro pipeline to cell annotation with NLP clinical summary",
-    inputLabel: "OME-TIFF file",
-    acceptedFiles: ".tif,.tiff,.ome.tif,.ome.tiff",
-    stages: ["Upload", "MCMicro", "Segmentation", "Quantification", "Cell Annotation", "NLP Summary"],
+    description:
+      "OME-TIFF + markers CSV through the MCMicro pipeline: probability maps, segmentation, " +
+      "quantification, clustering, cell annotation, then embedding generation with RAG retrieval",
+    inputLabel: "OME-TIFF + markers CSV",
+    acceptedFiles: ".tif,.tiff,.ome.tif,.ome.tiff,.csv",
+    stages: [
+      "Upload",
+      "Probability Maps",
+      "Segmentation",
+      "Quantification",
+      "Clustering",
+      "Annotation & Analysis",
+      "Embedding / RAG",
+    ],
     color: "text-emerald-400",
-  },
-  {
-    id: "embedding",
-    label: "Embedding RAG",
-    shortLabel: "Embed/RAG",
-    description: "OME-TIFF to model embeddings with RAG over patient histories and Elasticsearch",
-    inputLabel: "OME-TIFF file",
-    acceptedFiles: ".tif,.tiff,.ome.tif,.ome.tiff",
-    stages: ["Upload", "Model Inference", "Embedding", "RAG Retrieval", "Elasticsearch", "Report"],
-    color: "text-violet-400",
   },
 ];
 

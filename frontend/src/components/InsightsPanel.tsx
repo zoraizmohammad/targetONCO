@@ -28,62 +28,59 @@ export default function InsightsPanel({ artifacts, pipeline, reports }: Props) {
 
   return (
     <div className="flex flex-col h-full bg-surface">
-      {/* ── Header ─────────────────────────────────────── */}
-      <div className="flex items-center gap-2 px-4 py-2 border-b border-border bg-surface-1 shrink-0">
-        <svg
-          className="w-4 h-4 text-accent"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          strokeWidth={2}
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5"
-          />
-        </svg>
-        <span className="text-xs font-medium text-fg-1">
-          Insights Dashboard
-        </span>
-        <span className={`text-[10px] ml-auto ${pipeline.color} opacity-60`}>
-          {pipeline.label}
-        </span>
-      </div>
-
-      {/* ── Tabs ───────────────────────────────────────── */}
-      <div className="flex gap-0 border-b border-border bg-surface-1 shrink-0">
-        {tabs.map((tab) => (
-          <button
-            key={tab.key}
-            onClick={() => setActiveTab(tab.key)}
-            className={`px-4 py-2 text-xs font-medium transition-colors relative ${
-              activeTab === tab.key
-                ? "text-accent"
-                : "text-fg-muted hover:text-fg-1"
-            }`}
+      {/* ── Header + Tabs ────────────────────────────────── */}
+      <div className="shrink-0 border-b border-border">
+        <div className="flex items-center gap-3 px-5 pt-3 pb-0">
+          <svg
+            className="w-4 h-4 text-accent"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            strokeWidth={1.5}
           >
-            {tab.label}
-            {tab.count && tab.count > 0 && (
-              <span
-                className={`ml-1.5 px-1.5 py-0.5 rounded-full text-[10px] ${
-                  activeTab === tab.key
-                    ? "bg-accent/15 text-accent"
-                    : "bg-surface-3 text-fg-muted"
-                }`}
-              >
-                {tab.count}
-              </span>
-            )}
-            {activeTab === tab.key && (
-              <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-accent" />
-            )}
-          </button>
-        ))}
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5"
+            />
+          </svg>
+          <span className="text-sm font-medium text-fg">Insights</span>
+        </div>
+
+        {/* Tabs */}
+        <div className="flex gap-0 px-5 mt-2">
+          {tabs.map((tab) => (
+            <button
+              key={tab.key}
+              onClick={() => setActiveTab(tab.key)}
+              className={`px-4 py-2.5 text-xs font-medium transition-colors relative ${
+                activeTab === tab.key
+                  ? "text-accent"
+                  : "text-fg-muted hover:text-fg-2"
+              }`}
+            >
+              {tab.label}
+              {tab.count && tab.count > 0 && (
+                <span
+                  className={`ml-1.5 px-1.5 py-0.5 rounded-full text-[10px] ${
+                    activeTab === tab.key
+                      ? "bg-accent/15 text-accent"
+                      : "bg-surface-3 text-fg-muted"
+                  }`}
+                >
+                  {tab.count}
+                </span>
+              )}
+              {activeTab === tab.key && (
+                <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-accent rounded-full" />
+              )}
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* ── Content ────────────────────────────────────── */}
-      <div className="flex-1 overflow-y-auto min-h-0 p-4">
+      <div className="flex-1 overflow-y-auto min-h-0 p-5">
         {activeTab === "pipeline" && <PipelineTab pipeline={pipeline} artifacts={artifacts} />}
         {activeTab === "visualizations" && (
           <VisualizationsTab
@@ -101,15 +98,15 @@ export default function InsightsPanel({ artifacts, pipeline, reports }: Props) {
       {/* ── Lightbox ───────────────────────────────────── */}
       {expandedImg && (
         <div
-          className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-8 cursor-pointer"
+          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-8 cursor-pointer"
           onClick={() => setExpandedImg(null)}
         >
           <img
             src={expandedImg}
             alt="Expanded plot"
-            className="max-w-full max-h-full object-contain rounded-lg shadow-2xl"
+            className="max-w-full max-h-full object-contain rounded-xl shadow-2xl"
           />
-          <button className="absolute top-6 right-6 text-fg-2 hover:text-fg text-2xl">
+          <button className="absolute top-6 right-6 text-white/60 hover:text-white text-2xl transition-colors">
             &times;
           </button>
         </div>
@@ -126,10 +123,8 @@ function PipelineTab({
   pipeline: PipelineConfig;
   artifacts: Artifact[];
 }) {
-  // Determine which stage we're approximately on based on artifacts
   const imageCount = artifacts.filter((a) => a.type === "image").length;
   const hasAnyArtifact = artifacts.length > 0;
-  // Simple heuristic: stage index based on output presence
   const activeStage = hasAnyArtifact
     ? Math.min(
         Math.floor((imageCount + 1) * (pipeline.stages.length / 4)),
@@ -140,16 +135,16 @@ function PipelineTab({
   return (
     <div className="space-y-6">
       {/* Pipeline description */}
-      <div className="bg-surface-1 rounded-lg border border-border p-4">
-        <h3 className={`text-sm font-semibold mb-1 ${pipeline.color}`}>
+      <div className="bg-surface-1 rounded-xl border border-border p-5">
+        <h3 className="text-sm font-semibold mb-1.5 text-accent">
           {pipeline.label}
         </h3>
         <p className="text-xs text-fg-2 leading-relaxed">
           {pipeline.description}
         </p>
-        <div className="mt-3 flex items-center gap-1 text-[10px] text-fg-muted">
+        <div className="mt-3 flex items-center gap-1.5 text-[11px] text-fg-muted">
           <span>Input:</span>
-          <code className="bg-surface-2 px-1.5 py-0.5 rounded text-fg-2">
+          <code className="bg-surface-2 px-2 py-0.5 rounded-md text-fg-2 font-mono">
             {pipeline.inputLabel}
           </code>
           <span className="ml-1">({pipeline.acceptedFiles})</span>
@@ -158,7 +153,7 @@ function PipelineTab({
 
       {/* Pipeline stages */}
       <div>
-        <h4 className="text-xs font-medium text-fg-2 uppercase tracking-wider mb-3">
+        <h4 className="text-xs font-medium text-fg-muted uppercase tracking-wider mb-4">
           Pipeline Stages
         </h4>
         <div className="space-y-0">
@@ -174,27 +169,27 @@ function PipelineTab({
                   <div
                     className={`w-2.5 h-2.5 rounded-full border-2 shrink-0 ${
                       isComplete
-                        ? "bg-accent border-accent"
+                        ? "bg-accent-2 border-accent-2"
                         : isCurrent
                           ? "bg-transparent border-accent status-pulse"
-                          : "bg-transparent border-fg-muted"
+                          : "bg-transparent border-fg-muted/40"
                     }`}
                   />
                   {i < pipeline.stages.length - 1 && (
                     <div
-                      className={`w-px flex-1 min-h-[24px] ${
-                        isComplete ? "bg-accent/40" : "bg-border"
+                      className={`w-px flex-1 min-h-[28px] ${
+                        isComplete ? "bg-accent-2/30" : "bg-border"
                       }`}
                     />
                   )}
                 </div>
 
                 {/* Label */}
-                <div className="pb-4">
+                <div className="pb-5">
                   <span
                     className={`text-xs ${
                       isComplete
-                        ? "text-accent"
+                        ? "text-accent-2"
                         : isCurrent
                           ? "text-fg font-medium"
                           : "text-fg-muted"
@@ -203,12 +198,12 @@ function PipelineTab({
                     {stage}
                   </span>
                   {isCurrent && (
-                    <span className="ml-2 text-[10px] text-yellow-400/70">
+                    <span className="ml-2 text-[10px] text-accent/60">
                       in progress
                     </span>
                   )}
                   {isComplete && (
-                    <span className="ml-2 text-[10px] text-accent/50">
+                    <span className="ml-2 text-[10px] text-accent-2/40">
                       done
                     </span>
                   )}
@@ -244,7 +239,7 @@ function VisualizationsTab({
       {images.map((img) => (
         <div
           key={img.id}
-          className="group rounded-lg border border-border bg-surface-1 overflow-hidden cursor-pointer hover:border-accent-dim transition-colors"
+          className="group rounded-xl border border-border bg-surface-1 overflow-hidden cursor-pointer hover:border-accent/40 transition-all hover:shadow-lg hover:shadow-accent/5"
           onClick={() => setExpandedImg(img.data)}
         >
           <img
@@ -253,7 +248,7 @@ function VisualizationsTab({
             className="w-full h-auto"
           />
           {img.label && (
-            <div className="px-3 py-2 text-xs text-fg-muted border-t border-border flex items-center justify-between">
+            <div className="px-3 py-2.5 text-xs text-fg-muted border-t border-border flex items-center justify-between">
               <span>{img.label}</span>
               <span className="text-fg-muted opacity-0 group-hover:opacity-100 transition-opacity">
                 Click to expand
@@ -291,10 +286,10 @@ function DataTab({ tables }: { tables: Artifact[] }) {
           return (
             <div
               key={t.id}
-              className="rounded-lg border border-border overflow-x-auto"
+              className="rounded-xl border border-border overflow-x-auto"
             >
               {t.label && (
-                <div className="px-3 py-2 text-xs text-fg-2 bg-surface-1 border-b border-border font-medium">
+                <div className="px-4 py-2.5 text-xs text-fg-2 bg-surface-1 border-b border-border font-medium">
                   {t.label}
                 </div>
               )}
@@ -304,7 +299,7 @@ function DataTab({ tables }: { tables: Artifact[] }) {
                     {parsed.headers.map((h, i) => (
                       <th
                         key={i}
-                        className="text-left px-3 py-2 text-fg-2 font-medium border-b border-border"
+                        className="text-left px-4 py-2.5 text-fg-2 font-medium border-b border-border"
                       >
                         {h}
                       </th>
@@ -318,7 +313,7 @@ function DataTab({ tables }: { tables: Artifact[] }) {
                       className="border-b border-border last:border-0 hover:bg-surface-1 transition-colors"
                     >
                       {row.map((cell, ci) => (
-                        <td key={ci} className="px-3 py-1.5 text-fg-2">
+                        <td key={ci} className="px-4 py-2 text-fg-2">
                           {cell}
                         </td>
                       ))}
@@ -333,7 +328,7 @@ function DataTab({ tables }: { tables: Artifact[] }) {
         return (
           <div
             key={t.id}
-            className="rounded-lg border border-border p-3 bg-surface-1"
+            className="rounded-xl border border-border p-4 bg-surface-1"
           >
             <pre className="text-xs text-fg-2 whitespace-pre-wrap font-mono">
               {t.data}
@@ -361,14 +356,14 @@ function FilesTab({ files }: { files: Artifact[] }) {
       {files.map((f) => (
         <div
           key={f.id}
-          className="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-surface-1 transition-colors"
+          className="flex items-center gap-3 px-4 py-2.5 rounded-xl hover:bg-surface-1 transition-colors"
         >
           <svg
             className="w-4 h-4 text-fg-muted shrink-0"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
-            strokeWidth={2}
+            strokeWidth={1.5}
           >
             <path
               strokeLinecap="round"
@@ -405,13 +400,13 @@ function EmptyState({
   };
 
   return (
-    <div className="flex flex-col items-center justify-center h-full text-center gap-3 opacity-40">
+    <div className="flex flex-col items-center justify-center h-full text-center gap-4 opacity-40">
       <svg
-        className="w-10 h-10 text-fg-muted"
+        className="w-12 h-12 text-fg-muted"
         fill="none"
         viewBox="0 0 24 24"
         stroke="currentColor"
-        strokeWidth={1}
+        strokeWidth={0.75}
       >
         <path
           strokeLinecap="round"
@@ -419,7 +414,7 @@ function EmptyState({
           d={iconPaths[icon]}
         />
       </svg>
-      <p className="text-xs text-fg-muted max-w-[240px]">{text}</p>
+      <p className="text-xs text-fg-muted max-w-[260px] leading-relaxed">{text}</p>
     </div>
   );
 }

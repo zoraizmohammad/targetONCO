@@ -11,44 +11,44 @@ interface Props {
 }
 
 const DARK_THEME = {
-  background: "#0f1117",
-  foreground: "#c9d1d9",
-  cursor: "#2dd4bf",
-  cursorAccent: "#0f1117",
-  selectionBackground: "#2dd4bf33",
-  black: "#0f1117",
+  background: "#0d0d14",
+  foreground: "#d0d0e0",
+  cursor: "#a78bfa",
+  cursorAccent: "#0d0d14",
+  selectionBackground: "#a78bfa33",
+  black: "#0d0d14",
   red: "#f87171",
-  green: "#34d399",
+  green: "#22c55e",
   yellow: "#fbbf24",
   blue: "#60a5fa",
-  magenta: "#c084fc",
-  cyan: "#2dd4bf",
-  white: "#e5e7eb",
-  brightBlack: "#6b7280",
+  magenta: "#a78bfa",
+  cyan: "#22d3ee",
+  white: "#ededf5",
+  brightBlack: "#606075",
   brightRed: "#fca5a5",
-  brightGreen: "#6ee7b7",
+  brightGreen: "#4ade80",
   brightYellow: "#fde68a",
   brightBlue: "#93c5fd",
-  brightMagenta: "#d8b4fe",
-  brightCyan: "#5eead4",
-  brightWhite: "#f9fafb",
+  brightMagenta: "#c4b5fd",
+  brightCyan: "#67e8f9",
+  brightWhite: "#f5f5ff",
 };
 
 const LIGHT_THEME = {
-  background: "#f8f9fb",
-  foreground: "#1f2937",
-  cursor: "#16a34a",
-  cursorAccent: "#f8f9fb",
-  selectionBackground: "#16a34a33",
-  black: "#1f2937",
+  background: "#f8f8fc",
+  foreground: "#111120",
+  cursor: "#7c3aed",
+  cursorAccent: "#f8f8fc",
+  selectionBackground: "#7c3aed33",
+  black: "#111120",
   red: "#dc2626",
   green: "#16a34a",
   yellow: "#ca8a04",
   blue: "#2563eb",
   magenta: "#7c3aed",
   cyan: "#0891b2",
-  white: "#f3f4f6",
-  brightBlack: "#6b7280",
+  white: "#f0f0f6",
+  brightBlack: "#8888a0",
   brightRed: "#ef4444",
   brightGreen: "#22c55e",
   brightYellow: "#eab308",
@@ -136,13 +136,13 @@ export default function TerminalPanel({ lines, status, theme = "dark" }: Props) 
   return (
     <div className="flex flex-col h-full bg-surface">
       {/* ── Header ─────────────────────────────────────── */}
-      <div className="flex items-center gap-2 px-4 py-2 border-b border-border bg-surface-1 shrink-0">
+      <div className="flex items-center gap-2 px-5 py-2.5 border-b border-border bg-surface shrink-0">
         <svg
           className="w-4 h-4 text-accent"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
-          strokeWidth={2}
+          strokeWidth={1.5}
         >
           <path
             strokeLinecap="round"
@@ -154,8 +154,8 @@ export default function TerminalPanel({ lines, status, theme = "dark" }: Props) 
           Tool Execution
         </span>
         {status === "executing" && (
-          <span className="ml-auto flex items-center gap-1.5 text-xs text-blue-400">
-            <span className="w-1.5 h-1.5 rounded-full bg-blue-400 status-pulse" />
+          <span className="ml-auto flex items-center gap-1.5 text-xs text-accent-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-accent-2 status-pulse" />
             Running
           </span>
         )}
