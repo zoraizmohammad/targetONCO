@@ -24,11 +24,11 @@ interface Props {
 }
 
 const PIPELINE_HINTS: Record<string, { empty: string; placeholder: string }> = {
-  medrax: {
+  OncoRAX: {
     empty: "Your radiology analysis results will appear here. Ask any question about the findings.",
     placeholder: "What do you want to know?",
   },
-  mcmicro: {
+  OncoPathology: {
     empty: "Your spatial proteomics results will appear here. Ask any question about the analysis.",
     placeholder: "What do you want to know?",
   },
@@ -40,7 +40,7 @@ export default function ChatPanel({ messages, status, onSend, pipeline, prefill,
   const bottomRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
-  const hints = PIPELINE_HINTS[pipeline.id] ?? PIPELINE_HINTS.mcmicro;
+  const hints = PIPELINE_HINTS[pipeline.id] ?? PIPELINE_HINTS.OncoPathology;
 
   // Auto-scroll on new messages
   useEffect(() => {

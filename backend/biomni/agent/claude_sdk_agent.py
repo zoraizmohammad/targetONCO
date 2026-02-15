@@ -25,7 +25,7 @@ from biomni.utils import read_module2api
 
 
 # Skills always injected into the system prompt
-FULL_PIPELINE_SKILL = "pipeline/full_mcmicro_pipeline.md"
+FULL_PIPELINE_SKILL = "pipeline/full_OncoPathology_pipeline.md"
 VECTOR_SEARCH_SKILL = "search/vector_search.md"
 
 
@@ -158,13 +158,13 @@ class ClaudeSDKAgent:
         """
         prompt = self.base_system_prompt
 
-        # Inject full MCMICRO pipeline skill
+        # Inject full OncoPathology pipeline skill
         pipeline_content = self._load_skill(FULL_PIPELINE_SKILL)
         if pipeline_content:
-            print(f"📚 Skill activated: Full MCMICRO Pipeline")
+            print(f"📚 Skill activated: Full OncoPathology Pipeline")
             prompt += f"""
 
-## 📚 ACTIVE SKILL — Full MCMICRO Pipeline (Follow This Methodology!)
+## 📚 ACTIVE SKILL — Full OncoPathology Pipeline (Follow This Methodology!)
 
 {pipeline_content}
 """
@@ -243,7 +243,7 @@ All tools accept `container_runtime` parameter: "auto" (default), "docker", "app
 You have access to an Elasticsearch-backed vector search system that compares tissue
 quantification profiles against a database of Orion-CRC colorectal cancer patients.
 
-**When to use:** After MCMICRO quantification produces a CSV, or when the user asks
+**When to use:** After OncoPathology quantification produces a CSV, or when the user asks
 to find similar patients/cells, compare tissue profiles, or look up clinical outcomes.
 
 **Quick usage:**

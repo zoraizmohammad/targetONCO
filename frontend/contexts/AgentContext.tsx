@@ -11,7 +11,7 @@ interface AgentContextType {
 const AgentContext = createContext<AgentContextType | undefined>(undefined)
 
 export function AgentProvider({ children }: { children: React.ReactNode }) {
-  const [selectedAgent, setSelectedAgent] = useState<AgentType>('medrax')
+  const [selectedAgent, setSelectedAgent] = useState<AgentType>('OncoRAX')
 
   return (
     <AgentContext.Provider value={{ selectedAgent, setSelectedAgent }}>

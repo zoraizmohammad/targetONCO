@@ -79,8 +79,8 @@ This document defines the exact sequence for implementing the MedAgent Command C
 1. Create `lib/mockData.ts`
 2. Implement realistic mock data:
    - 3 patients (John D., Maria L., Robert T.)
-   - 2 radiology reports (MedRAX)
-   - 2 pathology reports (MCMicro)
+   - 2 radiology reports (OncoRAX)
+   - 2 pathology reports (OncoPathology)
    - 2 retrieval summaries (RAG)
    - 10+ reasoning bubbles per agent
    - 10+ log entries per agent
@@ -216,8 +216,8 @@ This document defines the exact sequence for implementing the MedAgent Command C
 **Tasks:**
 1. Create `components/layout/Sidebar.tsx`
 2. Implement agent list:
-   - MedRAX (Cyan accent)
-   - MCMicro (Amber accent)
+   - OncoRAX (Cyan accent)
+   - OncoPathology (Amber accent)
    - RAG (Violet accent)
 3. Add active state highlighting
 4. Implement click handlers
@@ -466,7 +466,7 @@ This document defines the exact sequence for implementing the MedAgent Command C
 **Tasks:**
 1. Create `components/agent/LogEntry.tsx`
 2. Display timestamp
-3. Display agent prefix (MedRAX:, MCMicro:, RAG:)
+3. Display agent prefix (OncoRAX:, OncoPathology:, RAG:)
 4. Display log message
 5. Add fade-in + slide-up animation
 6. Color-code by agent
@@ -666,7 +666,7 @@ This document defines the exact sequence for implementing the MedAgent Command C
 
 **Acceptance Criteria:**
 - [ ] Animation is subtle and professional
-- [ ] Sequence is clear (MedRAX → RAG → MCMicro)
+- [ ] Sequence is clear (OncoRAX → RAG → OncoPathology)
 - [ ] No jank or stuttering
 
 **Estimated Time:** 45 minutes

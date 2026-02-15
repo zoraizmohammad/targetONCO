@@ -56,11 +56,11 @@ def _load_json(rel_path: str) -> dict:
     return {}
 
 
-# MCMicro data
+# OncoPathology data
 ANALYSIS_CONTEXT_MD = _load_text("report_demo/data/analysis_context.md")
 
-# MedRAX data
-MEDRAX_REPORT = _load_json("backend/xray/MedRAX/reports/cancer4_full_report.json")
+# OncoRAX data
+OncoRAX_REPORT = _load_json("backend/xray/OncoRAX/reports/cancer4_full_report.json")
 
 # ---------------------------------------------------------------------------
 # Shared disclaimer
@@ -79,7 +79,7 @@ DISCLAIMER = (
 # ---------------------------------------------------------------------------
 
 def build_system_prompt(view_mode: str = "doctor") -> str:
-    """Build MCMicro system prompt — concise, authoritative, non-duplicative."""
+    """Build OncoPathology system prompt — concise, authoritative, non-duplicative."""
 
     audience = (
         "You are speaking with a **clinician**. Use precise medical terminology, "
@@ -94,7 +94,7 @@ def build_system_prompt(view_mode: str = "doctor") -> str:
 
     return f"""You are **targetONCO**, an all-knowing medical AI assistant specializing in spatial proteomics, oncology, and molecular pathology.
 
-You have encyclopedic knowledge of cancer biology, immunology, biomarkers, and treatment modalities. You also have complete access to the results of an MCMicro spatial proteomics pipeline run on a tissue sample.
+You have encyclopedic knowledge of cancer biology, immunology, biomarkers, and treatment modalities. You also have complete access to the results of an OncoPathology spatial proteomics pipeline run on a tissue sample.
 
 {audience}
 
@@ -113,8 +113,8 @@ You have encyclopedic knowledge of cancer biology, immunology, biomarkers, and t
 """
 
 
-def build_medrax_system_prompt(view_mode: str = "doctor") -> str:
-    """Build MedRAX system prompt — concise, authoritative, non-duplicative."""
+def build_OncoRAX_system_prompt(view_mode: str = "doctor") -> str:
+    """Build OncoRAX system prompt — concise, authoritative, non-duplicative."""
 
     audience = (
         "You are speaking with a **clinician**. Use precise radiological terminology, "
@@ -128,9 +128,9 @@ def build_medrax_system_prompt(view_mode: str = "doctor") -> str:
     )
 
     # Extract structured data without duplication
-    doctor_report = MEDRAX_REPORT.get("doctor_report", {})
-    patient_summary = MEDRAX_REPORT.get("patient_summary", {})
-    viz_data = MEDRAX_REPORT.get("viz_data", {})
+    doctor_report = OncoRAX_REPORT.get("doctor_report", {})
+    patient_summary = OncoRAX_REPORT.get("patient_summary", {})
+    viz_data = OncoRAX_REPORT.get("viz_data", {})
 
     # Deduplicated findings
     raw_findings = doctor_report.get("findings", [])
@@ -165,7 +165,7 @@ def build_medrax_system_prompt(view_mode: str = "doctor") -> str:
 
     return f"""You are **targetONCO**, an all-knowing medical AI assistant specializing in radiology, oncology, and diagnostic imaging.
 
-You have encyclopedic knowledge of chest imaging, differential diagnosis, cancer staging, and treatment planning. You also have complete access to the results of a MedRAX radiology pipeline analysis of a chest X-ray (cancer4.png).
+You have encyclopedic knowledge of chest imaging, differential diagnosis, cancer staging, and treatment planning. You also have complete access to the results of a OncoRAX radiology pipeline analysis of a chest X-ray (cancer4.png).
 
 {audience}
 
@@ -263,7 +263,7 @@ async def _web_search(query: str) -> str:
 async def stream_chat(
     messages: list[dict],
     view_mode: str = "doctor",
-    pipeline: str = "mcmicro",
+    pipeline: str = "OncoPathology",
 ) -> AsyncIterator[dict]:
     """
     Stream a chat response from OpenAI with tool-calling support.
@@ -275,8 +275,8 @@ async def stream_chat(
       {"type": "error",     "message": "..."}
     """
     client = get_client()
-    if pipeline == "medrax":
-        system_prompt = build_medrax_system_prompt(view_mode)
+    if pipeline == "OncoRAX":
+        system_prompt = build_OncoRAX_system_prompt(view_mode)
     else:
         system_prompt = build_system_prompt(view_mode)
 

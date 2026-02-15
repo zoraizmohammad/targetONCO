@@ -2,7 +2,7 @@
 
 // --- Pipelines ---
 
-export type PipelineId = "medrax" | "mcmicro";
+export type PipelineId = "OncoRAX" | "OncoPathology";
 
 export interface PipelineConfig {
   id: PipelineId;
@@ -17,21 +17,21 @@ export interface PipelineConfig {
 
 export const PIPELINES: PipelineConfig[] = [
   {
-    id: "medrax",
+    id: "OncoRAX",
     label: "Radiology Report",
-    shortLabel: "MedRAX",
-    description: "X-ray image through MedRAX to generate a radiology report and clinical summary",
+    shortLabel: "OncoRAX",
+    description: "X-ray image through OncoRAX to generate a radiology report and clinical summary",
     inputLabel: "X-ray image",
     acceptedFiles: ".png,.jpg,.jpeg,.dcm,.dicom",
-    stages: ["Upload", "MedRAX Analysis", "Report Generation", "Summary"],
+    stages: ["Upload", "OncoRAX Analysis", "Report Generation", "Summary"],
     color: "text-blue-400",
   },
   {
-    id: "mcmicro",
+    id: "OncoPathology",
     label: "Spatial Proteomics + RAG",
-    shortLabel: "MCMicro",
+    shortLabel: "OncoPathology",
     description:
-      "OME-TIFF + markers CSV through the MCMicro pipeline: probability maps, segmentation, " +
+      "OME-TIFF + markers CSV through the OncoPathology pipeline: probability maps, segmentation, " +
       "quantification, clustering, cell annotation, then embedding generation with RAG retrieval",
     inputLabel: "OME-TIFF + markers CSV",
     acceptedFiles: ".tif,.tiff,.ome.tif,.ome.tiff,.csv",

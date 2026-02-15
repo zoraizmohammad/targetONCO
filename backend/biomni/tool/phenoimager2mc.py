@@ -1,23 +1,23 @@
 """
-PhenoImager to MCMICRO conversion tools.
+PhenoImager to OncoPathology conversion tools.
 
 This module provides wrapper functions for phenoimager2mc, a tool that formats
-PhenoImager .tif output files to be compatible with the MCMICRO pipeline and ASHLAR.
+PhenoImager .tif output files to be compatible with the OncoPathology pipeline and ASHLAR.
 """
 
 
-def convert_phenoimager_to_mcmicro(
+def convert_phenoimager_to_OncoPathology(
     input_dir: str,
     output_path: str,
     num_markers: int,
     normalization: str = "99th",
     cycle: int | None = None,
 ) -> str:
-    """Convert PhenoImager .tif files to MCMICRO-compatible OME-TIFF format.
+    """Convert PhenoImager .tif files to OncoPathology-compatible OME-TIFF format.
 
     The PhenoImager software outputs one float32 .tif file per tile and cycle
     containing all channels. This function converts them to stacked OME-TIFF files
-    that are compatible with ASHLAR and the MCMICRO pipeline.
+    that are compatible with ASHLAR and the OncoPathology pipeline.
 
     Conversion steps performed:
     - Extraction of metadata from unstandardized tif files
@@ -43,7 +43,7 @@ def convert_phenoimager_to_mcmicro(
     Returns
     -------
     str
-        A research log summarizing the PhenoImager to MCMICRO conversion process and results.
+        A research log summarizing the PhenoImager to OncoPathology conversion process and results.
     """
     import subprocess
     import os
@@ -51,7 +51,7 @@ def convert_phenoimager_to_mcmicro(
     from datetime import datetime
 
     log = []
-    log.append(f"# PhenoImager to MCMICRO Conversion Report")
+    log.append(f"# PhenoImager to OncoPathology Conversion Report")
     log.append(f"Date: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
 
     # Validate normalization method
@@ -90,7 +90,7 @@ def convert_phenoimager_to_mcmicro(
     log.append(f"Command: {full_command}")
 
     try:
-        log.append("Running PhenoImager to MCMICRO conversion...")
+        log.append("Running PhenoImager to OncoPathology conversion...")
         process = subprocess.run(cmd, capture_output=True, text=True, check=True)
         log.append("✓ Conversion completed successfully")
         log.append("\n### Standard Output:")
@@ -120,8 +120,8 @@ def convert_phenoimager_to_mcmicro(
         return "\n".join(log)
 
     log.append("\n## Conclusion")
-    log.append("PhenoImager to MCMICRO conversion completed successfully.")
-    log.append("The output OME-TIFF is now compatible with ASHLAR and MCMICRO pipeline.")
+    log.append("PhenoImager to OncoPathology conversion completed successfully.")
+    log.append("The output OME-TIFF is now compatible with ASHLAR and OncoPathology pipeline.")
 
     return "\n".join(log)
 
@@ -135,10 +135,10 @@ def batch_convert_phenoimager_cycles(
     cycle_dir_pattern: str = "cycle_{cycle}",
     output_filename_pattern: str = "cycle_{cycle}.ome.tif",
 ) -> str:
-    """Batch convert multiple PhenoImager cycles to MCMICRO-compatible format.
+    """Batch convert multiple PhenoImager cycles to OncoPathology-compatible format.
 
     This function processes multiple cycles of PhenoImager data, converting each
-    cycle's .tif files into a single MCMICRO-compatible OME-TIFF file.
+    cycle's .tif files into a single OncoPathology-compatible OME-TIFF file.
 
     Parameters
     ----------
@@ -169,7 +169,7 @@ def batch_convert_phenoimager_cycles(
     from datetime import datetime
 
     log = []
-    log.append(f"# Batch PhenoImager to MCMICRO Conversion Report")
+    log.append(f"# Batch PhenoImager to OncoPathology Conversion Report")
     log.append(f"Date: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
 
     log.append("## Configuration")
@@ -205,7 +205,7 @@ def batch_convert_phenoimager_cycles(
             continue
 
         # Convert this cycle
-        result = convert_phenoimager_to_mcmicro(
+        result = convert_phenoimager_to_OncoPathology(
             input_dir=input_dir,
             output_path=output_path,
             num_markers=num_markers,

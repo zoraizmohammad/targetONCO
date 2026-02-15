@@ -58,10 +58,10 @@ DEMO_DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "report_demo
 if os.path.isdir(DEMO_DATA_DIR):
     app.mount("/api/demo-data", StaticFiles(directory=os.path.abspath(DEMO_DATA_DIR)), name="demo-data")
 
-# Serve MedRAX outputs (visualizations, logs)
-MEDRAX_DIR = os.path.join(BACKEND_DIR, "xray", "MedRAX")
-if os.path.isdir(MEDRAX_DIR):
-    app.mount("/api/medrax", StaticFiles(directory=os.path.abspath(MEDRAX_DIR)), name="medrax")
+# Serve OncoRAX outputs (visualizations, logs)
+OncoRAX_DIR = os.path.join(BACKEND_DIR, "xray", "OncoRAX")
+if os.path.isdir(OncoRAX_DIR):
+    app.mount("/api/OncoRAX", StaticFiles(directory=os.path.abspath(OncoRAX_DIR)), name="OncoRAX")
 
 # ---------------------------------------------------------------------------
 # Upload directory for pipeline input files
@@ -293,7 +293,7 @@ async def chat_endpoint(request: Request):
     body = await request.json()
     messages = body.get("messages", [])
     view_mode = body.get("viewMode", "doctor")
-    pipeline = body.get("pipeline", "mcmicro")
+    pipeline = body.get("pipeline", "OncoPathology")
 
     async def generate():
         try:

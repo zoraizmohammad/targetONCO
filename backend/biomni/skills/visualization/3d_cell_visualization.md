@@ -66,7 +66,7 @@ print(log)
 
 ## Recommended Workflow
 
-1. **Run the MCMICRO pipeline** (segmentation → quantification → clustering)
+1. **Run the OncoPathology pipeline** (segmentation → quantification → clustering)
 2. **Generate the 3D visualization** from the clustered CSV
 3. **Open the HTML file** in a browser: `open ./visualization/cells_3d.html`
 

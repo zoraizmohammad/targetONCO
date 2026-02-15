@@ -6,8 +6,8 @@ Production-grade medical multi-agent dashboard frontend built with Next.js, Type
 
 This is a complete frontend implementation of the MedAgent Command Center, a clinical dashboard that orchestrates three specialized medical AI agents:
 
-- **MedRAX**: X-ray analysis and radiology reporting
-- **MCMicro**: Cell annotation and pathology analysis  
+- **OncoRAX**: X-ray analysis and radiology reporting
+- **OncoPathology**: Cell annotation and pathology analysis  
 - **RAG Agent**: Historical retrieval and context-aware reasoning
 
 ## Tech Stack
@@ -74,7 +74,7 @@ frontend/
 
 ## Key Features
 
-- **Agent Selection**: Switch between MedRAX, MCMicro, and RAG agents
+- **Agent Selection**: Switch between OncoRAX, OncoPathology, and RAG agents
 - **Case Header**: Patient metadata, risk scores, confidence indicators
 - **Agent Reasoning**: Conversational interface with reasoning bubbles
 - **Structured Reports**: Expandable medical report sections
@@ -97,8 +97,8 @@ All data is mocked and lives in `lib/mockData.ts`. This includes:
 
 - **Theme**: Dark clinical (slate-900 background)
 - **Accent Colors**: 
-  - MedRAX: Cyan (#06B6D4)
-  - MCMicro: Amber (#F59E0B)
+  - OncoRAX: Cyan (#06B6D4)
+  - OncoPathology: Amber (#F59E0B)
   - RAG: Violet (#8B5CF6)
 - **Risk Scores**: Green (LOW), Yellow (MEDIUM), Red (HIGH)
 - **Typography**: Inter for UI, JetBrains Mono for logs

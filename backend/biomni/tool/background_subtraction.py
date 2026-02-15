@@ -3,7 +3,7 @@ Background subtraction tools for microscopy images.
 
 This module provides wrapper functions for background_subtraction, a tool that performs
 pixel-by-pixel channel subtraction scaled by exposure times. Primarily developed for
-images produced by the COMET platform and works within the MCMICRO pipeline. Main use
+images produced by the COMET platform and works within the OncoPathology pipeline. Main use
 case is autofluorescence subtraction for multichannel and multicycle images.
 """
 

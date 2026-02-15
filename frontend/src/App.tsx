@@ -2,7 +2,7 @@ import { useState, useCallback, useRef, useEffect } from "react";
 import ChatPanel from "./components/ChatPanel";
 import TerminalPanel from "./components/TerminalPanel";
 import DoctorInsightsPanel from "./components/DoctorInsightsPanel";
-import MedraxInsightsPanel from "./components/MedraxInsightsPanel";
+import OncoRAXInsightsPanel from "./components/OncoRAXInsightsPanel";
 import PatientInsightsPanel from "./components/PatientInsightsPanel";
 import PipelineSelector from "./components/PipelineSelector";
 import AnalysisTabBar from "./components/AnalysisTabBar";
@@ -239,8 +239,8 @@ export default function App() {
             <div className="resize-handle" onMouseDown={onDragCol} />
 
             <div className="flex-1 overflow-hidden min-w-0">
-              {activePipeline === "medrax" ? (
-                <MedraxInsightsPanel
+              {activePipeline === "OncoRAX" ? (
+                <OncoRAXInsightsPanel
                   reports={reports}
                   onAskAgent={handleAskAgent}
                   pipelineRunning={pipelineRunning}

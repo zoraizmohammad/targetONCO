@@ -20,7 +20,7 @@ from vector_search.elastic import VectorSearchClient
 
 vs = VectorSearchClient()
 hits = vs.search_tissue_from_csv(
-    csv_path="/path/to/quantification/sample_cell.csv",  # MCMICRO or Orion CSV
+    csv_path="/path/to/quantification/sample_cell.csv",  # OncoPathology or Orion CSV
     patient_id="my_sample",
     k=5,
 )
@@ -171,9 +171,9 @@ All clinical fields above, plus:
 
 ---
 
-## Common Markers Used (10 shared between Orion-CRC and MCMICRO)
+## Common Markers Used (10 shared between Orion-CRC and OncoPathology)
 
 CD31, CD45, CD4, FOXP3, CD8, CD163, E-cadherin, SMA, Pan-CK, CD3
 
 These markers are automatically mapped between dataset formats. The CSV can be in
-either Orion-CRC format (e.g. `CD8a`, `E-cadherin`) or MCMICRO format (e.g. `CD8A`, `ECAD`).
+either Orion-CRC format (e.g. `CD8a`, `E-cadherin`) or OncoPathology format (e.g. `CD8A`, `ECAD`).

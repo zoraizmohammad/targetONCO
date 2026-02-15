@@ -15,8 +15,8 @@ Key Features:
 - Integrated preprocessing (hotpixel removal, spillover correction)
 - Single-cell measurements and QC visualization
 
-This is different from the MCMICRO pipeline - deep-imcyto provides an integrated end-to-end 
-solution specifically designed for IMC data, whereas MCMICRO uses modular tools.
+This is different from the OncoPathology pipeline - deep-imcyto provides an integrated end-to-end 
+solution specifically designed for IMC data, whereas OncoPathology uses modular tools.
 """
 
 

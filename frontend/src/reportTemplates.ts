@@ -10,7 +10,7 @@
 
 import type { PipelineId } from "./types";
 import { DEMO_TERMINAL_LINES } from "./demoTerminalLog";
-import { DEMO_MEDRAX_TERMINAL_LINES } from "./demoMedraxTerminalLog";
+import { DEMO_OncoRAX_TERMINAL_LINES } from "./demoOncoRAXTerminalLog";
 
 /** Cache-bust static images when template changes */
 const V = "?v=4";
@@ -46,7 +46,7 @@ export interface PipelineReport {
    STAGE TEMPLATES (used for live reports)
    ═══════════════════════════════════════════════════════ */
 
-const MCMICRO_STAGES: Omit<ReportStage, "images">[] = [
+const OncoPathology_STAGES: Omit<ReportStage, "images">[] = [
   {
     id: "probmap",
     stageNumber: 1,
@@ -97,7 +97,7 @@ const MCMICRO_STAGES: Omit<ReportStage, "images">[] = [
   },
 ];
 
-export const MCMICRO_STAGE_TEMPLATES = MCMICRO_STAGES;
+export const OncoPathology_STAGE_TEMPLATES = OncoPathology_STAGES;
 
 export const STAGE_MATCHERS: Record<string, string[]> = {
   probmap: ["probability", "nucleipm", "contourspm", "unmicst"],
@@ -112,15 +112,15 @@ export const STAGE_MATCHERS: Record<string, string[]> = {
    DEMO 1 — Single-Core (one_core_demo / 1.ome.tif)
    ═══════════════════════════════════════════════════════ */
 
-const D1 = "/api/data/MCMicro/one_core_demo";
+const D1 = "/api/data/OncoPathology/one_core_demo";
 
 export const DEMO_SINGLE_CORE_REPORT: PipelineReport = {
   id: "demo-single-core",
-  pipeline: "mcmicro",
+  pipeline: "OncoPathology",
   title: "Single-Core — 1.ome.tif (19 markers, 3 520 cells)",
   timestamp: new Date("2026-02-14T12:00:00").getTime(),
   summary:
-    "Complete MCMicro pipeline analysis of a single tissue core from `1.ome.tif`, " +
+    "Complete OncoPathology pipeline analysis of a single tissue core from `1.ome.tif`, " +
     "a 19-marker spatial proteomics sample. The panel includes immune markers " +
     "(CD45, CD3D, CD8A, CD4, CD14, CD163, CD11B), structural markers (KERATIN, SMA, ECAD), " +
     "and metabolic/functional markers (FDX1, LDH, VDAC1, IBA1, ELANE).\n\n" +
@@ -133,16 +133,16 @@ export const DEMO_SINGLE_CORE_REPORT: PipelineReport = {
     "Tissue classification: Mixed tumor type. Immune infiltration at 14.4% with " +
     "notable CD14/CD163 in the macrophage population and elevated ECAD in epithelial clusters.",
   stages: [
-    { ...MCMICRO_STAGES[0], images: [] },
-    { ...MCMICRO_STAGES[1], images: [] },
+    { ...OncoPathology_STAGES[0], images: [] },
+    { ...OncoPathology_STAGES[1], images: [] },
     {
-      ...MCMICRO_STAGES[2],
+      ...OncoPathology_STAGES[2],
       images: [
         { src: `${D1}/analysis/1_quantification_qc.png${V}`, caption: "Quantification quality control" },
       ],
     },
     {
-      ...MCMICRO_STAGES[3],
+      ...OncoPathology_STAGES[3],
       images: [
         { src: `${D1}/clustering/1_cell_clustered_overview.png${V}`, caption: "Clustering overview — 3 populations" },
         { src: `${D1}/clustering/1_cell_clustered_marker_heatmap.png${V}`, caption: "Marker expression heatmap by cluster" },
@@ -151,7 +151,7 @@ export const DEMO_SINGLE_CORE_REPORT: PipelineReport = {
       ],
     },
     {
-      ...MCMICRO_STAGES[4],
+      ...OncoPathology_STAGES[4],
       images: [
         { src: `${D1}/analysis/1_comprehensive_analysis.png${V}`, caption: "Comprehensive analysis summary" },
         { src: `${D1}/analysis/1_biomarker_analysis.png${V}`, caption: "Biomarker expression analysis" },
@@ -159,7 +159,7 @@ export const DEMO_SINGLE_CORE_REPORT: PipelineReport = {
         { src: `${D1}/analysis/1_final_summary_dashboard.png${V}`, caption: "Final summary dashboard" },
       ],
     },
-    { ...MCMICRO_STAGES[5], images: [] },
+    { ...OncoPathology_STAGES[5], images: [] },
   ],
   terminalLines: DEMO_TERMINAL_LINES,
 };
@@ -168,15 +168,15 @@ export const DEMO_SINGLE_CORE_REPORT: PipelineReport = {
    DEMO 2 — Multi-Core TMA (multi_core_sample)
    ═══════════════════════════════════════════════════════ */
 
-const D2 = "/api/data/MCMicro/multi_core_sample";
+const D2 = "/api/data/OncoPathology/multi_core_sample";
 
 export const DEMO_MULTI_CORE_REPORT: PipelineReport = {
   id: "demo-multi-core",
-  pipeline: "mcmicro",
+  pipeline: "OncoPathology",
   title: "Multi-Core TMA — cHL1 MIBI-TOF (40 ch, 4 cores)",
   timestamp: new Date("2026-02-12T09:30:00").getTime(),
   summary:
-    "Full MCMicro + TMA dearraying pipeline on a classical Hodgkin lymphoma (cHL) " +
+    "Full OncoPathology + TMA dearraying pipeline on a classical Hodgkin lymphoma (cHL) " +
     "tissue microarray imaged with MIBI-TOF. The 40-channel panel includes immune " +
     "markers (CD45, CD3D, CD8A, CD4, CD163), structural markers (KERATIN, SMA, ECAD), " +
     "and metabolic markers (FDX1, LDH, VDAC1).\n\n" +
@@ -291,18 +291,18 @@ export const DEMO_MULTI_CORE_REPORT: PipelineReport = {
 };
 
 /* ═══════════════════════════════════════════════════════
-   DEMO 3 — MedRAX (cancer4 chest X-ray)
+   DEMO 3 — OncoRAX (cancer4 chest X-ray)
    ═══════════════════════════════════════════════════════ */
 
-const MX = "/api/medrax/logs/visualizations";
+const MX = "/api/OncoRAX/logs/visualizations";
 
-export const DEMO_MEDRAX_REPORT: PipelineReport = {
-  id: "demo-medrax-cancer4",
-  pipeline: "medrax",
-  title: "MedRAX — cancer4.png (Chest X-ray)",
+export const DEMO_OncoRAX_REPORT: PipelineReport = {
+  id: "demo-OncoRAX-cancer4",
+  pipeline: "OncoRAX",
+  title: "OncoRAX — cancer4.png (Chest X-ray)",
   timestamp: new Date("2026-02-14T23:02:58").getTime(),
   summary:
-    "MedRAX radiology pipeline analysis of a chest X-ray (`cancer4.png`) using automated " +
+    "OncoRAX radiology pipeline analysis of a chest X-ray (`cancer4.png`) using automated " +
     "classification, report generation, critique, retrieval-augmented comparison, and " +
     "calibrated differential diagnosis.\n\n" +
     "**Key Results:**\n" +
@@ -319,7 +319,7 @@ export const DEMO_MEDRAX_REPORT: PipelineReport = {
       stageNumber: 1,
       title: "Initialization",
       description:
-        "MedRAX agent initialized with CPU-safe tool set: ImageVisualizerTool, " +
+        "OncoRAX agent initialized with CPU-safe tool set: ImageVisualizerTool, " +
         "ChestXRayClassifierTool, ChestXRayReportGeneratorTool, DicomProcessorTool.",
       images: [],
     },
@@ -377,12 +377,12 @@ export const DEMO_MEDRAX_REPORT: PipelineReport = {
       ],
     },
   ],
-  terminalLines: DEMO_MEDRAX_TERMINAL_LINES,
+  terminalLines: DEMO_OncoRAX_TERMINAL_LINES,
 };
 
 /** All pre-populated demo reports */
 export const DEMO_REPORTS: PipelineReport[] = [
   DEMO_MULTI_CORE_REPORT,
   DEMO_SINGLE_CORE_REPORT,
-  DEMO_MEDRAX_REPORT,
+  DEMO_OncoRAX_REPORT,
 ];

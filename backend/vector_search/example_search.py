@@ -16,7 +16,7 @@ from vector_search.elastic import VectorSearchClient
 logging.basicConfig(level=logging.INFO, format="%(asctime)s  %(message)s")
 log = logging.getLogger(__name__)
 
-# The query CSV — MCMICRO quantification output
+# The query CSV — OncoPathology quantification output
 QUERY_CSV = "biomni/data/demo_1/quantification/1_cell.csv"
 
 

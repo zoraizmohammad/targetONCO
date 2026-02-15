@@ -124,7 +124,7 @@ Then launch Docker Desktop. Biomni tools auto-detect Docker on Mac for running c
 Biomni tools automatically detect ARM64 (Apple Silicon) and pull ARM64-optimized images on first use. To pre-download them:
 
 ```bash
-# Core MCMICRO pipeline tools (ARM64 for Mac)
+# Core OncoPathology pipeline tools (ARM64 for Mac)
 docker pull labsyspharm/mcquant:arm64-local
 docker pull labsyspharm/unmicst:arm64-local
 docker pull labsyspharm/scimap:arm64-local

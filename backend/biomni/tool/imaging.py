@@ -350,7 +350,7 @@ def stitch_and_register_tiles_ashlar(
     log.append("\nThe output OME-TIFF can be:")
     log.append("  - Viewed in ImageJ/Fiji, QuPath, or other OME-TIFF viewers")
     log.append("  - Used for downstream quantification and analysis")
-    log.append("  - Imported into MCMICRO pipeline for further processing")
+    log.append("  - Imported into OncoPathology pipeline for further processing")
     
     return "\n".join(log)
 

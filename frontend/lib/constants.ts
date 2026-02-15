@@ -1,13 +1,13 @@
-export type AgentType = 'medrax' | 'mcmicro' | 'rag'
+export type AgentType = 'OncoRAX' | 'OncoPathology' | 'rag'
 
 export const AGENT_CONFIG = {
-  medrax: {
-    name: 'MedRAX',
+  OncoRAX: {
+    name: 'OncoRAX',
     color: '#06B6D4', // cyan-500
     description: 'X-ray analysis and radiology reporting',
   },
-  mcmicro: {
-    name: 'MCMicro',
+  OncoPathology: {
+    name: 'OncoPathology',
     color: '#F59E0B', // amber-500
     description: 'Cell annotation and pathology analysis',
   },

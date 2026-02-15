@@ -292,7 +292,7 @@ class VectorSearchClient:
 
         Parameters
         ----------
-        csv_path   : path to a single-cell quantification CSV (MCMICRO or Orion format)
+        csv_path   : path to a single-cell quantification CSV (OncoPathology or Orion format)
         patient_id : label for the query sample
         k          : number of results
         """

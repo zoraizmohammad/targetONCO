@@ -277,7 +277,7 @@ export default function PatientInsightsPanel({ reports, onAskAgent, pipelineRunn
             <div className="px-5 pb-5 border-t border-border pt-4">
               <div className="text-xs text-fg-2 leading-relaxed space-y-3">
                 <p>
-                  Your tissue sample (labeled 1.ome.tif) was analyzed using the MCMicro spatial proteomics
+                  Your tissue sample (labeled 1.ome.tif) was analyzed using the OncoPathology spatial proteomics
                   pipeline. This is an advanced analysis that looks at proteins on the surface of individual
                   cells and maps their exact location in the tissue.
                 </p>

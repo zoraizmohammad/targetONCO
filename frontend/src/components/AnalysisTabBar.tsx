@@ -29,18 +29,18 @@ interface Props {
 
 /** Accepted file extensions per pipeline — must mirror LandingPage */
 const ACCEPT: Record<string, string> = {
-  medrax: ".png,.jpg,.jpeg",
-  mcmicro: ".tif,.tiff,.ome.tif,.ome.tiff,.csv",
+  OncoRAX: ".png,.jpg,.jpeg",
+  OncoPathology: ".tif,.tiff,.ome.tif,.ome.tiff,.csv",
 };
 
 const ACCEPT_HINT: Record<string, string> = {
-  medrax: ".jpg / .png X-ray",
-  mcmicro: ".ome.tif + markers .csv",
+  OncoRAX: ".jpg / .png X-ray",
+  OncoPathology: ".ome.tif + markers .csv",
 };
 
 const PIPELINE_LABELS: Record<string, string> = {
-  medrax: "MedRAX",
-  mcmicro: "MCMicro",
+  OncoRAX: "OncoRAX",
+  OncoPathology: "OncoPathology",
 };
 
 export default function AnalysisTabBar({
