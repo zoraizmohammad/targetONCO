@@ -60,6 +60,10 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+elasticsearch = [
+    "elasticsearch>=8.0.0",
+    "sentence-transformers>=2.2.0",
+]
 dev = [
     "pytest",
     "black",
