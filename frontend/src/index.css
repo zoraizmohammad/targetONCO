@@ -257,16 +257,21 @@ html {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  /* Default: dark greyscale — same moody vibe as the pipeline variants */
+  /* Base: dark greyscale (always visible underneath) */
   background: radial-gradient(ellipse at 50% 40%, #1e1e2a 0%, #141420 40%, #0a0a12 100%);
-  transition: background 0.6s ease;
 }
 
-/* ── Pipeline-specific backgrounds ── */
-.landing-page.landing-medrax {
+/* ── Color overlay layers (opacity-transitioned for smooth blending) ── */
+.landing-bg-layer {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+.landing-bg-medrax {
   background: radial-gradient(ellipse at 50% 40%, #1e3a5f 0%, #0f1f3a 40%, #070d1a 100%);
 }
-.landing-page.landing-mcmicro {
+.landing-bg-mcmicro {
   background: radial-gradient(ellipse at 50% 40%, #2e1065 0%, #1a0a3e 40%, #0c0518 100%);
 }
 
@@ -274,27 +279,13 @@ html {
   position: absolute;
   border-radius: 50%;
   filter: blur(80px);
-  opacity: 0.25;
   animation: orb-float 8s ease-in-out infinite;
-  transition: opacity 0.6s ease, background 0.6s ease;
+  transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), background 0.7s cubic-bezier(0.4, 0, 0.2, 1);
 }
-/* Brighter orbs when a pipeline is selected */
-.landing-medrax .landing-orb,
-.landing-mcmicro .landing-orb { opacity: 0.4; }
 
-/* MCMicro orbs — purple */
-.landing-mcmicro .landing-orb-1 { background: #7c3aed; }
-.landing-mcmicro .landing-orb-2 { background: #a855f7; }
-.landing-mcmicro .landing-orb-3 { background: #6d28d9; }
-
-/* MedRAX orbs — blue */
-.landing-medrax .landing-orb-1 { background: #2563eb; }
-.landing-medrax .landing-orb-2 { background: #3b82f6; }
-.landing-medrax .landing-orb-3 { background: #1d4ed8; }
-
-.landing-orb-1 { width: 500px; height: 500px; background: #4a4a5a; top: -10%; left: -5%; animation-delay: 0s; }
-.landing-orb-2 { width: 400px; height: 400px; background: #3a3a4a; bottom: -10%; right: -5%; animation-delay: -3s; }
-.landing-orb-3 { width: 300px; height: 300px; background: #555565; top: 40%; left: 50%; transform: translateX(-50%); animation-delay: -5s; }
+.landing-orb-1 { width: 500px; height: 500px; background: #4a4a5a; top: -10%; left: -5%; animation-delay: 0s; opacity: 0.25; }
+.landing-orb-2 { width: 400px; height: 400px; background: #3a3a4a; bottom: -10%; right: -5%; animation-delay: -3s; opacity: 0.25; }
+.landing-orb-3 { width: 300px; height: 300px; background: #555565; top: 40%; left: 50%; transform: translateX(-50%); animation-delay: -5s; opacity: 0.15; }
 
 @keyframes orb-float {
   0%, 100% { transform: translateY(0) scale(1); }
@@ -326,12 +317,7 @@ html {
           mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
   mix-blend-mode: screen;
   opacity: 0.3;
-  transition: opacity 0.6s ease;
-}
-/* Slightly brighter when a pipeline is selected */
-.landing-medrax .landing-hero-img img,
-.landing-mcmicro .landing-hero-img img {
-  opacity: 0.45;
+  transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .landing-hero-left { width: min(44vw, 520px); height: min(34vw, 400px); left: 2%; top: 50%; transform: translateY(-55%) rotate(-3deg); --rot: -3deg; }
 .landing-hero-right { width: min(36vw, 420px); height: min(40vw, 460px); right: 2%; top: 50%; transform: translateY(-45%) rotate(2deg); animation-delay: -4s; --rot: 2deg; }

@@ -173,14 +173,25 @@ const PIPELINES: {
   },
 ];
 
+/** Orb color sets per pipeline */
+const ORB_COLORS: Record<PipelineId, [string, string, string]> = {
+  medrax: ["#2563eb", "#3b82f6", "#1d4ed8"],
+  mcmicro: ["#7c3aed", "#a855f7", "#6d28d9"],
+};
+const ORB_NEUTRAL: [string, string, string] = ["#4a4a5a", "#3a3a4a", "#555565"];
+
 export default function LandingPage({ onEnter }: Props) {
   const [selected, setSelected] = useState<PipelineId | null>(null);
+  const [hovered, setHovered] = useState<PipelineId | null>(null);
   const [files, setFiles] = useState<File[]>([]);
   const [exiting, setExiting] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
   const pipeline = PIPELINES.find((p) => p.id === selected);
-  const t = useMemo(() => (selected ? COLOR_MAP[selected] : NEUTRAL), [selected]);
+
+  // Visual theme: selected takes priority, then hovered, then neutral
+  const activeVisual = selected ?? hovered;
+  const t = useMemo(() => (activeVisual ? COLOR_MAP[activeVisual] : NEUTRAL), [activeVisual]);
 
   const handleFileChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) setFiles(Array.from(e.target.files));
@@ -194,22 +205,32 @@ export default function LandingPage({ onEnter }: Props) {
 
   const canRun = selected && files.length > 0;
 
-  // CSS class on root controls the background gradient + orb colors
-  const bgClass = selected === "medrax" ? "landing-medrax" : selected === "mcmicro" ? "landing-mcmicro" : "";
+  // Compute overlay opacities — selected = full, hovered = partial preview
+  const medraxOpacity = selected === "medrax" ? 1 : hovered === "medrax" && !selected ? 0.55 : 0;
+  const mcmicroOpacity = selected === "mcmicro" ? 1 : hovered === "mcmicro" && !selected ? 0.55 : 0;
+  const heroActive = activeVisual !== null;
+
+  // Orb colors: follow active visual
+  const orbColors = activeVisual ? ORB_COLORS[activeVisual] : ORB_NEUTRAL;
+  const orbOpacity = activeVisual ? 0.4 : 0.25;
 
   return (
-    <div className={`landing-page ${bgClass} ${exiting ? "landing-exit" : "landing-enter"}`}>
-      {/* Animated background orbs */}
-      <div className="landing-orb landing-orb-1" />
-      <div className="landing-orb landing-orb-2" />
-      <div className="landing-orb landing-orb-3" />
+    <div className={`landing-page ${exiting ? "landing-exit" : "landing-enter"}`}>
+      {/* Color overlay layers — opacity-driven for smooth transitions */}
+      <div className="landing-bg-layer landing-bg-medrax" style={{ opacity: medraxOpacity }} />
+      <div className="landing-bg-layer landing-bg-mcmicro" style={{ opacity: mcmicroOpacity }} />
 
-      {/* Hero images */}
+      {/* Animated background orbs — colors driven by inline styles */}
+      <div className="landing-orb landing-orb-1" style={{ background: orbColors[0], opacity: orbOpacity }} />
+      <div className="landing-orb landing-orb-2" style={{ background: orbColors[1], opacity: orbOpacity }} />
+      <div className="landing-orb landing-orb-3" style={{ background: orbColors[2], opacity: orbOpacity * 0.6 }} />
+
+      {/* Hero images — brighter when a pipeline is active */}
       <div className="landing-hero-img landing-hero-left landing-fade-up" style={{ animationDelay: "0.1s" }}>
-        <img src="/images/_20240913_cpub_cgc_header.jpg" alt="" draggable={false} />
+        <img src="/images/_20240913_cpub_cgc_header.jpg" alt="" draggable={false} style={{ opacity: heroActive ? 0.45 : 0.3 }} />
       </div>
       <div className="landing-hero-img landing-hero-right landing-fade-up" style={{ animationDelay: "0.3s" }}>
-        <img src="/images/4C1319AD-C5D9-4E7A-8B414265EDBC8C4C_source.webp" alt="" draggable={false} />
+        <img src="/images/4C1319AD-C5D9-4E7A-8B414265EDBC8C4C_source.webp" alt="" draggable={false} style={{ opacity: heroActive ? 0.45 : 0.3 }} />
       </div>
 
       {/* Content */}
@@ -249,22 +270,26 @@ export default function LandingPage({ onEnter }: Props) {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full">
             {PIPELINES.map((p) => {
               const isThis = selected === p.id;
-              const ct = COLOR_MAP[p.id]; // this card's "active" colors
+              const isHov = hovered === p.id && !selected;
+              const highlight = isThis || isHov;
+              const ct = COLOR_MAP[p.id]; // this card's accent colors
               return (
                 <button
                   key={p.id}
                   onClick={() => { setSelected(p.id); setFiles([]); }}
+                  onMouseEnter={() => setHovered(p.id)}
+                  onMouseLeave={() => setHovered(null)}
                   className={`group relative text-left rounded-2xl border p-5 transition-all duration-300 backdrop-blur-sm ${
-                    isThis
+                    highlight
                       ? `${ct.cardBg} ${ct.cardBorder} ${ct.cardShadow}`
                       : "bg-white/5 border-white/10 hover:bg-white/10 hover:border-white/20"
                   }`}
                 >
                   <div className="flex items-center gap-3 mb-2">
                     <div className={`w-9 h-9 rounded-xl flex items-center justify-center transition-colors duration-300 ${
-                      isThis ? ct.iconBg : "bg-white/10"
+                      highlight ? ct.iconBg : "bg-white/10"
                     }`}>
-                      <svg className={`w-4.5 h-4.5 transition-colors duration-300 ${isThis ? ct.iconColor : "text-white/60"}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                      <svg className={`w-4.5 h-4.5 transition-colors duration-300 ${highlight ? ct.iconColor : "text-white/60"}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                         <path strokeLinecap="round" strokeLinejoin="round" d={p.icon} />
                       </svg>
                     </div>
@@ -275,8 +300,8 @@ export default function LandingPage({ onEnter }: Props) {
                       </svg>
                     )}
                   </div>
-                  <p className={`text-xs leading-relaxed transition-colors duration-300 ${isThis ? ct.textMuted : "text-white/40"}`}>{p.desc}</p>
-                  <p className={`text-[10px] mt-2 font-mono transition-colors duration-300 ${isThis ? ct.textSoftest : "text-white/25"}`}>{p.hint}</p>
+                  <p className={`text-xs leading-relaxed transition-colors duration-300 ${highlight ? ct.textMuted : "text-white/40"}`}>{p.desc}</p>
+                  <p className={`text-[10px] mt-2 font-mono transition-colors duration-300 ${highlight ? ct.textSoftest : "text-white/25"}`}>{p.hint}</p>
                 </button>
               );
             })}
