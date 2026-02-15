@@ -63,28 +63,8 @@ def generate_embedding(text: str) -> List[float]:
         except Exception as e:
             print(f"Warning: Jina API failed ({e}), falling back to sentence-transformers")
     
-    # Fallback to sentence-transformers
-    try:
-        from sentence_transformers import SentenceTransformer
-        # Use a model that supports 1024 dimensions or truncate/pad
-        model = SentenceTransformer('all-MiniLM-L6-v2')  # 384 dims
-        embedding = model.encode(text, convert_to_numpy=True).tolist()
-        
-        # Pad or truncate to 1024 dims
-        if len(embedding) < 1024:
-            embedding = embedding + [0.0] * (1024 - len(embedding))
-        else:
-            embedding = embedding[:1024]
-        
-        return embedding
-    except ImportError:
-        print("ERROR: sentence-transformers not installed.")
-        print("Install with: pip install sentence-transformers>=2.2.0")
-        print("Or set JINA_API_KEY for Jina v2 embeddings")
-        sys.exit(1)
-    except Exception as e:
-        print(f"ERROR: Failed to generate embedding: {e}")
-        sys.exit(1)
+    # No fallback - Jina API key is required
+    raise ValueError("Jina API embedding generation failed. JINA_API_KEY is required.")
 
 
 def load_cases(fixtures_path: str) -> List[Dict[str, Any]]:
