@@ -1,19 +1,14 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import type {
   AgentStatus,
   Artifact,
   Message,
   PipelineId,
-  ServerEvent,
+  ViewMode,
 } from "../types";
 import type { PipelineReport } from "../reportTemplates";
 import { MCMICRO_STAGE_TEMPLATES, STAGE_MATCHERS } from "../reportTemplates";
 import { DEMO_TERMINAL_LINES } from "../demoTerminalLog";
-
-const WS_URL =
-  (window.location.protocol === "https:" ? "wss://" : "ws://") +
-  window.location.host +
-  "/api/ws";
 
 let _msgId = 0;
 const nextId = () => String(++_msgId);
@@ -30,9 +25,6 @@ function matchStage(label: string): string | null {
 }
 
 export function useAgentSocket() {
-  const wsRef = useRef<WebSocket | null>(null);
-  const reconnectTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-
   const [messages, setMessages] = useState<Message[]>([]);
   const [terminalLines, setTerminalLines] = useState<string[]>(DEMO_TERMINAL_LINES);
   const [artifacts, setArtifacts] = useState<Artifact[]>([]);
@@ -40,180 +32,26 @@ export function useAgentSocket() {
   const [activePipeline, setActivePipeline] = useState<PipelineId>("mcmicro");
   const [liveReport, setLiveReport] = useState<PipelineReport | null>(null);
 
-  // Buffer for accumulating streaming assistant text within one turn
-  const assistantBuffer = useRef("");
-  const currentAssistantId = useRef<string | null>(null);
+  // Abort controller for in-flight SSE requests
+  const abortRef = useRef<AbortController | null>(null);
 
-  /* ── Connect / reconnect ────────────────────────────── */
-  const connect = useCallback(() => {
-    if (wsRef.current?.readyState === WebSocket.OPEN) return;
-
-    const ws = new WebSocket(WS_URL);
-    wsRef.current = ws;
-
-    ws.onopen = () => {
-      setStatus("idle");
-    };
-
-    ws.onclose = () => {
-      wsRef.current = null;
-      reconnectTimer.current = setTimeout(connect, 2000);
-    };
-
-    ws.onerror = () => {
-      ws.close();
-    };
-
-    ws.onmessage = (ev) => {
-      try {
-        const event: ServerEvent = JSON.parse(ev.data);
-        handleEvent(event);
-      } catch {
-        // ignore malformed messages
-      }
-    };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  useEffect(() => {
-    connect();
-    return () => {
-      if (reconnectTimer.current) clearTimeout(reconnectTimer.current);
-      wsRef.current?.close();
-    };
-  }, [connect]);
-
-  /* ── Event handler ──────────────────────────────────── */
-  const handleEvent = useCallback((event: ServerEvent) => {
-    switch (event.type) {
-      case "assistant_text": {
-        assistantBuffer.current += event.content;
-        const id = currentAssistantId.current ?? nextId();
-        if (!currentAssistantId.current) {
-          currentAssistantId.current = id;
-          setMessages((prev) => [
-            ...prev,
-            {
-              id,
-              role: "assistant",
-              content: assistantBuffer.current,
-              timestamp: Date.now(),
-            },
-          ]);
-        } else {
-          setMessages((prev) =>
-            prev.map((m) =>
-              m.id === id
-                ? { ...m, content: assistantBuffer.current }
-                : m,
-            ),
-          );
-        }
-        break;
-      }
-
-      case "tool_exec": {
-        const line = `\x1b[36m[${event.tool}]\x1b[0m ${truncate(event.input, 500)}`;
-        setTerminalLines((prev) => [...prev, line]);
-        break;
-      }
-
-      case "tool_result": {
-        const prefix = event.is_error ? "\x1b[31m[ERROR]\x1b[0m " : "";
-        const lines = (prefix + event.output).split("\n");
-        setTerminalLines((prev) => [...prev, ...lines]);
-        break;
-      }
-
-      case "artifact": {
-        const artifact: Artifact = {
-          id: nextId(),
-          type: event.artifact_type,
-          data: event.data,
-          label: event.label ?? "",
-          timestamp: Date.now(),
-        };
-        setArtifacts((prev) => [...prev, artifact]);
-
-        // Auto-accumulate images into the live report by matching stage
-        if (event.artifact_type === "image") {
-          setLiveReport((prev) => {
-            if (!prev) return prev;
-            const stageId = matchStage(event.label ?? "");
-            const stages = prev.stages.map((s) => {
-              if (stageId && s.id === stageId) {
-                return {
-                  ...s,
-                  images: [
-                    ...s.images,
-                    { src: event.data, caption: event.label ?? "Pipeline output" },
-                  ],
-                };
-              }
-              return s;
-            });
-
-            // If no stage matched, append to the last stage
-            if (!stageId && stages.length > 0) {
-              const last = { ...stages[stages.length - 1] };
-              last.images = [
-                ...last.images,
-                { src: event.data, caption: event.label ?? "Pipeline output" },
-              ];
-              stages[stages.length - 1] = last;
-            }
-
-            return { ...prev, stages };
-          });
-        }
-        break;
-      }
-
-      case "status": {
-        if (event.status === "done" || event.status === "error") {
-          assistantBuffer.current = "";
-          currentAssistantId.current = null;
-
-          // When done, update live report summary from last assistant message
-          if (event.status === "done") {
-            setMessages((msgs) => {
-              const lastAssistant = [...msgs].reverse().find((m) => m.role === "assistant");
-              if (lastAssistant) {
-                setLiveReport((prev) => {
-                  if (!prev) return prev;
-                  return { ...prev, summary: lastAssistant.content };
-                });
-              }
-              return msgs;
-            });
-          }
-
-          setStatus(event.status);
-          setTimeout(() => setStatus("idle"), 1500);
-        } else {
-          setStatus(event.status);
-        }
-        break;
-      }
-    }
-  }, []);
-
-  /* ── Actions ────────────────────────────────────────── */
+  /* ── Send chat via REST /api/chat with SSE streaming ── */
   const sendChat = useCallback(
-    (content: string) => {
+    async (content: string, viewMode: ViewMode = "doctor") => {
       if (!content.trim()) return;
 
-      setMessages((prev) => [
-        ...prev,
-        { id: nextId(), role: "user", content, timestamp: Date.now() },
-      ]);
-
-      assistantBuffer.current = "";
-      currentAssistantId.current = null;
+      // Add user message
+      const userMsg: Message = {
+        id: nextId(),
+        role: "user",
+        content,
+        timestamp: Date.now(),
+      };
+      setMessages((prev) => [...prev, userMsg]);
 
       // Lazily create the live report on the first user message
       setLiveReport((prev) => {
-        if (prev) return prev;   // already exists
+        if (prev) return prev;
         const stageTemplates =
           activePipeline === "mcmicro"
             ? MCMICRO_STAGE_TEMPLATES
@@ -228,21 +66,151 @@ export function useAgentSocket() {
         };
       });
 
-      wsRef.current?.send(
-        JSON.stringify({ type: "chat", content, pipeline: activePipeline }),
-      );
+      // Prepare the full conversation history for the API
+      // We need the latest messages including the one we just added
+      const allMessages = [...messages, userMsg].map((m) => ({
+        role: m.role,
+        content: m.content,
+      }));
+
+      setStatus("thinking");
+
+      // Create abort controller for this request
+      if (abortRef.current) abortRef.current.abort();
+      const controller = new AbortController();
+      abortRef.current = controller;
+
+      // Create the assistant message placeholder
+      const assistantId = nextId();
+      let assistantText = "";
+
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: assistantId,
+          role: "assistant",
+          content: "",
+          timestamp: Date.now(),
+        },
+      ]);
+
+      try {
+        const response = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ messages: allMessages, viewMode }),
+          signal: controller.signal,
+        });
+
+        if (!response.ok) {
+          throw new Error(`Chat API returned ${response.status}`);
+        }
+
+        const reader = response.body!.getReader();
+        const decoder = new TextDecoder();
+        let buffer = "";
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split("\n");
+          buffer = lines.pop()!; // keep incomplete line in buffer
+
+          for (const line of lines) {
+            if (!line.startsWith("data: ")) continue;
+            const raw = line.slice(6).trim();
+            if (!raw) continue;
+
+            try {
+              const event = JSON.parse(raw);
+
+              switch (event.type) {
+                case "text":
+                  assistantText += event.content;
+                  setMessages((prev) =>
+                    prev.map((m) =>
+                      m.id === assistantId
+                        ? { ...m, content: assistantText }
+                        : m,
+                    ),
+                  );
+                  break;
+
+                case "searching":
+                  setStatus("executing");
+                  // Add a terminal line showing the web search
+                  setTerminalLines((prev) => [
+                    ...prev,
+                    `\x1b[36m[web_search]\x1b[0m ${event.query}`,
+                  ]);
+                  break;
+
+                case "done":
+                  setStatus("done");
+                  setTimeout(() => setStatus("idle"), 1500);
+                  break;
+
+                case "error":
+                  setStatus("error");
+                  setMessages((prev) =>
+                    prev.map((m) =>
+                      m.id === assistantId
+                        ? {
+                            ...m,
+                            content:
+                              assistantText +
+                              `\n\n> **Error**: ${event.message}`,
+                          }
+                        : m,
+                    ),
+                  );
+                  setTimeout(() => setStatus("idle"), 3000);
+                  break;
+              }
+            } catch {
+              // skip malformed SSE lines
+            }
+          }
+        }
+
+        // Stream ended — ensure status is updated (fallback if no "done" event)
+        setStatus((prev) => {
+          if (prev === "thinking" || prev === "executing") {
+            setTimeout(() => setStatus("idle"), 1500);
+            return "done";
+          }
+          return prev;
+        });
+      } catch (err: unknown) {
+        if ((err as Error).name === "AbortError") return; // cancelled
+        console.error("Chat error:", err);
+        setStatus("error");
+        setMessages((prev) =>
+          prev.map((m) =>
+            m.id === assistantId
+              ? {
+                  ...m,
+                  content:
+                    assistantText +
+                    `\n\n> **Connection error**: ${(err as Error).message ?? "Unknown error"}. Make sure the backend server is running.`,
+                }
+              : m,
+          ),
+        );
+        setTimeout(() => setStatus("idle"), 3000);
+      }
     },
-    [activePipeline],
+    [messages, activePipeline],
   );
 
   const resetSession = useCallback(() => {
-    wsRef.current?.send(JSON.stringify({ type: "reset" }));
+    if (abortRef.current) abortRef.current.abort();
     setMessages([]);
-    setTerminalLines([]);
+    setTerminalLines(DEMO_TERMINAL_LINES);
     setArtifacts([]);
     setLiveReport(null);
-    assistantBuffer.current = "";
-    currentAssistantId.current = null;
     setStatus("idle");
   }, []);
 
@@ -250,14 +218,11 @@ export function useAgentSocket() {
     (id: PipelineId) => {
       if (id !== activePipeline) {
         setActivePipeline(id);
-        // Clear live report when switching pipelines — user must run to create one
         setLiveReport(null);
       }
     },
     [activePipeline],
   );
-
-  // initLiveReport is handled lazily in sendChat — no separate function needed
 
   return {
     messages,
@@ -270,9 +235,4 @@ export function useAgentSocket() {
     resetSession,
     selectPipeline,
   };
-}
-
-/* ── Helpers ──────────────────────────────────────────── */
-function truncate(s: string, max: number): string {
-  return s.length > max ? s.slice(0, max) + "..." : s;
 }

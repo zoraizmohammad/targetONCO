@@ -1,11 +1,13 @@
 """
-targetONCO WebSocket server.
+targetONCO server.
 
-Bridges the React frontend to the Biomni ClaudeSDKAgent via a single
-multiplexed WebSocket. Each SDK message is classified and forwarded
-as a typed JSON event so the frontend can route it to the correct panel
-(chat, terminal, or insights dashboard).
+Two communication paths:
+  1. WebSocket /api/ws  → ClaudeSDKAgent for pipeline execution
+  2. POST     /api/chat → OpenAI-powered Q&A with full analysis context,
+                          web-search tool calling, and streaming (SSE)
 """
+
+from __future__ import annotations
 
 import asyncio
 import json
@@ -14,10 +16,12 @@ import re
 import sys
 import traceback
 
-from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
+
+from chat_agent import stream_chat  # noqa: E402 — local module
 
 # ---------------------------------------------------------------------------
 # Ensure the backend package is importable
@@ -239,6 +243,42 @@ async def websocket_endpoint(ws: WebSocket):
         pass
     except Exception:
         traceback.print_exc()
+
+
+# ---------------------------------------------------------------------------
+# Chat endpoint — OpenAI-powered Q&A with streaming SSE
+# ---------------------------------------------------------------------------
+
+@app.post("/api/chat")
+async def chat_endpoint(request: Request):
+    """
+    Streaming chat endpoint. Expects JSON body:
+      { "messages": [{"role":"user","content":"..."},...], "viewMode": "doctor"|"patient" }
+
+    Returns SSE stream of JSON events:
+      data: {"type":"text","content":"..."}
+      data: {"type":"searching","query":"..."}
+      data: {"type":"done"}
+    """
+    body = await request.json()
+    messages = body.get("messages", [])
+    view_mode = body.get("viewMode", "doctor")
+
+    async def generate():
+        try:
+            async for event in stream_chat(messages, view_mode):
+                yield f"data: {json.dumps(event)}\n\n"
+        except Exception as exc:
+            yield f"data: {json.dumps({'type': 'error', 'message': str(exc)})}\n\n"
+
+    return StreamingResponse(
+        generate(),
+        media_type="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache",
+            "X-Accel-Buffering": "no",
+        },
+    )
 
 
 # ---------------------------------------------------------------------------

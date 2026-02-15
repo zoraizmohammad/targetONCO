@@ -108,7 +108,7 @@ export default function ChatPanel({ messages, status, onSend, pipeline, prefill,
                   <span className="w-1.5 h-1.5 rounded-full bg-accent-2 typing-dot" style={{ animationDelay: "0.15s" }} />
                   <span className="w-1.5 h-1.5 rounded-full bg-accent-2 typing-dot" style={{ animationDelay: "0.3s" }} />
                   <span className="ml-2 text-sm text-fg-muted">
-                    {status === "thinking" ? "Thinking..." : "Running pipeline..."}
+                    {status === "thinking" ? "Thinking..." : "Searching the web..."}
                   </span>
                 </div>
               </div>
