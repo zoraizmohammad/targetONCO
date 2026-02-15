@@ -36,7 +36,11 @@ def generate_embedding(text: str) -> List[float]:
     """
     jina_api_key = os.getenv("JINA_API_KEY")
     
-    # Try Jina v2 first
+    # Require Jina API key (no fallback for production)
+    if not jina_api_key:
+        raise ValueError("JINA_API_KEY environment variable is required for embeddings. No fallback available.")
+    
+    # Use Jina v2 API
     if jina_api_key:
         try:
             import requests
@@ -200,7 +204,7 @@ def main():
         print("  - ELASTIC_CLOUD_ID")
         print("  - ELASTIC_API_KEY")
         print("  - ELASTIC_INDEX_RADIOLOGY (optional, default: 'radiology_cases')")
-        print("  - JINA_API_KEY (optional, for Jina v2 embeddings)")
+        print("  - JINA_API_KEY (REQUIRED, for Jina v2 embeddings - no fallback)")
         sys.exit(1)
     
     # Find fixtures file
