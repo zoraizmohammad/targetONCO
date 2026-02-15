@@ -112,7 +112,14 @@ def main():
             "viz_data": {
                 "confidence_band": output.viz_data.confidence_band,
                 "finding_map": output.viz_data.finding_map,
-                "retrieval_cards": output.viz_data.retrieval_cards
+                "retrieval_cards": output.viz_data.retrieval_cards,
+                "annotated_image_path": output.viz_data.annotated_image_path,
+                "differential_chart_path": output.viz_data.differential_chart_path,
+                "confidence_distribution_path": output.viz_data.confidence_distribution_path,
+                "regional_heatmap_path": output.viz_data.regional_heatmap_path,
+                "finding_statistics_path": output.viz_data.finding_statistics_path,
+                "finding_statistics": output.viz_data.finding_statistics,
+                "oncological_metrics": output.viz_data.oncological_metrics
             },
             "doctor_report_markdown": output.doctor_report_markdown,
             "doctor_report_json": output.doctor_report_json
