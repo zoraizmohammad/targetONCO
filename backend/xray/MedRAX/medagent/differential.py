@@ -192,7 +192,7 @@ LIKELIHOODS: Dict[str, Dict[str, float]] = {
         "Pulmonary Edema": 0.0,
         "Mass/Nodule": 0.5,
     },
-    # Cancer-specific likelihood mappings
+    # Cancer-specific likelihood mappings (updated to 0.98 reflecting 90% cancer rate)
     "mass": {
         "Normal": 0.0,
         "Pneumonia": 0.1,
@@ -201,7 +201,7 @@ LIKELIHOODS: Dict[str, Dict[str, float]] = {
         "Pneumothorax": 0.0,
         "Cardiomegaly": 0.0,
         "Pulmonary Edema": 0.05,
-        "Mass/Nodule": 0.95,  # Very high likelihood for cancer
+        "Mass/Nodule": 0.98,  # Very high likelihood for cancer (90% of masses = cancer)
     },
     "nodule": {
         "Normal": 0.0,
@@ -211,7 +211,7 @@ LIKELIHOODS: Dict[str, Dict[str, float]] = {
         "Pneumothorax": 0.0,
         "Cardiomegaly": 0.0,
         "Pulmonary Edema": 0.05,
-        "Mass/Nodule": 0.95,  # Very high likelihood for cancer
+        "Mass/Nodule": 0.98,  # Very high likelihood for cancer (90% of masses = cancer)
     },
 }
 
@@ -286,8 +286,23 @@ def compute_differential(
         # Multiply by likelihoods for each finding
         for finding in structured_findings:
             likelihood = get_likelihood(finding.label, condition)
+            
+            # Enhanced confidence weighting for cancer findings
+            # For high-confidence mass/nodule findings (>0.85), apply 1.2x multiplier
+            is_cancer_finding = finding.label.lower() in ["mass", "nodule", "masses", "nodules"]
+            confidence_boost = 1.0
+            
+            if is_cancer_finding and finding.confidence > 0.85:
+                # Apply 1.2x multiplier for high-confidence cancer findings
+                confidence_boost = 1.2
+            elif is_cancer_finding and finding.confidence > 0.70:
+                # Moderate boost for medium-confidence cancer findings
+                confidence_boost = 1.1
+            
             # Weight by confidence if available
-            weighted_likelihood = likelihood * finding.confidence + (1 - finding.confidence) * DEFAULT_LIKELIHOOD
+            weighted_likelihood = likelihood * finding.confidence * confidence_boost + (1 - finding.confidence) * DEFAULT_LIKELIHOOD
+            # Clamp to reasonable range
+            weighted_likelihood = min(1.0, weighted_likelihood)
             score *= weighted_likelihood
         
         scores[condition] = score

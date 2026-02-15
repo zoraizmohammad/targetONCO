@@ -4,9 +4,21 @@
     "findings_text": "Bilateral lower lobe opacities with air bronchograms. No pleural effusion. Heart size normal. No pneumothorax.",
     "impression_text": "Bilateral lower lobe pneumonia, likely bacterial. Recommend antibiotics and follow-up.",
     "structured_findings": [
-      {"label": "opacity", "confidence": 0.9, "location": "bilateral lower lobes"},
-      {"label": "air_bronchogram", "confidence": 0.85, "location": "bilateral lower lobes"},
-      {"label": "normal_heart_size", "confidence": 0.95, "location": "mediastinum"}
+      {
+        "label": "opacity",
+        "confidence": 0.9,
+        "location": "bilateral lower lobes"
+      },
+      {
+        "label": "air_bronchogram",
+        "confidence": 0.85,
+        "location": "bilateral lower lobes"
+      },
+      {
+        "label": "normal_heart_size",
+        "confidence": 0.95,
+        "location": "mediastinum"
+      }
     ]
   },
   {
@@ -14,8 +26,16 @@
     "findings_text": "Clear lung fields bilaterally. Heart size normal. No acute cardiopulmonary abnormalities.",
     "impression_text": "Normal chest X-ray. No acute findings.",
     "structured_findings": [
-      {"label": "normal_lungs", "confidence": 0.95, "location": "bilateral"},
-      {"label": "normal_heart_size", "confidence": 0.95, "location": "mediastinum"}
+      {
+        "label": "normal_lungs",
+        "confidence": 0.95,
+        "location": "bilateral"
+      },
+      {
+        "label": "normal_heart_size",
+        "confidence": 0.95,
+        "location": "mediastinum"
+      }
     ]
   },
   {
@@ -23,9 +43,21 @@
     "findings_text": "Right lower lobe opacity with volume loss. Left lung clear. Heart size normal. No pleural effusion.",
     "impression_text": "Right lower lobe atelectasis. Consider clinical correlation.",
     "structured_findings": [
-      {"label": "opacity", "confidence": 0.8, "location": "right lower lobe"},
-      {"label": "volume_loss", "confidence": 0.75, "location": "right lower lobe"},
-      {"label": "normal_heart_size", "confidence": 0.9, "location": "mediastinum"}
+      {
+        "label": "opacity",
+        "confidence": 0.8,
+        "location": "right lower lobe"
+      },
+      {
+        "label": "volume_loss",
+        "confidence": 0.75,
+        "location": "right lower lobe"
+      },
+      {
+        "label": "normal_heart_size",
+        "confidence": 0.9,
+        "location": "mediastinum"
+      }
     ]
   },
   {
@@ -33,9 +65,21 @@
     "findings_text": "Bilateral pleural effusions, larger on the right. Heart size enlarged. Bilateral lower lobe opacities.",
     "impression_text": "Bilateral pleural effusions with cardiomegaly. Consider congestive heart failure.",
     "structured_findings": [
-      {"label": "pleural_effusion", "confidence": 0.9, "location": "bilateral"},
-      {"label": "cardiomegaly", "confidence": 0.85, "location": "mediastinum"},
-      {"label": "opacity", "confidence": 0.7, "location": "bilateral lower lobes"}
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.9,
+        "location": "bilateral"
+      },
+      {
+        "label": "cardiomegaly",
+        "confidence": 0.85,
+        "location": "mediastinum"
+      },
+      {
+        "label": "opacity",
+        "confidence": 0.7,
+        "location": "bilateral lower lobes"
+      }
     ]
   },
   {
@@ -43,9 +87,21 @@
     "findings_text": "Left pneumothorax with mediastinal shift to the right. Right lung clear. Heart size normal.",
     "impression_text": "Left tension pneumothorax. Urgent intervention required.",
     "structured_findings": [
-      {"label": "pneumothorax", "confidence": 0.95, "location": "left"},
-      {"label": "mediastinal_shift", "confidence": 0.9, "location": "mediastinum"},
-      {"label": "normal_heart_size", "confidence": 0.85, "location": "mediastinum"}
+      {
+        "label": "pneumothorax",
+        "confidence": 0.95,
+        "location": "left"
+      },
+      {
+        "label": "mediastinal_shift",
+        "confidence": 0.9,
+        "location": "mediastinum"
+      },
+      {
+        "label": "normal_heart_size",
+        "confidence": 0.85,
+        "location": "mediastinum"
+      }
     ]
   },
   {
@@ -53,9 +109,21 @@
     "findings_text": "Right upper lobe opacity with cavitation. Left lung clear. Heart size normal. No pleural effusion.",
     "impression_text": "Right upper lobe cavitary lesion. Consider tuberculosis or fungal infection.",
     "structured_findings": [
-      {"label": "opacity", "confidence": 0.85, "location": "right upper lobe"},
-      {"label": "cavitation", "confidence": 0.8, "location": "right upper lobe"},
-      {"label": "normal_heart_size", "confidence": 0.9, "location": "mediastinum"}
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "right upper lobe"
+      },
+      {
+        "label": "cavitation",
+        "confidence": 0.8,
+        "location": "right upper lobe"
+      },
+      {
+        "label": "normal_heart_size",
+        "confidence": 0.9,
+        "location": "mediastinum"
+      }
     ]
   },
   {
@@ -63,9 +131,21 @@
     "findings_text": "Bilateral hilar lymphadenopathy. Lungs clear. Heart size normal. No pleural effusion.",
     "impression_text": "Bilateral hilar lymphadenopathy. Consider sarcoidosis or lymphoma.",
     "structured_findings": [
-      {"label": "lymphadenopathy", "confidence": 0.9, "location": "bilateral hila"},
-      {"label": "normal_lungs", "confidence": 0.85, "location": "bilateral"},
-      {"label": "normal_heart_size", "confidence": 0.9, "location": "mediastinum"}
+      {
+        "label": "lymphadenopathy",
+        "confidence": 0.9,
+        "location": "bilateral hila"
+      },
+      {
+        "label": "normal_lungs",
+        "confidence": 0.85,
+        "location": "bilateral"
+      },
+      {
+        "label": "normal_heart_size",
+        "confidence": 0.9,
+        "location": "mediastinum"
+      }
     ]
   },
   {
@@ -73,10 +153,26 @@
     "findings_text": "Diffuse bilateral opacities with Kerley B lines. Heart size enlarged. Bilateral pleural effusions.",
     "impression_text": "Pulmonary edema with cardiomegaly. Consistent with congestive heart failure.",
     "structured_findings": [
-      {"label": "opacity", "confidence": 0.9, "location": "bilateral"},
-      {"label": "kerley_b_lines", "confidence": 0.85, "location": "bilateral"},
-      {"label": "cardiomegaly", "confidence": 0.9, "location": "mediastinum"},
-      {"label": "pleural_effusion", "confidence": 0.8, "location": "bilateral"}
+      {
+        "label": "opacity",
+        "confidence": 0.9,
+        "location": "bilateral"
+      },
+      {
+        "label": "kerley_b_lines",
+        "confidence": 0.85,
+        "location": "bilateral"
+      },
+      {
+        "label": "cardiomegaly",
+        "confidence": 0.9,
+        "location": "mediastinum"
+      },
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.8,
+        "location": "bilateral"
+      }
     ]
   },
   {
@@ -84,9 +180,21 @@
     "findings_text": "Right lower lobe opacity with air-fluid level. Left lung clear. Heart size normal.",
     "impression_text": "Right lower lobe lung abscess. Recommend antibiotics and drainage.",
     "structured_findings": [
-      {"label": "opacity", "confidence": 0.9, "location": "right lower lobe"},
-      {"label": "air_fluid_level", "confidence": 0.85, "location": "right lower lobe"},
-      {"label": "normal_heart_size", "confidence": 0.9, "location": "mediastinum"}
+      {
+        "label": "opacity",
+        "confidence": 0.9,
+        "location": "right lower lobe"
+      },
+      {
+        "label": "air_fluid_level",
+        "confidence": 0.85,
+        "location": "right lower lobe"
+      },
+      {
+        "label": "normal_heart_size",
+        "confidence": 0.9,
+        "location": "mediastinum"
+      }
     ]
   },
   {
@@ -94,10 +202,7131 @@
     "findings_text": "Bilateral upper lobe opacities with volume loss. Heart size normal. No pleural effusion.",
     "impression_text": "Bilateral upper lobe atelectasis. Consider post-surgical or post-inflammatory changes.",
     "structured_findings": [
-      {"label": "opacity", "confidence": 0.8, "location": "bilateral upper lobes"},
-      {"label": "volume_loss", "confidence": 0.75, "location": "bilateral upper lobes"},
-      {"label": "normal_heart_size", "confidence": 0.9, "location": "mediastinum"}
+      {
+        "label": "opacity",
+        "confidence": 0.8,
+        "location": "bilateral upper lobes"
+      },
+      {
+        "label": "volume_loss",
+        "confidence": 0.75,
+        "location": "bilateral upper lobes"
+      },
+      {
+        "label": "normal_heart_size",
+        "confidence": 0.9,
+        "location": "mediastinum"
+      }
+    ]
+  },
+  {
+    "case_id": "00006044_010",
+    "modality": "CXR",
+    "patient_age": 45,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule",
+      "Pleural_Thickening"
+    ],
+    "findings_text": "Chest X-ray showing Nodule, Pleural_Thickening.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00019306_001",
+    "modality": "CXR",
+    "patient_age": 31,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Fibrosis",
+      "Infiltration",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Fibrosis, Infiltration, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00026432_004",
+    "modality": "CXR",
+    "patient_age": 71,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00001085_001",
+    "modality": "CXR",
+    "patient_age": 91,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Fibrosis",
+      "Infiltration",
+      "Mass",
+      "Pleural_Thickening"
+    ],
+    "findings_text": "Chest X-ray showing Fibrosis, Infiltration, Mass, Pleural_Thickening.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00017464_011",
+    "modality": "CXR",
+    "patient_age": 45,
+    "patient_gender": "F",
+    "view_position": "AP",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00019328_006",
+    "modality": "CXR",
+    "patient_age": 78,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass",
+      "Pneumothorax"
+    ],
+    "findings_text": "Chest X-ray showing Mass, Pneumothorax.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "pneumothorax",
+        "confidence": 0.85,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00012578_001",
+    "modality": "CXR",
+    "patient_age": 41,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00018065_009",
+    "modality": "CXR",
+    "patient_age": 50,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00007120_005",
+    "modality": "CXR",
+    "patient_age": 51,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00013977_004",
+    "modality": "CXR",
+    "patient_age": 55,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00021494_007",
+    "modality": "CXR",
+    "patient_age": 37,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00019899_005",
+    "modality": "CXR",
+    "patient_age": 64,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Atelectasis",
+      "Effusion",
+      "Infiltration",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Atelectasis, Effusion, Infiltration, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "volume_loss",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00025671_000",
+    "modality": "CXR",
+    "patient_age": 40,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Mass, Nodule.",
+    "impression_text": "Presence of mass and nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00026709_000",
+    "modality": "CXR",
+    "patient_age": 66,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Infiltration",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Infiltration, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00012050_004",
+    "modality": "CXR",
+    "patient_age": 48,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00023149_001",
+    "modality": "CXR",
+    "patient_age": 60,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Effusion",
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Effusion, Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00018705_004",
+    "modality": "CXR",
+    "patient_age": 52,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Edema",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Edema, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00018027_001",
+    "modality": "CXR",
+    "patient_age": 66,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Effusion",
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Effusion, Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00010828_037",
+    "modality": "CXR",
+    "patient_age": 45,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Effusion",
+      "Infiltration",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Effusion, Infiltration, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00015895_023",
+    "modality": "CXR",
+    "patient_age": 32,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Atelectasis",
+      "Effusion",
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Atelectasis, Effusion, Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "volume_loss",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00016778_027",
+    "modality": "CXR",
+    "patient_age": 26,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Infiltration",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Infiltration, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00013078_002",
+    "modality": "CXR",
+    "patient_age": 42,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00006938_003",
+    "modality": "CXR",
+    "patient_age": 38,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00018663_009",
+    "modality": "CXR",
+    "patient_age": 31,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass",
+      "Nodule",
+      "Pleural_Thickening"
+    ],
+    "findings_text": "Chest X-ray showing Mass, Nodule, Pleural_Thickening.",
+    "impression_text": "Presence of mass and nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00029943_011",
+    "modality": "CXR",
+    "patient_age": 65,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Emphysema",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Emphysema, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00005936_004",
+    "modality": "CXR",
+    "patient_age": 60,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Mass",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Mass, Nodule.",
+    "impression_text": "Presence of mass and nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00012884_006",
+    "modality": "CXR",
+    "patient_age": 22,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Infiltration",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Infiltration, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00021609_006",
+    "modality": "CXR",
+    "patient_age": 79,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Infiltration",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Infiltration, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00006727_000",
+    "modality": "CXR",
+    "patient_age": 37,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00025368_001",
+    "modality": "CXR",
+    "patient_age": 41,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00018558_003",
+    "modality": "CXR",
+    "patient_age": 32,
+    "patient_gender": "F",
+    "view_position": "AP",
+    "finding_labels": [
+      "Edema",
+      "Effusion",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Edema, Effusion, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00007405_010",
+    "modality": "CXR",
+    "patient_age": 54,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Infiltration",
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Infiltration, Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00003803_006",
+    "modality": "CXR",
+    "patient_age": 47,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule",
+      "Pleural_Thickening"
+    ],
+    "findings_text": "Chest X-ray showing Nodule, Pleural_Thickening.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00010069_002",
+    "modality": "CXR",
+    "patient_age": 78,
+    "patient_gender": "F",
+    "view_position": "AP",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00019651_000",
+    "modality": "CXR",
+    "patient_age": 25,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00011622_008",
+    "modality": "CXR",
+    "patient_age": 49,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00008434_000",
+    "modality": "CXR",
+    "patient_age": 54,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Effusion",
+      "Nodule",
+      "Pleural_Thickening"
+    ],
+    "findings_text": "Chest X-ray showing Effusion, Nodule, Pleural_Thickening.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00022651_002",
+    "modality": "CXR",
+    "patient_age": 19,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00014731_010",
+    "modality": "CXR",
+    "patient_age": 54,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Atelectasis",
+      "Emphysema",
+      "Infiltration",
+      "Nodule",
+      "Pneumothorax"
+    ],
+    "findings_text": "Chest X-ray showing Atelectasis, Emphysema, Infiltration, Nodule, Pneumothorax.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "volume_loss",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "pneumothorax",
+        "confidence": 0.85,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00017557_000",
+    "modality": "CXR",
+    "patient_age": 43,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00012087_052",
+    "modality": "CXR",
+    "patient_age": 68,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass",
+      "Pneumothorax"
+    ],
+    "findings_text": "Chest X-ray showing Mass, Pneumothorax.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "pneumothorax",
+        "confidence": 0.85,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00026860_000",
+    "modality": "CXR",
+    "patient_age": 44,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00003870_000",
+    "modality": "CXR",
+    "patient_age": 56,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00017467_021",
+    "modality": "CXR",
+    "patient_age": 28,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Emphysema",
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Emphysema, Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00013499_002",
+    "modality": "CXR",
+    "patient_age": 33,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Infiltration",
+      "Mass",
+      "Pneumonia"
+    ],
+    "findings_text": "Chest X-ray showing Infiltration, Mass, Pneumonia.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00013231_000",
+    "modality": "CXR",
+    "patient_age": 51,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00007246_001",
+    "modality": "CXR",
+    "patient_age": 55,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00022684_004",
+    "modality": "CXR",
+    "patient_age": 45,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Effusion",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Effusion, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00017463_000",
+    "modality": "CXR",
+    "patient_age": 49,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00030162_032",
+    "modality": "CXR",
+    "patient_age": 15,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Mass",
+      "Pneumothorax"
+    ],
+    "findings_text": "Chest X-ray showing Mass, Pneumothorax.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "pneumothorax",
+        "confidence": 0.85,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00023320_007",
+    "modality": "CXR",
+    "patient_age": 34,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Infiltration",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Infiltration, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00007217_003",
+    "modality": "CXR",
+    "patient_age": 38,
+    "patient_gender": "F",
+    "view_position": "AP",
+    "finding_labels": [
+      "Effusion",
+      "Infiltration",
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Effusion, Infiltration, Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00009608_032",
+    "modality": "CXR",
+    "patient_age": 30,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00007941_000",
+    "modality": "CXR",
+    "patient_age": 48,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Mass, Nodule.",
+    "impression_text": "Presence of mass and nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00011157_001",
+    "modality": "CXR",
+    "patient_age": 24,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00020622_003",
+    "modality": "CXR",
+    "patient_age": 74,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Atelectasis",
+      "Consolidation",
+      "Effusion",
+      "Fibrosis",
+      "Infiltration",
+      "Mass",
+      "Nodule",
+      "Pleural_Thickening",
+      "Pneumothorax"
+    ],
+    "findings_text": "Chest X-ray showing Atelectasis, Consolidation, Effusion, Fibrosis, Infiltration, Mass, Nodule, Pleural_Thickening, Pneumothorax.",
+    "impression_text": "Presence of mass and nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "volume_loss",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "pneumothorax",
+        "confidence": 0.85,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00010583_003",
+    "modality": "CXR",
+    "patient_age": 56,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00023149_000",
+    "modality": "CXR",
+    "patient_age": 60,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Infiltration",
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Infiltration, Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00009692_000",
+    "modality": "CXR",
+    "patient_age": 69,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Effusion",
+      "Infiltration",
+      "Mass",
+      "Pleural_Thickening"
+    ],
+    "findings_text": "Chest X-ray showing Effusion, Infiltration, Mass, Pleural_Thickening.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00013061_000",
+    "modality": "CXR",
+    "patient_age": 54,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00012891_004",
+    "modality": "CXR",
+    "patient_age": 50,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Atelectasis",
+      "Emphysema",
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Atelectasis, Emphysema, Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "volume_loss",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00014398_009",
+    "modality": "CXR",
+    "patient_age": 56,
+    "patient_gender": "F",
+    "view_position": "AP",
+    "finding_labels": [
+      "Infiltration",
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Infiltration, Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00019774_005",
+    "modality": "CXR",
+    "patient_age": 45,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00026993_007",
+    "modality": "CXR",
+    "patient_age": 59,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Consolidation",
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Consolidation, Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00006214_009",
+    "modality": "CXR",
+    "patient_age": 51,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Edema",
+      "Effusion",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Edema, Effusion, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00001182_005",
+    "modality": "CXR",
+    "patient_age": 28,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Mass, Nodule.",
+    "impression_text": "Presence of mass and nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00011993_000",
+    "modality": "CXR",
+    "patient_age": 82,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00027365_000",
+    "modality": "CXR",
+    "patient_age": 63,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00004170_003",
+    "modality": "CXR",
+    "patient_age": 39,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00016051_011",
+    "modality": "CXR",
+    "patient_age": 30,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Effusion",
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Effusion, Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00009863_010",
+    "modality": "CXR",
+    "patient_age": 40,
+    "patient_gender": "F",
+    "view_position": "AP",
+    "finding_labels": [
+      "Infiltration",
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Infiltration, Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00018558_006",
+    "modality": "CXR",
+    "patient_age": 32,
+    "patient_gender": "F",
+    "view_position": "AP",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00017227_013",
+    "modality": "CXR",
+    "patient_age": 62,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00003367_005",
+    "modality": "CXR",
+    "patient_age": 45,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00016373_001",
+    "modality": "CXR",
+    "patient_age": 64,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Atelectasis",
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Atelectasis, Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "volume_loss",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00018964_000",
+    "modality": "CXR",
+    "patient_age": 51,
+    "patient_gender": "F",
+    "view_position": "AP",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00006766_000",
+    "modality": "CXR",
+    "patient_age": 28,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00014004_002",
+    "modality": "CXR",
+    "patient_age": 54,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00006425_025",
+    "modality": "CXR",
+    "patient_age": 50,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Infiltration",
+      "Mass",
+      "Pneumothorax"
+    ],
+    "findings_text": "Chest X-ray showing Infiltration, Mass, Pneumothorax.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "pneumothorax",
+        "confidence": 0.85,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00021653_001",
+    "modality": "CXR",
+    "patient_age": 68,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Edema",
+      "Infiltration",
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Edema, Infiltration, Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00000337_000",
+    "modality": "CXR",
+    "patient_age": 75,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Atelectasis",
+      "Effusion",
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Atelectasis, Effusion, Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "volume_loss",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00017599_006",
+    "modality": "CXR",
+    "patient_age": 47,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Effusion",
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Effusion, Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00019805_001",
+    "modality": "CXR",
+    "patient_age": 29,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00011355_040",
+    "modality": "CXR",
+    "patient_age": 29,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00012892_010",
+    "modality": "CXR",
+    "patient_age": 42,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Mass, Nodule.",
+    "impression_text": "Presence of mass and nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00008230_000",
+    "modality": "CXR",
+    "patient_age": 60,
+    "patient_gender": "F",
+    "view_position": "AP",
+    "finding_labels": [
+      "Atelectasis",
+      "Mass",
+      "Pneumonia"
+    ],
+    "findings_text": "Chest X-ray showing Atelectasis, Mass, Pneumonia.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "volume_loss",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00005403_027",
+    "modality": "CXR",
+    "patient_age": 35,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00006699_016",
+    "modality": "CXR",
+    "patient_age": 57,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00008566_001",
+    "modality": "CXR",
+    "patient_age": 34,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00029313_002",
+    "modality": "CXR",
+    "patient_age": 44,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Atelectasis",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Atelectasis, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "volume_loss",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00017429_005",
+    "modality": "CXR",
+    "patient_age": 23,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00006074_000",
+    "modality": "CXR",
+    "patient_age": 5,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00010584_001",
+    "modality": "CXR",
+    "patient_age": 35,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00005460_010",
+    "modality": "CXR",
+    "patient_age": 33,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Effusion",
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Effusion, Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00009218_030",
+    "modality": "CXR",
+    "patient_age": 40,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Effusion",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Effusion, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00012045_052",
+    "modality": "CXR",
+    "patient_age": 48,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Mass, Nodule.",
+    "impression_text": "Presence of mass and nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00020437_003",
+    "modality": "CXR",
+    "patient_age": 56,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule",
+      "Pneumothorax"
+    ],
+    "findings_text": "Chest X-ray showing Nodule, Pneumothorax.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "pneumothorax",
+        "confidence": 0.85,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00000372_015",
+    "modality": "CXR",
+    "patient_age": 82,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Effusion",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Effusion, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00007871_000",
+    "modality": "CXR",
+    "patient_age": 72,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Infiltration",
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Infiltration, Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00023009_001",
+    "modality": "CXR",
+    "patient_age": 20,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Fibrosis",
+      "Infiltration",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Fibrosis, Infiltration, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00025624_002",
+    "modality": "CXR",
+    "patient_age": 22,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Infiltration",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Infiltration, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00018011_007",
+    "modality": "CXR",
+    "patient_age": 38,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Mass",
+      "Pneumothorax"
+    ],
+    "findings_text": "Chest X-ray showing Mass, Pneumothorax.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "pneumothorax",
+        "confidence": 0.85,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00014705_003",
+    "modality": "CXR",
+    "patient_age": 75,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Infiltration",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Infiltration, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00030338_002",
+    "modality": "CXR",
+    "patient_age": 20,
+    "patient_gender": "F",
+    "view_position": "AP",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00004928_006",
+    "modality": "CXR",
+    "patient_age": 28,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00005388_004",
+    "modality": "CXR",
+    "patient_age": 46,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Atelectasis",
+      "Nodule",
+      "Pneumothorax"
+    ],
+    "findings_text": "Chest X-ray showing Atelectasis, Nodule, Pneumothorax.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "volume_loss",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "pneumothorax",
+        "confidence": 0.85,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00005722_037",
+    "modality": "CXR",
+    "patient_age": 40,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Infiltration",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Infiltration, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00000756_004",
+    "modality": "CXR",
+    "patient_age": 39,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00012242_001",
+    "modality": "CXR",
+    "patient_age": 48,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00021609_009",
+    "modality": "CXR",
+    "patient_age": 79,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00009403_006",
+    "modality": "CXR",
+    "patient_age": 57,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00012704_008",
+    "modality": "CXR",
+    "patient_age": 36,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00000322_003",
+    "modality": "CXR",
+    "patient_age": 34,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00018026_001",
+    "modality": "CXR",
+    "patient_age": 77,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Atelectasis",
+      "Infiltration",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Atelectasis, Infiltration, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "volume_loss",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00020472_001",
+    "modality": "CXR",
+    "patient_age": 56,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00026524_006",
+    "modality": "CXR",
+    "patient_age": 42,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass",
+      "Pneumothorax"
+    ],
+    "findings_text": "Chest X-ray showing Mass, Pneumothorax.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "pneumothorax",
+        "confidence": 0.85,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00004754_000",
+    "modality": "CXR",
+    "patient_age": 62,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00010007_017",
+    "modality": "CXR",
+    "patient_age": 58,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Consolidation",
+      "Edema",
+      "Effusion",
+      "Mass",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Consolidation, Edema, Effusion, Mass, Nodule.",
+    "impression_text": "Presence of mass and nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00022977_009",
+    "modality": "CXR",
+    "patient_age": 43,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Effusion",
+      "Infiltration",
+      "Mass",
+      "Nodule",
+      "Pleural_Thickening"
+    ],
+    "findings_text": "Chest X-ray showing Effusion, Infiltration, Mass, Nodule, Pleural_Thickening.",
+    "impression_text": "Presence of mass and nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00019124_083",
+    "modality": "CXR",
+    "patient_age": 51,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Mass, Nodule.",
+    "impression_text": "Presence of mass and nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00016486_016",
+    "modality": "CXR",
+    "patient_age": 36,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule",
+      "Pleural_Thickening"
+    ],
+    "findings_text": "Chest X-ray showing Nodule, Pleural_Thickening.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00020485_003",
+    "modality": "CXR",
+    "patient_age": 14,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Infiltration",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Infiltration, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00014053_000",
+    "modality": "CXR",
+    "patient_age": 53,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Infiltration",
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Infiltration, Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00013981_001",
+    "modality": "CXR",
+    "patient_age": 67,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule",
+      "Pleural_Thickening"
+    ],
+    "findings_text": "Chest X-ray showing Nodule, Pleural_Thickening.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00011956_006",
+    "modality": "CXR",
+    "patient_age": 52,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00016719_025",
+    "modality": "CXR",
+    "patient_age": 51,
+    "patient_gender": "F",
+    "view_position": "AP",
+    "finding_labels": [
+      "Consolidation",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Consolidation, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00027105_003",
+    "modality": "CXR",
+    "patient_age": 31,
+    "patient_gender": "F",
+    "view_position": "AP",
+    "finding_labels": [
+      "Atelectasis",
+      "Edema",
+      "Infiltration",
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Atelectasis, Edema, Infiltration, Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "volume_loss",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00016399_018",
+    "modality": "CXR",
+    "patient_age": 56,
+    "patient_gender": "F",
+    "view_position": "AP",
+    "finding_labels": [
+      "Infiltration",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Infiltration, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00016556_002",
+    "modality": "CXR",
+    "patient_age": 63,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Atelectasis",
+      "Mass",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Atelectasis, Mass, Nodule.",
+    "impression_text": "Presence of mass and nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "volume_loss",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00008215_001",
+    "modality": "CXR",
+    "patient_age": 47,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00005970_006",
+    "modality": "CXR",
+    "patient_age": 64,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00015190_003",
+    "modality": "CXR",
+    "patient_age": 51,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00011548_015",
+    "modality": "CXR",
+    "patient_age": 45,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Atelectasis",
+      "Nodule",
+      "Pleural_Thickening"
+    ],
+    "findings_text": "Chest X-ray showing Atelectasis, Nodule, Pleural_Thickening.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "volume_loss",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00019395_002",
+    "modality": "CXR",
+    "patient_age": 33,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Infiltration",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Infiltration, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00017365_000",
+    "modality": "CXR",
+    "patient_age": 69,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00016953_006",
+    "modality": "CXR",
+    "patient_age": 62,
+    "patient_gender": "F",
+    "view_position": "AP",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00007717_002",
+    "modality": "CXR",
+    "patient_age": 22,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00014924_002",
+    "modality": "CXR",
+    "patient_age": 44,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00016971_027",
+    "modality": "CXR",
+    "patient_age": 65,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Mass",
+      "Nodule",
+      "Pleural_Thickening"
+    ],
+    "findings_text": "Chest X-ray showing Mass, Nodule, Pleural_Thickening.",
+    "impression_text": "Presence of mass and nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00005982_017",
+    "modality": "CXR",
+    "patient_age": 39,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Atelectasis",
+      "Infiltration",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Atelectasis, Infiltration, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "volume_loss",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00021552_023",
+    "modality": "CXR",
+    "patient_age": 50,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Emphysema",
+      "Infiltration",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Emphysema, Infiltration, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00021197_001",
+    "modality": "CXR",
+    "patient_age": 52,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Fibrosis",
+      "Infiltration",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Fibrosis, Infiltration, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00017423_006",
+    "modality": "CXR",
+    "patient_age": 57,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00005578_003",
+    "modality": "CXR",
+    "patient_age": 64,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00018527_003",
+    "modality": "CXR",
+    "patient_age": 55,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Atelectasis",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Atelectasis, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "volume_loss",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00016283_000",
+    "modality": "CXR",
+    "patient_age": 23,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Infiltration",
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Infiltration, Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00026202_012",
+    "modality": "CXR",
+    "patient_age": 29,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Infiltration",
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Infiltration, Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00007123_000",
+    "modality": "CXR",
+    "patient_age": 51,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00025924_008",
+    "modality": "CXR",
+    "patient_age": 24,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Infiltration",
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Infiltration, Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00008675_005",
+    "modality": "CXR",
+    "patient_age": 21,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00009654_000",
+    "modality": "CXR",
+    "patient_age": 49,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00014874_001",
+    "modality": "CXR",
+    "patient_age": 30,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00009702_000",
+    "modality": "CXR",
+    "patient_age": 60,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00023211_014",
+    "modality": "CXR",
+    "patient_age": 30,
+    "patient_gender": "F",
+    "view_position": "AP",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00003187_000",
+    "modality": "CXR",
+    "patient_age": 55,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00014596_002",
+    "modality": "CXR",
+    "patient_age": 52,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00026432_005",
+    "modality": "CXR",
+    "patient_age": 71,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Mass",
+      "Pleural_Thickening"
+    ],
+    "findings_text": "Chest X-ray showing Mass, Pleural_Thickening.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00022877_005",
+    "modality": "CXR",
+    "patient_age": 56,
+    "patient_gender": "F",
+    "view_position": "AP",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00001278_014",
+    "modality": "CXR",
+    "patient_age": 54,
+    "patient_gender": "F",
+    "view_position": "AP",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00004037_002",
+    "modality": "CXR",
+    "patient_age": 49,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00016130_000",
+    "modality": "CXR",
+    "patient_age": 5,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Atelectasis",
+      "Mass",
+      "Pneumonia"
+    ],
+    "findings_text": "Chest X-ray showing Atelectasis, Mass, Pneumonia.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "volume_loss",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00022491_000",
+    "modality": "CXR",
+    "patient_age": 41,
+    "patient_gender": "F",
+    "view_position": "AP",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00021449_003",
+    "modality": "CXR",
+    "patient_age": 52,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule",
+      "Pneumothorax"
+    ],
+    "findings_text": "Chest X-ray showing Nodule, Pneumothorax.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "pneumothorax",
+        "confidence": 0.85,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00019124_073",
+    "modality": "CXR",
+    "patient_age": 50,
+    "patient_gender": "F",
+    "view_position": "AP",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00004911_030",
+    "modality": "CXR",
+    "patient_age": 49,
+    "patient_gender": "F",
+    "view_position": "AP",
+    "finding_labels": [
+      "Effusion",
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Effusion, Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00025361_000",
+    "modality": "CXR",
+    "patient_age": 62,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00002094_007",
+    "modality": "CXR",
+    "patient_age": 55,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Infiltration",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Infiltration, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00000491_021",
+    "modality": "CXR",
+    "patient_age": 27,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00016772_008",
+    "modality": "CXR",
+    "patient_age": 42,
+    "patient_gender": "F",
+    "view_position": "AP",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00021287_001",
+    "modality": "CXR",
+    "patient_age": 57,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Mass",
+      "Pleural_Thickening"
+    ],
+    "findings_text": "Chest X-ray showing Mass, Pleural_Thickening.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00008947_003",
+    "modality": "CXR",
+    "patient_age": 56,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Effusion",
+      "Fibrosis",
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Effusion, Fibrosis, Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00017403_003",
+    "modality": "CXR",
+    "patient_age": 52,
+    "patient_gender": "F",
+    "view_position": "AP",
+    "finding_labels": [
+      "Infiltration",
+      "Mass",
+      "Pneumonia"
+    ],
+    "findings_text": "Chest X-ray showing Infiltration, Mass, Pneumonia.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00012834_136",
+    "modality": "CXR",
+    "patient_age": 33,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Infiltration",
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Infiltration, Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00011899_000",
+    "modality": "CXR",
+    "patient_age": 60,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00001615_001",
+    "modality": "CXR",
+    "patient_age": 48,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00010892_005",
+    "modality": "CXR",
+    "patient_age": 19,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00015039_008",
+    "modality": "CXR",
+    "patient_age": 46,
+    "patient_gender": "F",
+    "view_position": "AP",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00016778_045",
+    "modality": "CXR",
+    "patient_age": 21,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Consolidation",
+      "Effusion",
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Consolidation, Effusion, Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00015585_000",
+    "modality": "CXR",
+    "patient_age": 63,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00006258_001",
+    "modality": "CXR",
+    "patient_age": 59,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00014257_001",
+    "modality": "CXR",
+    "patient_age": 64,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Infiltration",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Infiltration, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00020974_000",
+    "modality": "CXR",
+    "patient_age": 59,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00013659_002",
+    "modality": "CXR",
+    "patient_age": 61,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Consolidation",
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Consolidation, Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00007328_010",
+    "modality": "CXR",
+    "patient_age": 41,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Infiltration",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Infiltration, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00013688_000",
+    "modality": "CXR",
+    "patient_age": 55,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00015793_006",
+    "modality": "CXR",
+    "patient_age": 51,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Edema",
+      "Infiltration",
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Edema, Infiltration, Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00015081_002",
+    "modality": "CXR",
+    "patient_age": 52,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule",
+      "Pleural_Thickening"
+    ],
+    "findings_text": "Chest X-ray showing Nodule, Pleural_Thickening.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00013505_000",
+    "modality": "CXR",
+    "patient_age": 74,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Effusion",
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Effusion, Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00025110_015",
+    "modality": "CXR",
+    "patient_age": 44,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00016930_010",
+    "modality": "CXR",
+    "patient_age": 24,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Infiltration",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Infiltration, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00001089_000",
+    "modality": "CXR",
+    "patient_age": 30,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00013935_003",
+    "modality": "CXR",
+    "patient_age": 35,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00018645_000",
+    "modality": "CXR",
+    "patient_age": 31,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Mass, Nodule.",
+    "impression_text": "Presence of mass and nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00012045_034",
+    "modality": "CXR",
+    "patient_age": 45,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00021585_001",
+    "modality": "CXR",
+    "patient_age": 62,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Infiltration",
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Infiltration, Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00021821_007",
+    "modality": "CXR",
+    "patient_age": 52,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Atelectasis",
+      "Effusion",
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Atelectasis, Effusion, Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "volume_loss",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00027061_001",
+    "modality": "CXR",
+    "patient_age": 32,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Cardiomegaly",
+      "Effusion",
+      "Mass",
+      "Pleural_Thickening"
+    ],
+    "findings_text": "Chest X-ray showing Cardiomegaly, Effusion, Mass, Pleural_Thickening.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "cardiomegaly",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00000091_003",
+    "modality": "CXR",
+    "patient_age": 69,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00029976_011",
+    "modality": "CXR",
+    "patient_age": 51,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00021374_000",
+    "modality": "CXR",
+    "patient_age": 80,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass",
+      "Nodule",
+      "Pneumothorax"
+    ],
+    "findings_text": "Chest X-ray showing Mass, Nodule, Pneumothorax.",
+    "impression_text": "Presence of mass and nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "pneumothorax",
+        "confidence": 0.85,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00008642_001",
+    "modality": "CXR",
+    "patient_age": 69,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00006360_002",
+    "modality": "CXR",
+    "patient_age": 32,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00022059_000",
+    "modality": "CXR",
+    "patient_age": 74,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00020938_001",
+    "modality": "CXR",
+    "patient_age": 81,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Mass, Nodule.",
+    "impression_text": "Presence of mass and nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00016191_028",
+    "modality": "CXR",
+    "patient_age": 68,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Effusion",
+      "Infiltration",
+      "Nodule",
+      "Pleural_Thickening"
+    ],
+    "findings_text": "Chest X-ray showing Effusion, Infiltration, Nodule, Pleural_Thickening.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00019373_053",
+    "modality": "CXR",
+    "patient_age": 37,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Mass, Nodule.",
+    "impression_text": "Presence of mass and nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00027725_024",
+    "modality": "CXR",
+    "patient_age": 21,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Edema",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Edema, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00026064_000",
+    "modality": "CXR",
+    "patient_age": 77,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00011782_005",
+    "modality": "CXR",
+    "patient_age": 62,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Effusion",
+      "Infiltration",
+      "Mass",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Effusion, Infiltration, Mass, Nodule.",
+    "impression_text": "Presence of mass and nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00012653_002",
+    "modality": "CXR",
+    "patient_age": 44,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Effusion",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Effusion, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00027299_000",
+    "modality": "CXR",
+    "patient_age": 28,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00023120_000",
+    "modality": "CXR",
+    "patient_age": 21,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Infiltration",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Infiltration, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00028518_026",
+    "modality": "CXR",
+    "patient_age": 49,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Effusion",
+      "Infiltration",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Effusion, Infiltration, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00025529_002",
+    "modality": "CXR",
+    "patient_age": 35,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Mass",
+      "Pneumothorax"
+    ],
+    "findings_text": "Chest X-ray showing Mass, Pneumothorax.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "pneumothorax",
+        "confidence": 0.85,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00025368_012",
+    "modality": "CXR",
+    "patient_age": 42,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00018052_004",
+    "modality": "CXR",
+    "patient_age": 60,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Consolidation",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Consolidation, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00009114_007",
+    "modality": "CXR",
+    "patient_age": 61,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Atelectasis",
+      "Infiltration",
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Atelectasis, Infiltration, Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "volume_loss",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00028392_000",
+    "modality": "CXR",
+    "patient_age": 47,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00025262_004",
+    "modality": "CXR",
+    "patient_age": 45,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Effusion",
+      "Mass",
+      "Pneumothorax"
+    ],
+    "findings_text": "Chest X-ray showing Effusion, Mass, Pneumothorax.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "pneumothorax",
+        "confidence": 0.85,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00014320_004",
+    "modality": "CXR",
+    "patient_age": 25,
+    "patient_gender": "F",
+    "view_position": "AP",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00012684_000",
+    "modality": "CXR",
+    "patient_age": 46,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00006639_000",
+    "modality": "CXR",
+    "patient_age": 42,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00029863_000",
+    "modality": "CXR",
+    "patient_age": 58,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Fibrosis",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Fibrosis, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00004744_000",
+    "modality": "CXR",
+    "patient_age": 58,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00028446_000",
+    "modality": "CXR",
+    "patient_age": 77,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Infiltration",
+      "Mass",
+      "Pleural_Thickening"
+    ],
+    "findings_text": "Chest X-ray showing Infiltration, Mass, Pleural_Thickening.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00030079_050",
+    "modality": "CXR",
+    "patient_age": 16,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Infiltration",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Infiltration, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00003429_001",
+    "modality": "CXR",
+    "patient_age": 51,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Infiltration",
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Infiltration, Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00001170_043",
+    "modality": "CXR",
+    "patient_age": 23,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass",
+      "Pleural_Thickening"
+    ],
+    "findings_text": "Chest X-ray showing Mass, Pleural_Thickening.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00013422_000",
+    "modality": "CXR",
+    "patient_age": 61,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00006072_001",
+    "modality": "CXR",
+    "patient_age": 45,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00016009_015",
+    "modality": "CXR",
+    "patient_age": 54,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00005448_018",
+    "modality": "CXR",
+    "patient_age": 60,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Nodule",
+      "Pneumothorax"
+    ],
+    "findings_text": "Chest X-ray showing Nodule, Pneumothorax.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "pneumothorax",
+        "confidence": 0.85,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00007151_005",
+    "modality": "CXR",
+    "patient_age": 52,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Effusion",
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Effusion, Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00022572_011",
+    "modality": "CXR",
+    "patient_age": 47,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Effusion",
+      "Infiltration",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Effusion, Infiltration, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00018331_001",
+    "modality": "CXR",
+    "patient_age": 27,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Mass, Nodule.",
+    "impression_text": "Presence of mass and nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00002702_014",
+    "modality": "CXR",
+    "patient_age": 51,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Emphysema",
+      "Mass",
+      "Pneumothorax"
+    ],
+    "findings_text": "Chest X-ray showing Emphysema, Mass, Pneumothorax.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "pneumothorax",
+        "confidence": 0.85,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00018225_001",
+    "modality": "CXR",
+    "patient_age": 78,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00019373_056",
+    "modality": "CXR",
+    "patient_age": 38,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Consolidation",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Consolidation, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00000889_000",
+    "modality": "CXR",
+    "patient_age": 50,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00010294_049",
+    "modality": "CXR",
+    "patient_age": 50,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00013553_000",
+    "modality": "CXR",
+    "patient_age": 67,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Atelectasis",
+      "Edema",
+      "Effusion",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Atelectasis, Edema, Effusion, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "volume_loss",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00019624_002",
+    "modality": "CXR",
+    "patient_age": 47,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00012033_000",
+    "modality": "CXR",
+    "patient_age": 52,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Effusion",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Effusion, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00016971_022",
+    "modality": "CXR",
+    "patient_age": 65,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Effusion",
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Effusion, Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00005663_006",
+    "modality": "CXR",
+    "patient_age": 61,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Fibrosis",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Fibrosis, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00006596_006",
+    "modality": "CXR",
+    "patient_age": 44,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00012398_000",
+    "modality": "CXR",
+    "patient_age": 51,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00024620_000",
+    "modality": "CXR",
+    "patient_age": 23,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00023190_016",
+    "modality": "CXR",
+    "patient_age": 65,
+    "patient_gender": "F",
+    "view_position": "AP",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00015654_007",
+    "modality": "CXR",
+    "patient_age": 44,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00010815_021",
+    "modality": "CXR",
+    "patient_age": 67,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00015770_004",
+    "modality": "CXR",
+    "patient_age": 66,
+    "patient_gender": "F",
+    "view_position": "AP",
+    "finding_labels": [
+      "Cardiomegaly",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Cardiomegaly, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "cardiomegaly",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00017403_008",
+    "modality": "CXR",
+    "patient_age": 52,
+    "patient_gender": "F",
+    "view_position": "AP",
+    "finding_labels": [
+      "Atelectasis",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Atelectasis, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "volume_loss",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00010433_009",
+    "modality": "CXR",
+    "patient_age": 21,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Consolidation",
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Consolidation, Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00006712_000",
+    "modality": "CXR",
+    "patient_age": 44,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00013778_000",
+    "modality": "CXR",
+    "patient_age": 43,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Atelectasis",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Atelectasis, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "volume_loss",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00019124_079",
+    "modality": "CXR",
+    "patient_age": 50,
+    "patient_gender": "F",
+    "view_position": "AP",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00012048_010",
+    "modality": "CXR",
+    "patient_age": 64,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Mass, Nodule.",
+    "impression_text": "Presence of mass and nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00018627_006",
+    "modality": "CXR",
+    "patient_age": 55,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Effusion",
+      "Infiltration",
+      "Mass",
+      "Pleural_Thickening"
+    ],
+    "findings_text": "Chest X-ray showing Effusion, Infiltration, Mass, Pleural_Thickening.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00002437_016",
+    "modality": "CXR",
+    "patient_age": 56,
+    "patient_gender": "F",
+    "view_position": "AP",
+    "finding_labels": [
+      "Infiltration",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Infiltration, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00028890_010",
+    "modality": "CXR",
+    "patient_age": 50,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Effusion",
+      "Infiltration",
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Effusion, Infiltration, Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00025128_007",
+    "modality": "CXR",
+    "patient_age": 54,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00000211_035",
+    "modality": "CXR",
+    "patient_age": 59,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Cardiomegaly",
+      "Effusion",
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Cardiomegaly, Effusion, Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "cardiomegaly",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00016667_000",
+    "modality": "CXR",
+    "patient_age": 57,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00013670_089",
+    "modality": "CXR",
+    "patient_age": 56,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Consolidation",
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Consolidation, Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00026954_004",
+    "modality": "CXR",
+    "patient_age": 62,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00026771_000",
+    "modality": "CXR",
+    "patient_age": 64,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Atelectasis",
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Atelectasis, Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "volume_loss",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00005694_002",
+    "modality": "CXR",
+    "patient_age": 45,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00013449_005",
+    "modality": "CXR",
+    "patient_age": 57,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Effusion",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Effusion, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00006642_004",
+    "modality": "CXR",
+    "patient_age": 58,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Infiltration",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Infiltration, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00028897_002",
+    "modality": "CXR",
+    "patient_age": 53,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Effusion",
+      "Nodule",
+      "Pneumothorax"
+    ],
+    "findings_text": "Chest X-ray showing Effusion, Nodule, Pneumothorax.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "pneumothorax",
+        "confidence": 0.85,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00010092_045",
+    "modality": "CXR",
+    "patient_age": 51,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00023098_000",
+    "modality": "CXR",
+    "patient_age": 57,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Atelectasis",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Atelectasis, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "volume_loss",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00001836_017",
+    "modality": "CXR",
+    "patient_age": 49,
+    "patient_gender": "F",
+    "view_position": "AP",
+    "finding_labels": [
+      "Consolidation",
+      "Fibrosis",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Consolidation, Fibrosis, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00028698_003",
+    "modality": "CXR",
+    "patient_age": 46,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00012834_040",
+    "modality": "CXR",
+    "patient_age": 33,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Consolidation",
+      "Effusion",
+      "Infiltration",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Consolidation, Effusion, Infiltration, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00009107_005",
+    "modality": "CXR",
+    "patient_age": 46,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Edema",
+      "Infiltration",
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Edema, Infiltration, Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00018765_003",
+    "modality": "CXR",
+    "patient_age": 57,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00018027_007",
+    "modality": "CXR",
+    "patient_age": 67,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule",
+      "Pleural_Thickening"
+    ],
+    "findings_text": "Chest X-ray showing Nodule, Pleural_Thickening.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00026194_000",
+    "modality": "CXR",
+    "patient_age": 10,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Infiltration",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Infiltration, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00026848_031",
+    "modality": "CXR",
+    "patient_age": 22,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Infiltration",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Infiltration, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00014004_026",
+    "modality": "CXR",
+    "patient_age": 58,
+    "patient_gender": "F",
+    "view_position": "AP",
+    "finding_labels": [
+      "Infiltration",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Infiltration, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00012993_022",
+    "modality": "CXR",
+    "patient_age": 34,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Atelectasis",
+      "Infiltration",
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Atelectasis, Infiltration, Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "volume_loss",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00017729_004",
+    "modality": "CXR",
+    "patient_age": 43,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Infiltration",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Infiltration, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00012834_011",
+    "modality": "CXR",
+    "patient_age": 33,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Effusion",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Effusion, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00016064_010",
+    "modality": "CXR",
+    "patient_age": 55,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Effusion",
+      "Mass",
+      "Pneumonia"
+    ],
+    "findings_text": "Chest X-ray showing Effusion, Mass, Pneumonia.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00010608_005",
+    "modality": "CXR",
+    "patient_age": 26,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Mass, Nodule.",
+    "impression_text": "Presence of mass and nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00010458_002",
+    "modality": "CXR",
+    "patient_age": 64,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00018492_001",
+    "modality": "CXR",
+    "patient_age": 55,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00021499_016",
+    "modality": "CXR",
+    "patient_age": 67,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00007354_028",
+    "modality": "CXR",
+    "patient_age": 43,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00002361_007",
+    "modality": "CXR",
+    "patient_age": 54,
+    "patient_gender": "F",
+    "view_position": "AP",
+    "finding_labels": [
+      "Effusion",
+      "Mass",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Effusion, Mass, Nodule.",
+    "impression_text": "Presence of mass and nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00002010_001",
+    "modality": "CXR",
+    "patient_age": 52,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00016560_000",
+    "modality": "CXR",
+    "patient_age": 67,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00018756_000",
+    "modality": "CXR",
+    "patient_age": 80,
+    "patient_gender": "F",
+    "view_position": "AP",
+    "finding_labels": [
+      "Mass",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Mass, Nodule.",
+    "impression_text": "Presence of mass and nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00017559_000",
+    "modality": "CXR",
+    "patient_age": 65,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Effusion",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Effusion, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "pleural_effusion",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00019647_000",
+    "modality": "CXR",
+    "patient_age": 48,
+    "patient_gender": "F",
+    "view_position": "PA",
+    "finding_labels": [
+      "Infiltration",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Infiltration, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00005721_002",
+    "modality": "CXR",
+    "patient_age": 66,
+    "patient_gender": "M",
+    "view_position": "AP",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00015792_001",
+    "modality": "CXR",
+    "patient_age": 54,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Infiltration",
+      "Nodule"
+    ],
+    "findings_text": "Chest X-ray showing Infiltration, Nodule.",
+    "impression_text": "Presence of nodule. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "opacity",
+        "confidence": 0.85,
+        "location": "lung_field"
+      },
+      {
+        "label": "nodule",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
+    ]
+  },
+  {
+    "case_id": "00018627_000",
+    "modality": "CXR",
+    "patient_age": 55,
+    "patient_gender": "M",
+    "view_position": "PA",
+    "finding_labels": [
+      "Mass"
+    ],
+    "findings_text": "Chest X-ray showing Mass.",
+    "impression_text": "Presence of mass. Clinical correlation and further imaging recommended for cancer evaluation.",
+    "structured_findings": [
+      {
+        "label": "mass",
+        "confidence": 0.9,
+        "location": "lung_field"
+      }
     ]
   }
 ]
-
