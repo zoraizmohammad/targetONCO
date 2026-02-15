@@ -29,6 +29,7 @@ dependencies = [
     "requests",
     "tqdm",
     "tifffile",
+    "modal",
 ]
 
 [project.scripts]
