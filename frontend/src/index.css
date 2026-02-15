@@ -328,7 +328,7 @@ html {
 }
 @media (max-width: 900px) { .landing-hero-img { display: none; } }
 
-.landing-enter { animation: landing-in 0.6s ease-out forwards; }
-.landing-exit  { animation: landing-out 0.7s ease-in forwards; }
+.landing-enter { animation: landing-in 0.4s ease-out forwards; }
+.landing-exit  { animation: landing-out 0.35s ease-out forwards; }
 @keyframes landing-in  { from { opacity: 0; } to { opacity: 1; } }
-@keyframes landing-out { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(1.05); } }
+@keyframes landing-out { from { opacity: 1; } to { opacity: 0; } }

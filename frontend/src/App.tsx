@@ -5,26 +5,33 @@ import DoctorInsightsPanel from "./components/DoctorInsightsPanel";
 import MedraxInsightsPanel from "./components/MedraxInsightsPanel";
 import PatientInsightsPanel from "./components/PatientInsightsPanel";
 import PipelineSelector from "./components/PipelineSelector";
+import AnalysisTabBar from "./components/AnalysisTabBar";
 import LandingPage from "./components/LandingPage";
 import { useAgentSocket } from "./hooks/useAgentSocket";
 import { useTheme } from "./hooks/useTheme";
 import { PIPELINES } from "./types";
 import type { PipelineId, ViewMode } from "./types";
-import { DEMO_REPORTS } from "./reportTemplates";
+import type { InsightContext } from "./components/AskableInsight";
 
 export default function App() {
   const {
+    sessions,
+    activeSessionId,
+    activeSession,
+    activeReport,
     messages,
     terminalLines,
     artifacts,
     status,
-    activePipeline,
-    liveReport,
     pipelineRunning,
-    sendChat,
-    runPipeline,
-    resetSession,
+    activePipeline,
+    initPipeline,
+    addSession,
+    switchSession,
+    renameSession,
     selectPipeline,
+    sendChat,
+    resetSession,
   } = useAgentSocket();
 
   const { theme, toggleTheme } = useTheme();
@@ -35,70 +42,32 @@ export default function App() {
 
   const handleLandingEnter = useCallback(
     (pipeline: PipelineId, files: File[]) => {
-      selectPipeline(pipeline);
       setShowLanding(false);
-      // If the user provided files, actually run the pipeline
-      if (files.length > 0) {
-        runPipeline(pipeline, files);
-      }
+      initPipeline(pipeline, files);
     },
-    [selectPipeline, runPipeline],
+    [initPipeline],
   );
 
   // View mode: doctor (full clinical) vs patient (simplified)
   const [viewMode, setViewMode] = useState<ViewMode>("doctor");
 
-  // Toggle the `view-patient` class on <html> when mode changes
   useEffect(() => {
     const html = document.documentElement;
-    if (viewMode === "patient") {
-      html.classList.add("view-patient");
-    } else {
-      html.classList.remove("view-patient");
-    }
+    if (viewMode === "patient") html.classList.add("view-patient");
+    else html.classList.remove("view-patient");
     return () => html.classList.remove("view-patient");
   }, [viewMode]);
 
-  // Build reports list: demo reports filtered by active pipeline + live report
-  const reports = [
-    ...DEMO_REPORTS.filter((r) => r.pipeline === activePipeline),
-    ...(liveReport ? [liveReport] : []),
-  ];
-
-  // Active report — which report/analysis the user is viewing
-  const [activeReportId, setActiveReportId] = useState<string | null>(null);
-
-  // When the user selects a report, update terminal lines to match
-  const handleSelectReport = useCallback(
-    (reportId: string) => {
-      setActiveReportId(reportId);
-      // Find the report and switch terminal lines
-      const allReports = [
-        ...DEMO_REPORTS.filter((r) => r.pipeline === activePipeline),
-        ...(liveReport ? [liveReport] : []),
-      ];
-      const report = allReports.find((r) => r.id === reportId);
-      if (report?.terminalLines) {
-        setTerminalLinesOverride(report.terminalLines);
-      } else {
-        // Fall back to the pipeline's default demo terminal lines
-        setTerminalLinesOverride(null);
-      }
-    },
-    [activePipeline, liveReport],
-  );
-
-  // Terminal lines override — when viewing a specific report's terminal
-  const [terminalLinesOverride, setTerminalLinesOverride] = useState<string[] | null>(null);
-  const displayTerminalLines = terminalLinesOverride ?? terminalLines;
+  // The single report for the active session (if any)
+  const reports = activeReport ? [activeReport] : [];
 
   // Chat prefill — set by insight panels when user clicks "ask agent"
-  const [chatPrefill, setChatPrefill] = useState("");
-  const handleAskAgent = useCallback((context: string) => {
-    setChatPrefill(context);
+  const [chatPrefill, setChatPrefill] = useState<InsightContext | null>(null);
+  const handleAskAgent = useCallback((ctx: InsightContext) => {
+    setChatPrefill(ctx);
   }, []);
 
-  // Wrap sendChat to always pass the current viewMode and pipeline
+  // Wrap sendChat to always pass the current viewMode
   const handleSend = useCallback(
     (content: string) => sendChat(content, viewMode),
     [sendChat, viewMode],
@@ -117,11 +86,9 @@ export default function App() {
       const container = containerRef.current;
       if (!container) return;
       const total = container.clientWidth;
-
       const onMove = (ev: MouseEvent) => {
         const delta = ev.clientX - start;
-        const next = startW + (delta / total) * 100;
-        setLeftWidth(Math.max(25, Math.min(75, next)));
+        setLeftWidth(Math.max(25, Math.min(75, startW + (delta / total) * 100)));
       };
       const onUp = () => {
         window.removeEventListener("mousemove", onMove);
@@ -143,11 +110,9 @@ export default function App() {
       const leftEl = container.querySelector<HTMLDivElement>("[data-left-col]");
       if (!leftEl) return;
       const total = leftEl.clientHeight;
-
       const onMove = (ev: MouseEvent) => {
         const delta = ev.clientY - start;
-        const next = startH + (delta / total) * 100;
-        setTopHeight(Math.max(25, Math.min(80, next)));
+        setTopHeight(Math.max(25, Math.min(80, startH + (delta / total) * 100)));
       };
       const onUp = () => {
         window.removeEventListener("mousemove", onMove);
@@ -161,7 +126,7 @@ export default function App() {
 
   const isDoctor = viewMode === "doctor";
 
-  // Show landing page (after all hooks so we never violate rules-of-hooks)
+  // Landing page (after all hooks)
   if (showLanding) {
     return <LandingPage onEnter={handleLandingEnter} />;
   }
@@ -178,7 +143,6 @@ export default function App() {
             </h1>
           </div>
 
-          {/* Pipeline selector — only in doctor mode */}
           {isDoctor && (
             <>
               <div className="h-5 w-px bg-border" />
@@ -192,11 +156,8 @@ export default function App() {
 
         <div className="flex items-center gap-3 text-xs">
           {isDoctor && <StatusBadge status={status} pipelineRunning={pipelineRunning} />}
-
-          {/* View mode toggle */}
           <ViewModeToggle mode={viewMode} onChange={setViewMode} />
 
-          {/* Theme toggle */}
           <button
             onClick={toggleTheme}
             title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
@@ -224,10 +185,19 @@ export default function App() {
         </div>
       </header>
 
+      {/* ── Analysis tab bar ─────────────────────────────── */}
+      <AnalysisTabBar
+        sessions={sessions}
+        activeSessionId={activeSessionId}
+        activePipeline={activePipeline}
+        onSwitch={switchSession}
+        onRename={renameSession}
+        onNewSession={addSession}
+      />
+
       {/* ── Main grid ────────────────────────────────────── */}
       <div className="flex flex-1 overflow-hidden min-h-0">
         {isDoctor ? (
-          /* ── DOCTOR LAYOUT: Chat+Terminal left | Insights right ── */
           <>
             <div
               data-left-col
@@ -241,13 +211,13 @@ export default function App() {
                   onSend={handleSend}
                   pipeline={pipelineConfig}
                   prefill={chatPrefill}
-                  onPrefillConsumed={() => setChatPrefill("")}
+                  onPrefillConsumed={() => setChatPrefill(null)}
                   pipelineRunning={pipelineRunning}
                 />
               </div>
               <div className="resize-handle-h" onMouseDown={onDragRow} />
               <div className="flex-1 overflow-hidden min-h-0">
-                <TerminalPanel lines={displayTerminalLines} status={status} theme={theme} />
+                <TerminalPanel lines={terminalLines} status={status} theme={theme} />
               </div>
             </div>
 
@@ -259,8 +229,6 @@ export default function App() {
                   reports={reports}
                   onAskAgent={handleAskAgent}
                   pipelineRunning={pipelineRunning}
-                  onSelectReport={handleSelectReport}
-                  activeReportId={activeReportId}
                 />
               ) : (
                 <DoctorInsightsPanel
@@ -269,14 +237,11 @@ export default function App() {
                   reports={reports}
                   onAskAgent={handleAskAgent}
                   pipelineRunning={pipelineRunning}
-                  onSelectReport={handleSelectReport}
-                  activeReportId={activeReportId}
                 />
               )}
             </div>
           </>
         ) : (
-          /* ── PATIENT LAYOUT: Full chat left | Patient insights right ── */
           <>
             <div
               className="flex flex-col overflow-hidden min-w-0"
@@ -288,7 +253,7 @@ export default function App() {
                 onSend={handleSend}
                 pipeline={pipelineConfig}
                 prefill={chatPrefill}
-                onPrefillConsumed={() => setChatPrefill("")}
+                onPrefillConsumed={() => setChatPrefill(null)}
                 pipelineRunning={pipelineRunning}
               />
             </div>
@@ -300,8 +265,6 @@ export default function App() {
                 reports={reports}
                 onAskAgent={handleAskAgent}
                 pipelineRunning={pipelineRunning}
-                onSelectReport={handleSelectReport}
-                activeReportId={activeReportId}
               />
             </div>
           </>
@@ -312,21 +275,13 @@ export default function App() {
 }
 
 /* ── View mode toggle ─────────────────────────────────── */
-function ViewModeToggle({
-  mode,
-  onChange,
-}: {
-  mode: ViewMode;
-  onChange: (m: ViewMode) => void;
-}) {
+function ViewModeToggle({ mode, onChange }: { mode: ViewMode; onChange: (m: ViewMode) => void }) {
   return (
     <div className="flex items-center bg-surface-1 rounded-full border border-border p-0.5">
       <button
         onClick={() => onChange("doctor")}
         className={`px-3 py-1 rounded-full text-[11px] font-medium transition-all ${
-          mode === "doctor"
-            ? "bg-accent text-white shadow-sm"
-            : "text-fg-muted hover:text-fg-2"
+          mode === "doctor" ? "bg-accent text-white shadow-sm" : "text-fg-muted hover:text-fg-2"
         }`}
       >
         <span className="flex items-center gap-1.5">
@@ -339,9 +294,7 @@ function ViewModeToggle({
       <button
         onClick={() => onChange("patient")}
         className={`px-3 py-1 rounded-full text-[11px] font-medium transition-all ${
-          mode === "patient"
-            ? "bg-accent text-white shadow-sm"
-            : "text-fg-muted hover:text-fg-2"
+          mode === "patient" ? "bg-accent text-white shadow-sm" : "text-fg-muted hover:text-fg-2"
         }`}
       >
         <span className="flex items-center gap-1.5">
@@ -355,7 +308,7 @@ function ViewModeToggle({
   );
 }
 
-/* ── Tiny status badge ────────────────────────────────── */
+/* ── Status badge ─────────────────────────────────────── */
 function StatusBadge({ status, pipelineRunning }: { status: string; pipelineRunning: boolean }) {
   if (pipelineRunning) {
     return (
@@ -375,11 +328,7 @@ function StatusBadge({ status, pipelineRunning }: { status: string; pipelineRunn
   const s = map[status] ?? map.idle;
   return (
     <span className="flex items-center gap-2">
-      <span
-        className={`w-1.5 h-1.5 rounded-full ${s.color} ${
-          status === "thinking" || status === "executing" ? "status-pulse" : ""
-        }`}
-      />
+      <span className={`w-1.5 h-1.5 rounded-full ${s.color} ${status === "thinking" || status === "executing" ? "status-pulse" : ""}`} />
       <span className="text-fg-muted text-xs">{s.label}</span>
     </span>
   );

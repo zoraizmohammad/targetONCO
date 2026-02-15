@@ -1,27 +1,34 @@
 /**
  * Wrapper that makes any insight card "askable" — on hover it shows
- * a subtle "Click to ask agent" overlay, and on click it prefills
- * the agent chat with context about what was clicked.
+ * a subtle "Click to ask agent" overlay, and on click it attaches
+ * a context chip to the agent chat input.
  */
 
 import type { ReactNode } from "react";
 
-interface Props {
-  /** Context string that will be prefilled into the chat input */
+export interface InsightContext {
+  label: string;
   context: string;
-  /** Callback to send the context to the chat */
-  onAsk: (context: string) => void;
+}
+
+interface Props {
+  /** Short display label for the chip (e.g. "Impression", "CD163 Biomarker") */
+  label: string;
+  /** Full context string that will be sent to the agent */
+  context: string;
+  /** Callback to attach context to the chat */
+  onAsk: (ctx: InsightContext) => void;
   /** Child content to wrap */
   children: ReactNode;
   /** Optional extra class names */
   className?: string;
 }
 
-export default function AskableInsight({ context, onAsk, children, className = "" }: Props) {
+export default function AskableInsight({ label, context, onAsk, children, className = "" }: Props) {
   return (
     <div
       className={`group/ask relative cursor-pointer ${className}`}
-      onClick={() => onAsk(context)}
+      onClick={() => onAsk({ label, context })}
     >
       {children}
 
