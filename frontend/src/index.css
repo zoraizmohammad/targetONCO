@@ -2,60 +2,62 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ── Theme tokens ─────────────────────────────────────── */
+/* ── Theme tokens — green + purple (oncology) ────────── */
 
-/* Light mode (default) — white with green + purple accents */
+/* Light mode */
 :root {
   --surface:      #ffffff;
-  --surface-1:    #f8f9fb;
-  --surface-2:    #f0f1f4;
-  --surface-3:    #e5e7ec;
+  --surface-1:    #f8f8fc;
+  --surface-2:    #f0f0f6;
+  --surface-3:    #e4e4ee;
 
-  --accent:       #16a34a;      /* green-600 */
-  --accent-dim:   #15803d;      /* green-700 */
-  --accent-glow:  #22c55e;      /* green-500 */
+  --accent:       #7c3aed;      /* violet-600 — primary */
+  --accent-dim:   #6d28d9;      /* violet-700 */
+  --accent-glow:  #8b5cf6;      /* violet-500 */
 
-  --accent-2:     #7c3aed;      /* violet-600 */
-  --accent-2-dim: #6d28d9;      /* violet-700 */
+  --accent-2:     #16a34a;      /* green-600 — secondary */
+  --accent-2-dim: #15803d;
+  --accent-2-glow:#22c55e;
 
-  --border:       #e2e4e9;
-  --border-active:#d1d5db;
+  --border:       #e2e2ee;
+  --border-active:#d0d0de;
 
-  --fg:           #111827;
-  --fg-1:         #1f2937;
-  --fg-2:         #4b5563;
-  --fg-muted:     #9ca3af;
+  --fg:           #111120;
+  --fg-1:         #1f1f35;
+  --fg-2:         #4b4b65;
+  --fg-muted:     #8888a0;
 
-  --code-bg:      #f3f4f6;
-  --scrollbar:    #d1d5db;
-  --scrollbar-hover: #9ca3af;
+  --code-bg:      #f4f4f8;
+  --scrollbar:    #d4d4de;
+  --scrollbar-hover: #a0a0b0;
 }
 
-/* Dark mode — original teal theme */
+/* Dark mode — deep purple-tinged darks */
 .dark {
-  --surface:      #0f1117;
-  --surface-1:    #161822;
-  --surface-2:    #1c1f2e;
-  --surface-3:    #252839;
+  --surface:      #0d0d14;
+  --surface-1:    #141420;
+  --surface-2:    #1c1c2a;
+  --surface-3:    #262636;
 
-  --accent:       #2dd4bf;
-  --accent-dim:   #1a9e8f;
-  --accent-glow:  #5eead4;
+  --accent:       #a78bfa;      /* violet-400 */
+  --accent-dim:   #8b5cf6;      /* violet-500 */
+  --accent-glow:  #c4b5fd;      /* violet-300 */
 
-  --accent-2:     #a78bfa;
-  --accent-2-dim: #8b5cf6;
+  --accent-2:     #22c55e;      /* green-500 */
+  --accent-2-dim: #16a34a;
+  --accent-2-glow:#4ade80;
 
-  --border:       #2a2d3e;
-  --border-active:#3b3f54;
+  --border:       #222235;
+  --border-active:#333348;
 
-  --fg:           #e5e7eb;
-  --fg-1:         #d1d5db;
-  --fg-2:         #9ca3af;
-  --fg-muted:     #6b7280;
+  --fg:           #ededf5;
+  --fg-1:         #d0d0e0;
+  --fg-2:         #9090a8;
+  --fg-muted:     #606075;
 
-  --code-bg:      #0f1117;
-  --scrollbar:    #2a2d3e;
-  --scrollbar-hover: #3b3f54;
+  --code-bg:      #12121c;
+  --scrollbar:    #222235;
+  --scrollbar-hover: #333348;
 }
 
 /* ── Base ─────────────────────────────────────────────── */
@@ -70,51 +72,58 @@ body {
 }
 
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
   background: var(--scrollbar);
-  border-radius: 3px;
+  border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--scrollbar-hover);
 }
 
-/* ── Chat markdown rendering ──────────────────────────── */
+/* ── Chat markdown — Perplexity-matched typography ────── */
 .chat-markdown h1,
 .chat-markdown h2,
 .chat-markdown h3,
 .chat-markdown h4 {
-  @apply font-semibold mt-3 mb-1;
+  @apply font-semibold mt-5 mb-2;
   color: var(--fg);
 }
-.chat-markdown h1 { @apply text-lg; }
-.chat-markdown h2 { @apply text-base; }
-.chat-markdown h3 { @apply text-sm; }
+.chat-markdown h1 { @apply text-xl; }
+.chat-markdown h2 { @apply text-lg; }
+.chat-markdown h3 { @apply text-base; }
 
 .chat-markdown p {
-  @apply my-1 leading-relaxed;
+  @apply my-2;
+  line-height: 1.75;            /* leading-7 — Perplexity's generous spacing */
   color: var(--fg-1);
 }
 
 .chat-markdown ul,
 .chat-markdown ol {
-  @apply pl-5 my-1 space-y-0.5;
+  @apply pl-6 my-2 space-y-1.5;
 }
 .chat-markdown ul { @apply list-disc; }
 .chat-markdown ol { @apply list-decimal; }
 
+.chat-markdown li {
+  line-height: 1.75;
+  color: var(--fg-1);
+}
+
 .chat-markdown code {
-  @apply px-1.5 py-0.5 rounded text-xs font-mono;
+  @apply px-1.5 py-0.5 rounded text-[13px] font-mono;
   background: var(--code-bg);
-  color: var(--accent);
+  color: var(--accent-2);
 }
 .chat-markdown pre {
-  @apply rounded-lg p-3 my-2 overflow-x-auto text-xs leading-relaxed;
+  @apply rounded-xl p-4 my-4 overflow-x-auto text-[13px];
+  line-height: 1.6;
   background: var(--code-bg);
   border: 1px solid var(--border);
 }
@@ -124,29 +133,32 @@ body {
 }
 
 .chat-markdown table {
-  @apply w-full border-collapse my-2 text-sm;
+  @apply w-full border-collapse my-4 text-sm;
 }
 .chat-markdown th {
-  @apply text-left px-3 py-1.5 font-medium;
+  @apply text-left px-3 py-2.5 font-medium;
   background: var(--surface-2);
   border: 1px solid var(--border);
   color: var(--fg-1);
 }
 .chat-markdown td {
-  @apply px-3 py-1.5;
+  @apply px-3 py-2.5;
   border: 1px solid var(--border);
   color: var(--fg-2);
 }
 
 .chat-markdown blockquote {
-  @apply pl-3 my-2 italic;
-  border-left: 2px solid var(--accent-dim);
+  @apply pl-4 my-4 italic;
+  border-left: 3px solid var(--accent);
   color: var(--fg-2);
 }
 
 .chat-markdown a {
   @apply underline underline-offset-2;
   color: var(--accent);
+}
+.chat-markdown a:hover {
+  color: var(--accent-glow);
 }
 
 .chat-markdown strong {
@@ -167,32 +179,53 @@ body {
 .resize-handle {
   @apply transition-colors cursor-col-resize;
   background: var(--border);
-  width: 4px;
-  min-width: 4px;
+  width: 3px;
+  min-width: 3px;
 }
 .resize-handle:hover {
-  background: var(--accent-dim);
+  background: var(--accent);
 }
 .resize-handle-h {
   @apply transition-colors cursor-row-resize;
   background: var(--border);
-  height: 4px;
-  min-height: 4px;
+  height: 3px;
+  min-height: 3px;
 }
 .resize-handle-h:hover {
-  background: var(--accent-dim);
+  background: var(--accent);
 }
 
 /* ── Status pulse ─────────────────────────────────────── */
 @keyframes pulse-dot {
   0%, 100% { opacity: 1; }
-  50% { opacity: 0.4; }
+  50% { opacity: 0.3; }
 }
 .status-pulse {
-  animation: pulse-dot 1.4s ease-in-out infinite;
+  animation: pulse-dot 1.6s ease-in-out infinite;
+}
+
+/* ── Typing dots ──────────────────────────────────────── */
+@keyframes bounce-dot {
+  0%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-4px); }
+}
+.typing-dot {
+  animation: bounce-dot 1.2s ease-in-out infinite;
 }
 
 /* ── Theme toggle transition ──────────────────────────── */
 html {
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ── Focus ring utility ───────────────────────────────── */
+.focus-ring {
+  @apply transition-all duration-200;
+}
+.focus-ring:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+}
+.dark .focus-ring:focus-within {
+  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.15);
 }

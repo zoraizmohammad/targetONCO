@@ -17,6 +17,11 @@ export default {
           dim: "var(--accent-dim)",
           glow: "var(--accent-glow)",
         },
+        "accent-2": {
+          DEFAULT: "var(--accent-2)",
+          dim: "var(--accent-2-dim)",
+          glow: "var(--accent-2-glow)",
+        },
         border: {
           DEFAULT: "var(--border)",
           active: "var(--border-active)",
@@ -29,8 +34,14 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['"Inter"', "system-ui", "sans-serif"],
+        sans: ['"Inter"', "system-ui", "-apple-system", "sans-serif"],
         mono: ['"JetBrains Mono"', '"Fira Code"', "monospace"],
+      },
+      maxWidth: {
+        thread: "42rem",
+      },
+      lineHeight: {
+        "relaxed-plus": "1.75",   /* Perplexity's generous body line-height */
       },
     },
   },

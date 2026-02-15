@@ -1,0 +1,112 @@
+{
+  "sample_info": {
+    "total_cells": 3520,
+    "clusters_identified": 3,
+    "analysis_date": "2026-02-14"
+  },
+  "clustering_results": {
+    "method": "K-means with PCA",
+    "optimal_clusters": 3,
+    "cluster_annotations": {
+      "0": "Macrophages/Monocytes",
+      "1": "Epithelial cells",
+      "2": "Stromal/Other cells"
+    }
+  },
+  "cell_type_analysis": {
+    "total_cells": 3520,
+    "cell_type_distribution": {
+      "Stromal/Other cells": {
+        "count": 2391,
+        "percentage": 67.9
+      },
+      "Epithelial cells": {
+        "count": 623,
+        "percentage": 17.7
+      },
+      "Macrophages/Monocytes": {
+        "count": 506,
+        "percentage": 14.4
+      }
+    },
+    "tissue_classification": "Mixed Tumor Type - Further Analysis Needed",
+    "confidence": "Low",
+    "reasoning": "Mixed cellular composition requires additional markers for definitive classification",
+    "tissue_indicators": [],
+    "key_percentages": {
+      "epithelial": 17.7,
+      "immune": 14.4,
+      "stromal": 67.9
+    }
+  },
+  "marker_expression": {
+    "0": {
+      "CD45": 393.167,
+      "CD3D": 625.156,
+      "CD4": 968.113,
+      "CD8A": 610.286,
+      "CD14": 10960.094,
+      "CD163": 4656.8,
+      "CD11B": 915.354,
+      "CD31": 774.172,
+      "ECAD": 1785.22,
+      "KERATIN": 98.462,
+      "CD66B": 305.653,
+      "FOXP3": 271.4,
+      "IBA1": 3368.815,
+      "SMA": 558.771,
+      "CD16": 611.911,
+      "CD57": 162.373,
+      "ELANE": 1033.621,
+      "VDAC1": 2700.417,
+      "NCAM": 974.604
+    },
+    "1": {
+      "CD45": 238.01,
+      "CD3D": 631.45,
+      "CD4": 596.82,
+      "CD8A": 506.394,
+      "CD14": 2551.123,
+      "CD163": 1506.139,
+      "CD11B": 562.066,
+      "CD31": 735.26,
+      "ECAD": 2182.617,
+      "KERATIN": 149.985,
+      "CD66B": 307.944,
+      "FOXP3": 380.852,
+      "IBA1": 747.024,
+      "SMA": 742.323,
+      "CD16": 375.775,
+      "CD57": 180.978,
+      "ELANE": 948.249,
+      "VDAC1": 2701.84,
+      "NCAM": 1075.587
+    },
+    "2": {
+      "CD45": 242.332,
+      "CD3D": 591.031,
+      "CD4": 593.817,
+      "CD8A": 521.844,
+      "CD14": 2672.852,
+      "CD163": 1624.617,
+      "CD11B": 570.083,
+      "CD31": 651.58,
+      "ECAD": 1834.224,
+      "KERATIN": 113.578,
+      "CD66B": 295.936,
+      "FOXP3": 253.465,
+      "IBA1": 810.169,
+      "SMA": 605.847,
+      "CD16": 372.768,
+      "CD57": 154.729,
+      "ELANE": 945.243,
+      "VDAC1": 2456.171,
+      "NCAM": 940.148
+    }
+  },
+  "conclusions": {
+    "primary_finding": "Mixed Tumor Type - Further Analysis Needed",
+    "confidence_level": "Low",
+    "clinical_relevance": "Mixed cellular composition requires additional markers for definitive classification"
+  }
+}

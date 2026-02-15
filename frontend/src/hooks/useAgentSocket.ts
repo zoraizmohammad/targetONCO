@@ -6,8 +6,9 @@ import type {
   PipelineId,
   ServerEvent,
 } from "../types";
-import type { PipelineReport, ReportStage } from "../reportTemplates";
+import type { PipelineReport } from "../reportTemplates";
 import { MCMICRO_STAGE_TEMPLATES, STAGE_MATCHERS } from "../reportTemplates";
+import { DEMO_TERMINAL_LINES } from "../demoTerminalLog";
 
 const WS_URL =
   (window.location.protocol === "https:" ? "wss://" : "ws://") +
@@ -33,7 +34,7 @@ export function useAgentSocket() {
   const reconnectTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [messages, setMessages] = useState<Message[]>([]);
-  const [terminalLines, setTerminalLines] = useState<string[]>([]);
+  const [terminalLines, setTerminalLines] = useState<string[]>(DEMO_TERMINAL_LINES);
   const [artifacts, setArtifacts] = useState<Artifact[]>([]);
   const [status, setStatus] = useState<AgentStatus>("idle");
   const [activePipeline, setActivePipeline] = useState<PipelineId>("mcmicro");
@@ -210,6 +211,23 @@ export function useAgentSocket() {
       assistantBuffer.current = "";
       currentAssistantId.current = null;
 
+      // Lazily create the live report on the first user message
+      setLiveReport((prev) => {
+        if (prev) return prev;   // already exists
+        const stageTemplates =
+          activePipeline === "mcmicro"
+            ? MCMICRO_STAGE_TEMPLATES
+            : [{ id: "results", stageNumber: 1, title: "Results", description: "Pipeline output" }];
+        return {
+          id: `live-${activePipeline}-${Date.now()}`,
+          pipeline: activePipeline,
+          title: `Live — ${activePipeline.toUpperCase()} Run`,
+          timestamp: Date.now(),
+          summary: "",
+          stages: stageTemplates.map((t) => ({ ...t, images: [] })),
+        };
+      });
+
       wsRef.current?.send(
         JSON.stringify({ type: "chat", content, pipeline: activePipeline }),
       );
@@ -232,41 +250,14 @@ export function useAgentSocket() {
     (id: PipelineId) => {
       if (id !== activePipeline) {
         setActivePipeline(id);
-        // Initialize a fresh live report with empty stage templates
-        initLiveReport(id);
+        // Clear live report when switching pipelines — user must run to create one
+        setLiveReport(null);
       }
     },
     [activePipeline],
   );
 
-  /** Build an empty live report from stage templates */
-  function initLiveReport(pipelineId: PipelineId) {
-    // Currently only MCMicro has templates; others get generic stages
-    const stageTemplates =
-      pipelineId === "mcmicro"
-        ? MCMICRO_STAGE_TEMPLATES
-        : [{ id: "results", stageNumber: 1, title: "Results", description: "Pipeline output" }];
-
-    const stages: ReportStage[] = stageTemplates.map((t) => ({
-      ...t,
-      images: [],
-    }));
-
-    setLiveReport({
-      id: `live-${pipelineId}-${Date.now()}`,
-      pipeline: pipelineId,
-      title: `Live — ${pipelineId.toUpperCase()} Run`,
-      timestamp: Date.now(),
-      summary: "",
-      stages,
-    });
-  }
-
-  // Initialize live report on mount
-  useEffect(() => {
-    initLiveReport(activePipeline);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  // initLiveReport is handled lazily in sendChat — no separate function needed
 
   return {
     messages,

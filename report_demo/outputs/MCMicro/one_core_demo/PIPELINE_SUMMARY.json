@@ -1,0 +1,21 @@
+{
+  "pipeline_completed": true,
+  "total_cells_analyzed": 3520,
+  "clusters_identified": 3,
+  "cell_types_annotated": 3,
+  "key_results": {
+    "dominant_cell_type": "Stromal/Other cells",
+    "dominant_percentage": 67.9,
+    "tissue_classification": "Mixed tumor type - requires additional markers",
+    "analysis_confidence": "Moderate"
+  },
+  "pipeline_steps_completed": [
+    "Probability mapping (UnMICST)",
+    "Cell segmentation (S3segmenter)",
+    "Single-cell quantification (mcquant)",
+    "Unsupervised clustering (K-means + PCA)",
+    "Cell type annotation",
+    "Tissue analysis",
+    "Comprehensive visualization"
+  ]
+}

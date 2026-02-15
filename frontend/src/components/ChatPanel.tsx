@@ -19,15 +19,11 @@ interface Props {
 const PIPELINE_HINTS: Record<string, { empty: string; placeholder: string }> = {
   medrax: {
     empty: "Upload an X-ray image and the MedRAX pipeline will generate a radiology report",
-    placeholder: "Describe the X-ray or ask about the radiology findings...",
+    placeholder: "Ask anything...",
   },
   mcmicro: {
-    empty: "Upload an OME-TIFF to run MCMicro segmentation, quantification, and cell annotation",
-    placeholder: "Upload an OME-TIFF or describe the spatial proteomics analysis...",
-  },
-  embedding: {
-    empty: "Upload an OME-TIFF to generate embeddings and search patient histories via RAG",
-    placeholder: "Upload an OME-TIFF or query patient history embeddings...",
+    empty: "Upload an OME-TIFF and a markers CSV to run the full MCMicro pipeline — segmentation, quantification, clustering, annotation, and RAG retrieval",
+    placeholder: "Ask anything...",
   },
 };
 
@@ -48,7 +44,7 @@ export default function ChatPanel({ messages, status, onSend, pipeline }: Props)
     const el = textareaRef.current;
     if (!el) return;
     el.style.height = "auto";
-    el.style.height = Math.min(el.scrollHeight, 160) + "px";
+    el.style.height = Math.min(el.scrollHeight, 200) + "px";
   }, [input]);
 
   const submit = () => {
@@ -70,137 +66,139 @@ export default function ChatPanel({ messages, status, onSend, pipeline }: Props)
   };
 
   const busy = status === "thinking" || status === "executing";
+  const hasMessages = messages.length > 0;
 
   return (
     <div className="flex flex-col h-full bg-surface">
-      {/* ── Header ─────────────────────────────────────── */}
-      <div className="flex items-center gap-2 px-4 py-2 border-b border-border bg-surface-1 shrink-0">
-        <svg
-          className="w-4 h-4 text-accent"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          strokeWidth={2}
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"
-          />
-        </svg>
-        <span className="text-xs font-medium text-fg-1">Agent Chat</span>
-        <span className={`text-[10px] ml-auto ${pipeline.color} opacity-60`}>
-          {pipeline.label}
-        </span>
-      </div>
-
       {/* ── Messages ───────────────────────────────────── */}
-      <div className="flex-1 overflow-y-auto px-4 py-3 space-y-3 min-h-0">
-        {messages.length === 0 && (
-          <div className="flex flex-col items-center justify-center h-full text-center gap-4 opacity-50">
-            {/* Pipeline stage indicators */}
-            <div className="flex items-center gap-1.5 flex-wrap justify-center px-4">
-              {pipeline.stages.map((stage, i) => (
-                <span key={stage} className="flex items-center gap-1.5">
-                  <span className="text-[10px] text-fg-muted bg-surface-2 px-2 py-0.5 rounded-full border border-border">
-                    {stage}
+      <div className="flex-1 overflow-y-auto px-4 pt-8 min-h-0">
+        {!hasMessages ? (
+          <WelcomeScreen pipeline={pipeline} hints={hints} />
+        ) : (
+          <div className="max-w-thread mx-auto pb-4">
+            {messages.map((msg) => (
+              <MessageBlock key={msg.id} message={msg} />
+            ))}
+
+            {/* Streaming indicator */}
+            {busy && (
+              <div className="py-4">
+                <h2 className="mb-3 inline-flex items-center gap-2 text-xl font-semibold text-accent">
+                  <SparkleIcon className="w-5 h-5" /> Answer
+                </h2>
+                <div className="flex items-center gap-1.5 ml-7">
+                  <span className="w-1.5 h-1.5 rounded-full bg-accent-2 typing-dot" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-accent-2 typing-dot" style={{ animationDelay: "0.15s" }} />
+                  <span className="w-1.5 h-1.5 rounded-full bg-accent-2 typing-dot" style={{ animationDelay: "0.3s" }} />
+                  <span className="ml-2 text-sm text-fg-muted">
+                    {status === "thinking" ? "Thinking..." : "Running pipeline..."}
                   </span>
-                  {i < pipeline.stages.length - 1 && (
-                    <svg className="w-3 h-3 text-fg-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
-                    </svg>
-                  )}
-                </span>
-              ))}
-            </div>
-            <div>
-              <p className="text-sm text-fg-2">{hints.empty}</p>
-              <p className="text-xs text-fg-muted mt-2">
-                Accepted: <code className="text-fg-muted">{pipeline.acceptedFiles}</code>
-              </p>
-            </div>
+                </div>
+              </div>
+            )}
+
+            <div ref={bottomRef} />
           </div>
         )}
-
-        {messages.map((msg) => (
-          <MessageBubble key={msg.id} message={msg} />
-        ))}
-
-        {/* Streaming indicator */}
-        {busy && (
-          <div className="flex items-center gap-2 text-xs text-fg-muted pl-1">
-            <span className="flex gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-accent status-pulse" />
-              <span
-                className="w-1.5 h-1.5 rounded-full bg-accent status-pulse"
-                style={{ animationDelay: "0.2s" }}
-              />
-              <span
-                className="w-1.5 h-1.5 rounded-full bg-accent status-pulse"
-                style={{ animationDelay: "0.4s" }}
-              />
-            </span>
-            <span>{status === "thinking" ? "Thinking..." : "Running pipeline..."}</span>
-          </div>
-        )}
-
-        <div ref={bottomRef} />
       </div>
 
-      {/* ── Input ──────────────────────────────────────── */}
-      <form
-        onSubmit={onFormSubmit}
-        className="shrink-0 border-t border-border bg-surface-1 px-3 py-2"
-      >
-        <div className="flex items-end gap-2 bg-surface-2 rounded-lg border border-border focus-within:border-accent-dim transition-colors">
-          <textarea
-            ref={textareaRef}
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyDown={onKeyDown}
-            placeholder={busy ? "Pipeline is running..." : hints.placeholder}
-            disabled={busy}
-            rows={1}
-            className="flex-1 bg-transparent text-sm text-fg placeholder:text-fg-muted px-3 py-2.5 resize-none outline-none disabled:opacity-40"
-          />
-          <button
-            type="submit"
-            disabled={busy || !input.trim()}
-            className="px-3 py-2 text-accent hover:text-accent-glow disabled:text-fg-muted transition-colors"
+      {/* ── Composer ────────────────────────────────────── */}
+      <div className="shrink-0 px-4 pb-4 pt-2">
+        <form onSubmit={onFormSubmit} className="max-w-thread mx-auto">
+          {/* Follow-up mode: pill. Welcome mode: rounded-xl */}
+          <div
+            className={`
+              flex items-end bg-surface-1 border border-border focus-ring
+              ${hasMessages
+                ? "rounded-full px-2.5 py-2"
+                : "rounded-xl px-2.5 shadow-sm"
+              }
+            `}
           >
-            <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z" />
-            </svg>
-          </button>
-        </div>
-      </form>
+            <textarea
+              ref={textareaRef}
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyDown={onKeyDown}
+              placeholder={busy ? "Pipeline is running..." : (hasMessages ? "Ask follow-up" : hints.placeholder)}
+              disabled={busy}
+              rows={1}
+              className="flex-1 bg-transparent text-lg text-fg placeholder:text-fg-muted px-3 py-3.5 resize-none outline-none disabled:cursor-not-allowed disabled:opacity-40 focus:ring-0"
+            />
+            <div className="flex gap-2 shrink-0">
+              <button
+                type="submit"
+                disabled={busy || !input.trim()}
+                className="my-2.5 w-9 h-9 flex items-center justify-center rounded-full bg-accent hover:bg-accent-dim disabled:bg-surface-3 disabled:text-fg-muted text-white transition-colors"
+              >
+                <svg className="w-4.5 h-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 10.5L12 3m0 0l7.5 7.5M12 3v18" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
     </div>
   );
 }
 
-/* ── Single message bubble ────────────────────────────── */
-function MessageBubble({ message }: { message: Message }) {
-  const isUser = message.role === "user";
-
+/* ── Welcome screen ──────────────────────────────────── */
+function WelcomeScreen({
+  hints,
+}: {
+  pipeline: PipelineConfig;
+  hints: { empty: string; placeholder: string };
+}) {
   return (
-    <div className={`flex ${isUser ? "justify-end" : "justify-start"}`}>
-      <div
-        className={`max-w-[85%] rounded-lg px-3 py-2 text-sm leading-relaxed ${
-          isUser
-            ? "bg-accent/10 text-fg border border-accent/20"
-            : "bg-surface-1 text-fg-1 border border-border"
-        }`}
-      >
-        {isUser ? (
-          <p className="whitespace-pre-wrap">{message.content}</p>
-        ) : (
-          <div className="chat-markdown">
-            <ReactMarkdown remarkPlugins={[remarkGfm]}>
-              {message.content}
-            </ReactMarkdown>
-          </div>
-        )}
+    <div className="flex h-full w-full items-center justify-center px-4">
+      <div className="flex w-full max-w-thread grow flex-col items-center gap-6">
+        <p className="text-4xl md:text-5xl font-normal text-fg text-center">
+          What do you want to <span className="text-accent">analyze</span>?
+        </p>
+        <p className="text-sm text-fg-2 max-w-md text-center leading-relaxed">
+          {hints.empty}
+        </p>
       </div>
     </div>
+  );
+}
+
+/* ── Message block — Perplexity typography ────────────── */
+function MessageBlock({ message }: { message: Message }) {
+  const isUser = message.role === "user";
+
+  if (isUser) {
+    // User message: large text, no bubble — like a search query
+    return (
+      <div className="py-4">
+        <p className="text-2xl text-fg break-words">
+          {message.content}
+        </p>
+      </div>
+    );
+  }
+
+  // Assistant message: "Answer" heading + body with generous line-height
+  return (
+    <div className="py-4">
+      <h2 className="mb-3 inline-flex items-center gap-2 text-xl font-semibold text-accent">
+        <SparkleIcon className="w-5 h-5" /> Answer
+      </h2>
+      <div className="chat-markdown">
+        <ReactMarkdown remarkPlugins={[remarkGfm]}>
+          {message.content}
+        </ReactMarkdown>
+      </div>
+    </div>
+  );
+}
+
+/* ── Sparkle icon ────────────────────────────────────── */
+function SparkleIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2L14.09 8.26L20 9.27L15.55 13.97L16.91 20L12 16.9L7.09 20L8.45 13.97L4 9.27L9.91 8.26L12 2Z" />
+    </svg>
   );
 }
