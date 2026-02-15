@@ -120,6 +120,8 @@ export interface Artifact {
 
 export type AgentStatus = "idle" | "thinking" | "executing" | "done" | "error";
 
+export type ViewMode = "doctor" | "patient";
+
 // --- Report ---
 
 export interface ReportSection {

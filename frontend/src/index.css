@@ -32,6 +32,18 @@
   --scrollbar-hover: #a0a0b0;
 }
 
+/* ── Patient-mode accent override (blue) ─────────────── */
+.view-patient {
+  --accent:       #2563eb;      /* blue-600 */
+  --accent-dim:   #1d4ed8;      /* blue-700 */
+  --accent-glow:  #3b82f6;      /* blue-500 */
+}
+.view-patient.dark {
+  --accent:       #60a5fa;      /* blue-400 */
+  --accent-dim:   #3b82f6;      /* blue-500 */
+  --accent-glow:  #93c5fd;      /* blue-300 */
+}
+
 /* Dark mode — deep purple-tinged darks */
 .dark {
   --surface:      #0d0d14;
@@ -228,4 +240,10 @@ html {
 }
 .dark .focus-ring:focus-within {
   box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.15);
+}
+.view-patient .focus-ring:focus-within {
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+.view-patient.dark .focus-ring:focus-within {
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.15);
 }

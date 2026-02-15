@@ -1,11 +1,13 @@
-import { useState, useCallback, useRef } from "react";
+import { useState, useCallback, useRef, useEffect } from "react";
 import ChatPanel from "./components/ChatPanel";
 import TerminalPanel from "./components/TerminalPanel";
-import InsightsPanel from "./components/InsightsPanel";
+import DoctorInsightsPanel from "./components/DoctorInsightsPanel";
+import PatientInsightsPanel from "./components/PatientInsightsPanel";
 import PipelineSelector from "./components/PipelineSelector";
 import { useAgentSocket } from "./hooks/useAgentSocket";
 import { useTheme } from "./hooks/useTheme";
 import { PIPELINES } from "./types";
+import type { ViewMode } from "./types";
 import { DEMO_REPORTS } from "./reportTemplates";
 
 export default function App() {
@@ -23,6 +25,20 @@ export default function App() {
 
   const { theme, toggleTheme } = useTheme();
   const pipelineConfig = PIPELINES.find((p) => p.id === activePipeline)!;
+
+  // View mode: doctor (full clinical) vs patient (simplified)
+  const [viewMode, setViewMode] = useState<ViewMode>("doctor");
+
+  // Toggle the `view-patient` class on <html> when mode changes
+  useEffect(() => {
+    const html = document.documentElement;
+    if (viewMode === "patient") {
+      html.classList.add("view-patient");
+    } else {
+      html.classList.remove("view-patient");
+    }
+    return () => html.classList.remove("view-patient");
+  }, [viewMode]);
 
   // Build reports list: demo reports + live report (only when pipeline has been started)
   const reports = [...DEMO_REPORTS, ...(liveReport ? [liveReport] : [])];
@@ -82,6 +98,8 @@ export default function App() {
     [topHeight],
   );
 
+  const isDoctor = viewMode === "doctor";
+
   return (
     <div ref={containerRef} className="h-full flex flex-col overflow-hidden">
       {/* ── Header bar ───────────────────────────────────── */}
@@ -94,16 +112,23 @@ export default function App() {
             </h1>
           </div>
 
-          {/* Pipeline selector in header */}
-          <div className="h-5 w-px bg-border" />
-          <PipelineSelector
-            activePipeline={activePipeline}
-            onSelect={selectPipeline}
-          />
+          {/* Pipeline selector — only in doctor mode */}
+          {isDoctor && (
+            <>
+              <div className="h-5 w-px bg-border" />
+              <PipelineSelector
+                activePipeline={activePipeline}
+                onSelect={selectPipeline}
+              />
+            </>
+          )}
         </div>
 
         <div className="flex items-center gap-3 text-xs">
-          <StatusBadge status={status} />
+          {isDoctor && <StatusBadge status={status} />}
+
+          {/* View mode toggle */}
+          <ViewModeToggle mode={viewMode} onChange={setViewMode} />
 
           {/* Theme toggle */}
           <button
@@ -122,57 +147,118 @@ export default function App() {
             )}
           </button>
 
-          <button
-            onClick={resetSession}
-            className="px-3 py-1.5 rounded-lg text-xs font-medium text-fg-2 hover:text-fg hover:bg-surface-2 transition-colors"
-          >
-            New session
-          </button>
+          {isDoctor && (
+            <button
+              onClick={resetSession}
+              className="px-3 py-1.5 rounded-lg text-xs font-medium text-fg-2 hover:text-fg hover:bg-surface-2 transition-colors"
+            >
+              New session
+            </button>
+          )}
         </div>
       </header>
 
       {/* ── Main grid ────────────────────────────────────── */}
       <div className="flex flex-1 overflow-hidden min-h-0">
-        {/* Left column: Chat + Terminal */}
-        <div
-          data-left-col
-          className="flex flex-col overflow-hidden min-w-0"
-          style={{ width: `${leftWidth}%` }}
-        >
-          {/* Chat panel (top-left) */}
-          <div
-            className="overflow-hidden min-h-0"
-            style={{ height: `${topHeight}%` }}
-          >
-            <ChatPanel
-              messages={messages}
-              status={status}
-              onSend={sendChat}
-              pipeline={pipelineConfig}
-            />
-          </div>
+        {isDoctor ? (
+          /* ── DOCTOR LAYOUT: Chat+Terminal left | Insights right ── */
+          <>
+            <div
+              data-left-col
+              className="flex flex-col overflow-hidden min-w-0"
+              style={{ width: `${leftWidth}%` }}
+            >
+              <div className="overflow-hidden min-h-0" style={{ height: `${topHeight}%` }}>
+                <ChatPanel
+                  messages={messages}
+                  status={status}
+                  onSend={sendChat}
+                  pipeline={pipelineConfig}
+                />
+              </div>
+              <div className="resize-handle-h" onMouseDown={onDragRow} />
+              <div className="flex-1 overflow-hidden min-h-0">
+                <TerminalPanel lines={terminalLines} status={status} theme={theme} />
+              </div>
+            </div>
 
-          {/* Horizontal resize handle */}
-          <div className="resize-handle-h" onMouseDown={onDragRow} />
+            <div className="resize-handle" onMouseDown={onDragCol} />
 
-          {/* Terminal panel (bottom-left) */}
-          <div className="flex-1 overflow-hidden min-h-0">
-            <TerminalPanel lines={terminalLines} status={status} theme={theme} />
-          </div>
-        </div>
+            <div className="flex-1 overflow-hidden min-w-0">
+              <DoctorInsightsPanel
+                artifacts={artifacts}
+                pipeline={pipelineConfig}
+                reports={reports}
+              />
+            </div>
+          </>
+        ) : (
+          /* ── PATIENT LAYOUT: Full chat left | Patient insights right ── */
+          <>
+            <div
+              className="flex flex-col overflow-hidden min-w-0"
+              style={{ width: `${leftWidth}%` }}
+            >
+              <ChatPanel
+                messages={messages}
+                status={status}
+                onSend={sendChat}
+                pipeline={pipelineConfig}
+              />
+            </div>
 
-        {/* Vertical resize handle */}
-        <div className="resize-handle" onMouseDown={onDragCol} />
+            <div className="resize-handle" onMouseDown={onDragCol} />
 
-        {/* Right column: Insights dashboard + Report drawer */}
-        <div className="flex-1 overflow-hidden min-w-0">
-          <InsightsPanel
-            artifacts={artifacts}
-            pipeline={pipelineConfig}
-            reports={reports}
-          />
-        </div>
+            <div className="flex-1 overflow-hidden min-w-0">
+              <PatientInsightsPanel reports={reports} />
+            </div>
+          </>
+        )}
       </div>
+    </div>
+  );
+}
+
+/* ── View mode toggle ─────────────────────────────────── */
+function ViewModeToggle({
+  mode,
+  onChange,
+}: {
+  mode: ViewMode;
+  onChange: (m: ViewMode) => void;
+}) {
+  return (
+    <div className="flex items-center bg-surface-1 rounded-full border border-border p-0.5">
+      <button
+        onClick={() => onChange("doctor")}
+        className={`px-3 py-1 rounded-full text-[11px] font-medium transition-all ${
+          mode === "doctor"
+            ? "bg-accent text-white shadow-sm"
+            : "text-fg-muted hover:text-fg-2"
+        }`}
+      >
+        <span className="flex items-center gap-1.5">
+          <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" />
+          </svg>
+          Clinician
+        </span>
+      </button>
+      <button
+        onClick={() => onChange("patient")}
+        className={`px-3 py-1 rounded-full text-[11px] font-medium transition-all ${
+          mode === "patient"
+            ? "bg-accent text-white shadow-sm"
+            : "text-fg-muted hover:text-fg-2"
+        }`}
+      >
+        <span className="flex items-center gap-1.5">
+          <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+          </svg>
+          Patient
+        </span>
+      </button>
     </div>
   );
 }

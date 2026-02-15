@@ -88,6 +88,19 @@ export default function TerminalPanel({ lines, status, theme = "dark" }: Props) 
     termRef.current = term;
     fitRef.current = fit;
 
+    // Write any pre-seeded lines immediately after init
+    if (lines.length > 0) {
+      for (const line of lines) {
+        term.writeln(line);
+      }
+      writtenCount.current = lines.length;
+    }
+
+    // Delayed re-fit to catch container sizing after layout settles
+    const timer = setTimeout(() => {
+      try { fit.fit(); } catch { /* ignore */ }
+    }, 100);
+
     // Fit on resize
     const observer = new ResizeObserver(() => {
       try {
@@ -99,11 +112,13 @@ export default function TerminalPanel({ lines, status, theme = "dark" }: Props) 
     observer.observe(containerRef.current);
 
     return () => {
+      clearTimeout(timer);
       observer.disconnect();
       term.dispose();
       termRef.current = null;
       fitRef.current = null;
     };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Update terminal theme when theme prop changes
