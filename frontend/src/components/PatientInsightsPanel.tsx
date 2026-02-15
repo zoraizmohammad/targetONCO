@@ -17,6 +17,9 @@ import AskableInsight from "./AskableInsight";
 interface Props {
   reports: PipelineReport[];
   onAskAgent: (context: string) => void;
+  pipelineRunning?: boolean;
+  onSelectReport?: (reportId: string) => void;
+  activeReportId?: string | null;
 }
 
 /** Collect patient-friendly images from reports (skip empty stages) */
@@ -32,7 +35,7 @@ function collectImages(reports: PipelineReport[]): { src: string; caption: strin
   return imgs;
 }
 
-export default function PatientInsightsPanel({ reports, onAskAgent }: Props) {
+export default function PatientInsightsPanel({ reports, onAskAgent, pipelineRunning = false, onSelectReport, activeReportId }: Props) {
   const [showFullSummary, setShowFullSummary] = useState(false);
   const [showVisuals, setShowVisuals] = useState(false);
   const [expandedImg, setExpandedImg] = useState<string | null>(null);
@@ -55,6 +58,21 @@ export default function PatientInsightsPanel({ reports, onAskAgent }: Props) {
       </div>
 
       {/* ── Content ──────────────────────────────────────── */}
+      {pipelineRunning ? (
+        <div className="flex-1 flex items-center justify-center min-h-0 p-5">
+          <div className="flex flex-col items-center gap-4 text-center max-w-sm">
+            <div className="w-14 h-14 rounded-2xl bg-accent/10 flex items-center justify-center">
+              <svg className="w-7 h-7 text-accent animate-spin" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182M2.985 19.644l3.181-3.183" />
+              </svg>
+            </div>
+            <h3 className="text-lg font-semibold text-fg">Analyzing Your Sample</h3>
+            <p className="text-sm text-fg-muted leading-relaxed">
+              Your data is being analyzed right now. Results will appear here shortly. You'll be able to ask questions about your results once the analysis is complete.
+            </p>
+          </div>
+        </div>
+      ) : (
       <div className="flex-1 overflow-y-auto min-h-0 p-5 space-y-5">
 
         {/* Status card */}
@@ -289,9 +307,10 @@ export default function PatientInsightsPanel({ reports, onAskAgent }: Props) {
           </p>
         </div>
       </div>
+      )}
 
       {/* ── Report drawer at bottom ──────────────────────── */}
-      <ReportDrawer reports={reports} />
+      <ReportDrawer reports={reports} onSelectReport={onSelectReport} activeReportId={activeReportId} />
 
       {/* ── Lightbox ─────────────────────────────────────── */}
       {expandedImg && (

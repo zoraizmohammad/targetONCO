@@ -18,6 +18,9 @@ import AskableInsight from "./AskableInsight";
 interface Props {
   reports: PipelineReport[];
   onAskAgent: (context: string) => void;
+  pipelineRunning?: boolean;
+  onSelectReport?: (reportId: string) => void;
+  activeReportId?: string | null;
 }
 
 /* ── Static data from cancer4_full_report.json ─────────── */
@@ -77,7 +80,7 @@ const VIZ_IMAGES = [
 
 type Tab = "findings" | "differential" | "comparisons" | "visualizations";
 
-export default function MedraxInsightsPanel({ reports, onAskAgent }: Props) {
+export default function MedraxInsightsPanel({ reports, onAskAgent, pipelineRunning = false, onSelectReport, activeReportId }: Props) {
   const [activeTab, setActiveTab] = useState<Tab>("findings");
   const [expandedImg, setExpandedImg] = useState<string | null>(null);
 
@@ -129,17 +132,33 @@ export default function MedraxInsightsPanel({ reports, onAskAgent }: Props) {
       </div>
 
       {/* Content */}
-      <div className="flex-1 overflow-y-auto px-5 py-4 space-y-4">
-        {activeTab === "findings" && <FindingsTab onAsk={onAsk} />}
-        {activeTab === "differential" && <DifferentialTab onAsk={onAsk} />}
-        {activeTab === "comparisons" && <ComparisonsTab onAsk={onAsk} />}
-        {activeTab === "visualizations" && (
-          <VisualizationsTab onAsk={onAsk} expandedImg={expandedImg} setExpandedImg={setExpandedImg} />
-        )}
-      </div>
+      {pipelineRunning ? (
+        <div className="flex-1 flex items-center justify-center min-h-0 p-5">
+          <div className="flex flex-col items-center gap-4 text-center max-w-sm">
+            <div className="w-14 h-14 rounded-2xl bg-accent-2/10 flex items-center justify-center">
+              <svg className="w-7 h-7 text-accent-2 animate-spin" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182M2.985 19.644l3.181-3.183" />
+              </svg>
+            </div>
+            <h3 className="text-lg font-semibold text-fg">Analysis In Progress</h3>
+            <p className="text-sm text-fg-muted leading-relaxed">
+              The MedRAX agent is analyzing the X-ray image. Radiology findings will appear here once the analysis is complete. You can monitor progress in the terminal panel.
+            </p>
+          </div>
+        </div>
+      ) : (
+        <div className="flex-1 overflow-y-auto px-5 py-4 space-y-4">
+          {activeTab === "findings" && <FindingsTab onAsk={onAsk} />}
+          {activeTab === "differential" && <DifferentialTab onAsk={onAsk} />}
+          {activeTab === "comparisons" && <ComparisonsTab onAsk={onAsk} />}
+          {activeTab === "visualizations" && (
+            <VisualizationsTab onAsk={onAsk} expandedImg={expandedImg} setExpandedImg={setExpandedImg} />
+          )}
+        </div>
+      )}
 
       {/* Report drawer */}
-      {reports.length > 0 && <ReportDrawer reports={reports} />}
+      {reports.length > 0 && <ReportDrawer reports={reports} onSelectReport={onSelectReport} activeReportId={activeReportId} />}
 
       {/* Lightbox */}
       {expandedImg && (

@@ -11,7 +11,7 @@ import { useState, useRef, useCallback, useMemo } from "react";
 import type { PipelineId } from "../types";
 
 interface Props {
-  onEnter: (pipeline: PipelineId) => void;
+  onEnter: (pipeline: PipelineId, files: File[]) => void;
 }
 
 /* ── Per-pipeline color tokens ────────────────────────── */
@@ -200,7 +200,7 @@ export default function LandingPage({ onEnter }: Props) {
   const handleRun = () => {
     if (!selected) return;
     setExiting(true);
-    setTimeout(() => onEnter(selected), 700);
+    setTimeout(() => onEnter(selected, files), 700);
   };
 
   const canRun = selected && files.length > 0;

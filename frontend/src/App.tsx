@@ -20,7 +20,9 @@ export default function App() {
     status,
     activePipeline,
     liveReport,
+    pipelineRunning,
     sendChat,
+    runPipeline,
     resetSession,
     selectPipeline,
   } = useAgentSocket();
@@ -32,11 +34,15 @@ export default function App() {
   const [showLanding, setShowLanding] = useState(true);
 
   const handleLandingEnter = useCallback(
-    (pipeline: PipelineId) => {
+    (pipeline: PipelineId, files: File[]) => {
       selectPipeline(pipeline);
       setShowLanding(false);
+      // If the user provided files, actually run the pipeline
+      if (files.length > 0) {
+        runPipeline(pipeline, files);
+      }
     },
-    [selectPipeline],
+    [selectPipeline, runPipeline],
   );
 
   // View mode: doctor (full clinical) vs patient (simplified)
@@ -58,6 +64,33 @@ export default function App() {
     ...DEMO_REPORTS.filter((r) => r.pipeline === activePipeline),
     ...(liveReport ? [liveReport] : []),
   ];
+
+  // Active report — which report/analysis the user is viewing
+  const [activeReportId, setActiveReportId] = useState<string | null>(null);
+
+  // When the user selects a report, update terminal lines to match
+  const handleSelectReport = useCallback(
+    (reportId: string) => {
+      setActiveReportId(reportId);
+      // Find the report and switch terminal lines
+      const allReports = [
+        ...DEMO_REPORTS.filter((r) => r.pipeline === activePipeline),
+        ...(liveReport ? [liveReport] : []),
+      ];
+      const report = allReports.find((r) => r.id === reportId);
+      if (report?.terminalLines) {
+        setTerminalLinesOverride(report.terminalLines);
+      } else {
+        // Fall back to the pipeline's default demo terminal lines
+        setTerminalLinesOverride(null);
+      }
+    },
+    [activePipeline, liveReport],
+  );
+
+  // Terminal lines override — when viewing a specific report's terminal
+  const [terminalLinesOverride, setTerminalLinesOverride] = useState<string[] | null>(null);
+  const displayTerminalLines = terminalLinesOverride ?? terminalLines;
 
   // Chat prefill — set by insight panels when user clicks "ask agent"
   const [chatPrefill, setChatPrefill] = useState("");
@@ -158,7 +191,7 @@ export default function App() {
         </div>
 
         <div className="flex items-center gap-3 text-xs">
-          {isDoctor && <StatusBadge status={status} />}
+          {isDoctor && <StatusBadge status={status} pipelineRunning={pipelineRunning} />}
 
           {/* View mode toggle */}
           <ViewModeToggle mode={viewMode} onChange={setViewMode} />
@@ -209,11 +242,12 @@ export default function App() {
                   pipeline={pipelineConfig}
                   prefill={chatPrefill}
                   onPrefillConsumed={() => setChatPrefill("")}
+                  pipelineRunning={pipelineRunning}
                 />
               </div>
               <div className="resize-handle-h" onMouseDown={onDragRow} />
               <div className="flex-1 overflow-hidden min-h-0">
-                <TerminalPanel lines={terminalLines} status={status} theme={theme} />
+                <TerminalPanel lines={displayTerminalLines} status={status} theme={theme} />
               </div>
             </div>
 
@@ -224,6 +258,9 @@ export default function App() {
                 <MedraxInsightsPanel
                   reports={reports}
                   onAskAgent={handleAskAgent}
+                  pipelineRunning={pipelineRunning}
+                  onSelectReport={handleSelectReport}
+                  activeReportId={activeReportId}
                 />
               ) : (
                 <DoctorInsightsPanel
@@ -231,6 +268,9 @@ export default function App() {
                   pipeline={pipelineConfig}
                   reports={reports}
                   onAskAgent={handleAskAgent}
+                  pipelineRunning={pipelineRunning}
+                  onSelectReport={handleSelectReport}
+                  activeReportId={activeReportId}
                 />
               )}
             </div>
@@ -249,13 +289,20 @@ export default function App() {
                 pipeline={pipelineConfig}
                 prefill={chatPrefill}
                 onPrefillConsumed={() => setChatPrefill("")}
+                pipelineRunning={pipelineRunning}
               />
             </div>
 
             <div className="resize-handle" onMouseDown={onDragCol} />
 
             <div className="flex-1 overflow-hidden min-w-0">
-              <PatientInsightsPanel reports={reports} onAskAgent={handleAskAgent} />
+              <PatientInsightsPanel
+                reports={reports}
+                onAskAgent={handleAskAgent}
+                pipelineRunning={pipelineRunning}
+                onSelectReport={handleSelectReport}
+                activeReportId={activeReportId}
+              />
             </div>
           </>
         )}
@@ -309,7 +356,15 @@ function ViewModeToggle({
 }
 
 /* ── Tiny status badge ────────────────────────────────── */
-function StatusBadge({ status }: { status: string }) {
+function StatusBadge({ status, pipelineRunning }: { status: string; pipelineRunning: boolean }) {
+  if (pipelineRunning) {
+    return (
+      <span className="flex items-center gap-2">
+        <span className="w-1.5 h-1.5 rounded-full bg-accent-2 status-pulse" />
+        <span className="text-accent-2 text-xs font-medium">Pipeline running...</span>
+      </span>
+    );
+  }
   const map: Record<string, { color: string; label: string }> = {
     idle: { color: "bg-fg-muted", label: "Idle" },
     thinking: { color: "bg-accent", label: "Thinking..." },

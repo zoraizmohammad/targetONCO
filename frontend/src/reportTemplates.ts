@@ -9,6 +9,8 @@
  */
 
 import type { PipelineId } from "./types";
+import { DEMO_TERMINAL_LINES } from "./demoTerminalLog";
+import { DEMO_MEDRAX_TERMINAL_LINES } from "./demoMedraxTerminalLog";
 
 /** Cache-bust static images when template changes */
 const V = "?v=4";
@@ -36,6 +38,8 @@ export interface PipelineReport {
   timestamp: number;
   summary: string;
   stages: ReportStage[];
+  /** Terminal lines associated with this report (optional — demo reports use demo logs) */
+  terminalLines?: string[];
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -157,6 +161,7 @@ export const DEMO_SINGLE_CORE_REPORT: PipelineReport = {
     },
     { ...MCMICRO_STAGES[5], images: [] },
   ],
+  terminalLines: DEMO_TERMINAL_LINES,
 };
 
 /* ═══════════════════════════════════════════════════════
@@ -282,6 +287,7 @@ export const DEMO_MULTI_CORE_REPORT: PipelineReport = {
       ],
     },
   ],
+  terminalLines: DEMO_TERMINAL_LINES,
 };
 
 /* ═══════════════════════════════════════════════════════
@@ -371,6 +377,7 @@ export const DEMO_MEDRAX_REPORT: PipelineReport = {
       ],
     },
   ],
+  terminalLines: DEMO_MEDRAX_TERMINAL_LINES,
 };
 
 /** All pre-populated demo reports */

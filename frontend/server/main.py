@@ -16,7 +16,10 @@ import re
 import sys
 import traceback
 
-from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect
+import shutil
+import tempfile
+
+from fastapi import FastAPI, Request, UploadFile, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
@@ -59,6 +62,28 @@ if os.path.isdir(DEMO_DATA_DIR):
 MEDRAX_DIR = os.path.join(BACKEND_DIR, "xray", "MedRAX")
 if os.path.isdir(MEDRAX_DIR):
     app.mount("/api/medrax", StaticFiles(directory=os.path.abspath(MEDRAX_DIR)), name="medrax")
+
+# ---------------------------------------------------------------------------
+# Upload directory for pipeline input files
+# ---------------------------------------------------------------------------
+UPLOAD_DIR = os.path.join(tempfile.gettempdir(), "targetonco_uploads")
+os.makedirs(UPLOAD_DIR, exist_ok=True)
+
+
+@app.post("/api/upload")
+async def upload_files(files: list[UploadFile]):
+    """
+    Save uploaded files to a temp directory and return their paths.
+    Used by the frontend to stage files before triggering a pipeline run.
+    """
+    saved: list[dict] = []
+    for f in files:
+        dest = os.path.join(UPLOAD_DIR, f.filename or "unnamed")
+        with open(dest, "wb") as out:
+            shutil.copyfileobj(f.file, out)
+        saved.append({"name": f.filename, "path": os.path.abspath(dest)})
+    return JSONResponse({"files": saved})
+
 
 # ---------------------------------------------------------------------------
 # Singleton agent (one per server process)
