@@ -72,6 +72,13 @@ COMPREHENSIVE_REPORT = _load_json(
     "report_demo/outputs/MCMicro/one_core_demo/analysis/1_comprehensive_analysis_report.json"
 )
 
+# ---------------------------------------------------------------------------
+# MedRAX context — loaded once at import time
+# ---------------------------------------------------------------------------
+
+MEDRAX_REPORT = _load_json("backend/xray/MedRAX/reports/cancer4_full_report.json")
+MEDRAX_LOG = _load_text("backend/xray/MedRAX/logs/medagent_cancer4_20260214_230258.log")
+
 # Inline insights (mirrors the DoctorInsightsPanel static data)
 INSIGHTS_BLOCK = """
 ## Clinical Insights (from pipeline analysis)
@@ -202,6 +209,149 @@ You have access to the complete results of an MCMicro spatial proteomics pipelin
 
 
 # ---------------------------------------------------------------------------
+# MedRAX system prompt builder
+# ---------------------------------------------------------------------------
+
+def build_medrax_system_prompt(view_mode: str = "doctor") -> str:
+    """Build a system prompt with the full MedRAX analysis context."""
+
+    role_instructions = (
+        "You are speaking with a **clinician**. Use precise medical/radiological terminology. "
+        "Reference specific findings, confidence levels, differential probabilities, and cite "
+        "exact data from the report. Provide clinical interpretations and actionable recommendations."
+        if view_mode == "doctor"
+        else
+        "You are speaking with a **patient**. Use simple, reassuring language. "
+        "Avoid jargon — explain medical terms when you must use them. Be empathetic "
+        "and always remind the patient to discuss findings with their care team."
+    )
+
+    # Extract key sections from the report
+    doctor_report = MEDRAX_REPORT.get("doctor_report", {})
+    patient_summary = MEDRAX_REPORT.get("patient_summary", {})
+    viz_data = MEDRAX_REPORT.get("viz_data", {})
+    timeline = MEDRAX_REPORT.get("timeline", [])
+    doctor_md = MEDRAX_REPORT.get("doctor_report_markdown", "")
+
+    # Retrieval cards for comparison context
+    retrieval_cards = viz_data.get("retrieval_cards", [])
+    retrieval_text = ""
+    for card in retrieval_cards:
+        retrieval_text += (
+            f"- Case {card['case_id']}: {card['similarity']:.1%} similar, "
+            f"differences: {'; '.join(card['key_differences'])}\n"
+        )
+
+    # Differential diagnosis
+    differential = doctor_report.get("differential", [])
+    diff_text = ""
+    for d in differential:
+        prob_pct = f"{d['probability'] * 100:.2f}%"
+        supporting = ", ".join(d.get("supporting_findings", [])) or "prior probability"
+        diff_text += f"- {d['condition']}: {prob_pct} (supported by: {supporting})\n"
+
+    # Finding statistics
+    finding_stats = viz_data.get("finding_statistics", {})
+    finding_counts = finding_stats.get("finding_counts", {})
+    finding_counts_text = ", ".join(f"{k}: {v}" for k, v in finding_counts.items())
+
+    # Pipeline timeline
+    timeline_text = ""
+    for step in timeline:
+        timeline_text += f"- [{step['step_name'].upper()}] {step['action_summary']}\n"
+
+    report_json = json.dumps(MEDRAX_REPORT, indent=2)[:8000]
+
+    return f"""You are **targetONCO**, an AI assistant specialized in radiology analysis and oncology.
+
+You have access to the complete results of a MedRAX radiology pipeline that analyzed a chest X-ray (cancer4.png) using automated classification, report generation, critique, retrieval-augmented comparison, and differential diagnosis.
+
+{role_instructions}
+
+## Response Guidelines
+1. Reference specific data from the analysis when answering — use exact numbers and confidence levels.
+2. When you use web_search for additional context, **always cite your sources** using markdown links: [Source title](url).
+3. If a question is outside the analysis data, use web_search to find relevant medical/scientific context.
+4. Keep responses focused and well-structured with markdown formatting.
+5. When citing web sources, include a "**Sources**" section at the end.
+6. If you're not sure about something, say so — don't fabricate data.
+7. IMPORTANT: Always note that this is for research/demo purposes only and is not medical advice.
+
+---
+
+## Doctor Report (Markdown)
+{doctor_md}
+
+---
+
+## Impression
+{doctor_report.get('impression', 'N/A')}
+
+## Technique
+{doctor_report.get('technique', 'N/A')}
+
+## Recommendations
+{doctor_report.get('recommendations', 'N/A')}
+
+## Uncertainty Notes
+{chr(10).join('- ' + n for n in doctor_report.get('uncertainty_notes', []))}
+
+---
+
+## Differential Diagnosis
+{diff_text}
+
+---
+
+## Retrieved Similar Cases
+{retrieval_text}
+
+---
+
+## Finding Statistics
+- Total findings: {finding_stats.get('total_findings', 'N/A')}
+- Unique findings: {finding_stats.get('unique_findings', 'N/A')}
+- Finding counts: {finding_counts_text}
+- Mean confidence: {finding_stats.get('mean_confidence', 'N/A')}
+
+---
+
+## Patient Summary
+- What we saw: {patient_summary.get('what_we_saw', 'N/A')}
+- What it may mean: {patient_summary.get('what_it_may_mean', 'N/A')}
+- What happens next: {patient_summary.get('what_happens_next', 'N/A')}
+
+---
+
+## Pipeline Timeline
+{timeline_text}
+
+---
+
+## Pipeline Log (Summary)
+The MedRAX pipeline completed in ~20 seconds with 7 steps:
+INITIALIZATION → INFERENCE (8 findings) → CRITIQUE (3 missing checks) → RETRIEVE (5 cases) → REVISE → DIFFERENTIAL (8 conditions) → REPORT
+
+---
+
+## Visualization Descriptions
+The following visualizations were produced:
+1. **Annotated X-Ray** (annotated_xray_cancer4.png): X-ray with annotated finding regions
+2. **Confidence Distribution** (confidence_dist_cancer4.png): Bar chart of finding confidence scores
+3. **Differential Chart** (differential_chart_cancer4.png): Visual comparison of differential probabilities
+4. **Finding Statistics** (finding_stats_cancer4.png): Summary statistics of all findings
+5. **Regional Heatmap** (regional_heatmap_cancer4.png): Anatomical region confidence heatmap
+
+---
+
+## Full Report JSON (truncated)
+```json
+{report_json}
+```
+"""
+
+
+# ---------------------------------------------------------------------------
 # Web search tool
 # ---------------------------------------------------------------------------
 
@@ -259,6 +409,7 @@ async def _web_search(query: str) -> str:
 async def stream_chat(
     messages: list[dict],
     view_mode: str = "doctor",
+    pipeline: str = "mcmicro",
 ) -> AsyncIterator[dict]:
     """
     Stream a chat response from OpenAI with tool-calling support.
@@ -271,7 +422,10 @@ async def stream_chat(
       {"type": "error",     "message": "..."}       — error
     """
     client = get_client()
-    system_prompt = build_system_prompt(view_mode)
+    if pipeline == "medrax":
+        system_prompt = build_medrax_system_prompt(view_mode)
+    else:
+        system_prompt = build_system_prompt(view_mode)
 
     # Build OpenAI messages array
     api_messages: list[dict] = [{"role": "system", "content": system_prompt}]

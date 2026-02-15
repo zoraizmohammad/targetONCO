@@ -5,12 +5,23 @@ import type { PipelineReport, ReportStage, StageImage } from "../reportTemplates
 
 interface Props {
   reports: PipelineReport[];
+  /** Called whenever the user selects a different report */
+  onSelectReport?: (reportId: string) => void;
+  /** Externally-controlled active report ID */
+  activeReportId?: string | null;
 }
 
-export default function ReportDrawer({ reports }: Props) {
+export default function ReportDrawer({ reports, onSelectReport, activeReportId: externalActiveId }: Props) {
   const [open, setOpen] = useState(false);
-  const [activeReportId, setActiveReportId] = useState<string | null>(null);
+  const [internalActiveId, setInternalActiveId] = useState<string | null>(null);
   const [expandedImg, setExpandedImg] = useState<string | null>(null);
+
+  // Use external ID if provided, otherwise internal
+  const activeReportId = externalActiveId ?? internalActiveId;
+  const setActiveReportId = (id: string) => {
+    setInternalActiveId(id);
+    onSelectReport?.(id);
+  };
 
   const hasReports = reports.length > 0;
   const activeReport = reports.find((r) => r.id === activeReportId) ?? null;

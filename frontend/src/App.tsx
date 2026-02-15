@@ -2,12 +2,14 @@ import { useState, useCallback, useRef, useEffect } from "react";
 import ChatPanel from "./components/ChatPanel";
 import TerminalPanel from "./components/TerminalPanel";
 import DoctorInsightsPanel from "./components/DoctorInsightsPanel";
+import MedraxInsightsPanel from "./components/MedraxInsightsPanel";
 import PatientInsightsPanel from "./components/PatientInsightsPanel";
 import PipelineSelector from "./components/PipelineSelector";
+import LandingPage from "./components/LandingPage";
 import { useAgentSocket } from "./hooks/useAgentSocket";
 import { useTheme } from "./hooks/useTheme";
 import { PIPELINES } from "./types";
-import type { ViewMode } from "./types";
+import type { PipelineId, ViewMode } from "./types";
 import { DEMO_REPORTS } from "./reportTemplates";
 
 export default function App() {
@@ -18,13 +20,30 @@ export default function App() {
     status,
     activePipeline,
     liveReport,
+    pipelineRunning,
     sendChat,
+    runPipeline,
     resetSession,
     selectPipeline,
   } = useAgentSocket();
 
   const { theme, toggleTheme } = useTheme();
   const pipelineConfig = PIPELINES.find((p) => p.id === activePipeline)!;
+
+  // Landing page state — shown on first load
+  const [showLanding, setShowLanding] = useState(true);
+
+  const handleLandingEnter = useCallback(
+    (pipeline: PipelineId, files: File[]) => {
+      selectPipeline(pipeline);
+      setShowLanding(false);
+      // If the user provided files, actually run the pipeline
+      if (files.length > 0) {
+        runPipeline(pipeline, files);
+      }
+    },
+    [selectPipeline, runPipeline],
+  );
 
   // View mode: doctor (full clinical) vs patient (simplified)
   const [viewMode, setViewMode] = useState<ViewMode>("doctor");
@@ -40,8 +59,38 @@ export default function App() {
     return () => html.classList.remove("view-patient");
   }, [viewMode]);
 
-  // Build reports list: demo reports + live report (only when pipeline has been started)
-  const reports = [...DEMO_REPORTS, ...(liveReport ? [liveReport] : [])];
+  // Build reports list: demo reports filtered by active pipeline + live report
+  const reports = [
+    ...DEMO_REPORTS.filter((r) => r.pipeline === activePipeline),
+    ...(liveReport ? [liveReport] : []),
+  ];
+
+  // Active report — which report/analysis the user is viewing
+  const [activeReportId, setActiveReportId] = useState<string | null>(null);
+
+  // When the user selects a report, update terminal lines to match
+  const handleSelectReport = useCallback(
+    (reportId: string) => {
+      setActiveReportId(reportId);
+      // Find the report and switch terminal lines
+      const allReports = [
+        ...DEMO_REPORTS.filter((r) => r.pipeline === activePipeline),
+        ...(liveReport ? [liveReport] : []),
+      ];
+      const report = allReports.find((r) => r.id === reportId);
+      if (report?.terminalLines) {
+        setTerminalLinesOverride(report.terminalLines);
+      } else {
+        // Fall back to the pipeline's default demo terminal lines
+        setTerminalLinesOverride(null);
+      }
+    },
+    [activePipeline, liveReport],
+  );
+
+  // Terminal lines override — when viewing a specific report's terminal
+  const [terminalLinesOverride, setTerminalLinesOverride] = useState<string[] | null>(null);
+  const displayTerminalLines = terminalLinesOverride ?? terminalLines;
 
   // Chat prefill — set by insight panels when user clicks "ask agent"
   const [chatPrefill, setChatPrefill] = useState("");
@@ -49,7 +98,7 @@ export default function App() {
     setChatPrefill(context);
   }, []);
 
-  // Wrap sendChat to always pass the current viewMode
+  // Wrap sendChat to always pass the current viewMode and pipeline
   const handleSend = useCallback(
     (content: string) => sendChat(content, viewMode),
     [sendChat, viewMode],
@@ -112,6 +161,11 @@ export default function App() {
 
   const isDoctor = viewMode === "doctor";
 
+  // Show landing page (after all hooks so we never violate rules-of-hooks)
+  if (showLanding) {
+    return <LandingPage onEnter={handleLandingEnter} />;
+  }
+
   return (
     <div ref={containerRef} className="h-full flex flex-col overflow-hidden">
       {/* ── Header bar ───────────────────────────────────── */}
@@ -137,7 +191,7 @@ export default function App() {
         </div>
 
         <div className="flex items-center gap-3 text-xs">
-          {isDoctor && <StatusBadge status={status} />}
+          {isDoctor && <StatusBadge status={status} pipelineRunning={pipelineRunning} />}
 
           {/* View mode toggle */}
           <ViewModeToggle mode={viewMode} onChange={setViewMode} />
@@ -188,23 +242,37 @@ export default function App() {
                   pipeline={pipelineConfig}
                   prefill={chatPrefill}
                   onPrefillConsumed={() => setChatPrefill("")}
+                  pipelineRunning={pipelineRunning}
                 />
               </div>
               <div className="resize-handle-h" onMouseDown={onDragRow} />
               <div className="flex-1 overflow-hidden min-h-0">
-                <TerminalPanel lines={terminalLines} status={status} theme={theme} />
+                <TerminalPanel lines={displayTerminalLines} status={status} theme={theme} />
               </div>
             </div>
 
             <div className="resize-handle" onMouseDown={onDragCol} />
 
             <div className="flex-1 overflow-hidden min-w-0">
-              <DoctorInsightsPanel
-                artifacts={artifacts}
-                pipeline={pipelineConfig}
-                reports={reports}
-                onAskAgent={handleAskAgent}
-              />
+              {activePipeline === "medrax" ? (
+                <MedraxInsightsPanel
+                  reports={reports}
+                  onAskAgent={handleAskAgent}
+                  pipelineRunning={pipelineRunning}
+                  onSelectReport={handleSelectReport}
+                  activeReportId={activeReportId}
+                />
+              ) : (
+                <DoctorInsightsPanel
+                  artifacts={artifacts}
+                  pipeline={pipelineConfig}
+                  reports={reports}
+                  onAskAgent={handleAskAgent}
+                  pipelineRunning={pipelineRunning}
+                  onSelectReport={handleSelectReport}
+                  activeReportId={activeReportId}
+                />
+              )}
             </div>
           </>
         ) : (
@@ -221,13 +289,20 @@ export default function App() {
                 pipeline={pipelineConfig}
                 prefill={chatPrefill}
                 onPrefillConsumed={() => setChatPrefill("")}
+                pipelineRunning={pipelineRunning}
               />
             </div>
 
             <div className="resize-handle" onMouseDown={onDragCol} />
 
             <div className="flex-1 overflow-hidden min-w-0">
-              <PatientInsightsPanel reports={reports} onAskAgent={handleAskAgent} />
+              <PatientInsightsPanel
+                reports={reports}
+                onAskAgent={handleAskAgent}
+                pipelineRunning={pipelineRunning}
+                onSelectReport={handleSelectReport}
+                activeReportId={activeReportId}
+              />
             </div>
           </>
         )}
@@ -281,7 +356,15 @@ function ViewModeToggle({
 }
 
 /* ── Tiny status badge ────────────────────────────────── */
-function StatusBadge({ status }: { status: string }) {
+function StatusBadge({ status, pipelineRunning }: { status: string; pipelineRunning: boolean }) {
+  if (pipelineRunning) {
+    return (
+      <span className="flex items-center gap-2">
+        <span className="w-1.5 h-1.5 rounded-full bg-accent-2 status-pulse" />
+        <span className="text-accent-2 text-xs font-medium">Pipeline running...</span>
+      </span>
+    );
+  }
   const map: Record<string, { color: string; label: string }> = {
     idle: { color: "bg-fg-muted", label: "Idle" },
     thinking: { color: "bg-accent", label: "Thinking..." },

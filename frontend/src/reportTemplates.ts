@@ -9,6 +9,8 @@
  */
 
 import type { PipelineId } from "./types";
+import { DEMO_TERMINAL_LINES } from "./demoTerminalLog";
+import { DEMO_MEDRAX_TERMINAL_LINES } from "./demoMedraxTerminalLog";
 
 /** Cache-bust static images when template changes */
 const V = "?v=4";
@@ -36,6 +38,8 @@ export interface PipelineReport {
   timestamp: number;
   summary: string;
   stages: ReportStage[];
+  /** Terminal lines associated with this report (optional — demo reports use demo logs) */
+  terminalLines?: string[];
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -157,6 +161,7 @@ export const DEMO_SINGLE_CORE_REPORT: PipelineReport = {
     },
     { ...MCMICRO_STAGES[5], images: [] },
   ],
+  terminalLines: DEMO_TERMINAL_LINES,
 };
 
 /* ═══════════════════════════════════════════════════════
@@ -282,10 +287,102 @@ export const DEMO_MULTI_CORE_REPORT: PipelineReport = {
       ],
     },
   ],
+  terminalLines: DEMO_TERMINAL_LINES,
 };
 
-/** Both pre-populated demo reports */
+/* ═══════════════════════════════════════════════════════
+   DEMO 3 — MedRAX (cancer4 chest X-ray)
+   ═══════════════════════════════════════════════════════ */
+
+const MX = "/api/medrax/logs/visualizations";
+
+export const DEMO_MEDRAX_REPORT: PipelineReport = {
+  id: "demo-medrax-cancer4",
+  pipeline: "medrax",
+  title: "MedRAX — cancer4.png (Chest X-ray)",
+  timestamp: new Date("2026-02-14T23:02:58").getTime(),
+  summary:
+    "MedRAX radiology pipeline analysis of a chest X-ray (`cancer4.png`) using automated " +
+    "classification, report generation, critique, retrieval-augmented comparison, and " +
+    "calibrated differential diagnosis.\n\n" +
+    "**Key Results:**\n" +
+    "- **8 structured findings** identified (opacity, mass, nodule, atelectasis)\n" +
+    "- **80% mean confidence** across all findings\n" +
+    "- **Differential**: Mass/Nodule 99.98%, all others <0.01%\n" +
+    "- **5 similar cases** retrieved for comparison\n" +
+    "- **Recommendations**: Clinical correlation for mass/nodule; evaluate heart size, " +
+    "pneumothorax, mediastinal shift\n\n" +
+    "Pipeline: INITIALIZATION → INFERENCE → CRITIQUE → RETRIEVE → REVISE → DIFFERENTIAL → REPORT",
+  stages: [
+    {
+      id: "initialization",
+      stageNumber: 1,
+      title: "Initialization",
+      description:
+        "MedRAX agent initialized with CPU-safe tool set: ImageVisualizerTool, " +
+        "ChestXRayClassifierTool, ChestXRayReportGeneratorTool, DicomProcessorTool.",
+      images: [],
+    },
+    {
+      id: "inference",
+      stageNumber: 2,
+      title: "Inference",
+      description:
+        "Automated X-ray classification and report generation. Identified 8 structured " +
+        "findings with 80% mean confidence.",
+      images: [
+        { src: `${MX}/annotated_xray_cancer4.png${V}`, caption: "Annotated X-Ray with finding regions" },
+        { src: `${MX}/finding_stats_cancer4.png${V}`, caption: "Finding statistics summary" },
+      ],
+    },
+    {
+      id: "critique",
+      stageNumber: 3,
+      title: "Critique",
+      description:
+        "Self-critique step identified 3 missing checks (heart size, pneumothorax, " +
+        "mediastinal shift) and 1 uncertainty note.",
+      images: [],
+    },
+    {
+      id: "retrieval",
+      stageNumber: 4,
+      title: "Retrieval",
+      description:
+        "Retrieved 5 similar cases from the database for comparison-based validation. " +
+        "Similarity scores range from 19.6% to 28.5%.",
+      images: [],
+    },
+    {
+      id: "differential",
+      stageNumber: 5,
+      title: "Differential Diagnosis",
+      description:
+        "Bayesian differential computed across 8 conditions. Mass/Nodule dominates " +
+        "at 99.98% probability.",
+      images: [
+        { src: `${MX}/differential_chart_cancer4.png${V}`, caption: "Differential diagnosis probability chart" },
+        { src: `${MX}/confidence_dist_cancer4.png${V}`, caption: "Confidence distribution across findings" },
+      ],
+    },
+    {
+      id: "report",
+      stageNumber: 6,
+      title: "Report Generation",
+      description:
+        "Final report composed with 8 findings, 8 differential items, doctor summary, " +
+        "patient summary, and 5 retrieval comparison cards.",
+      images: [
+        { src: `${MX}/regional_heatmap_cancer4.png${V}`, caption: "Regional confidence heatmap" },
+      ],
+    },
+  ],
+  terminalLines: DEMO_MEDRAX_TERMINAL_LINES,
+};
+
+/** All pre-populated demo reports */
 export const DEMO_REPORTS: PipelineReport[] = [
   DEMO_MULTI_CORE_REPORT,
   DEMO_SINGLE_CORE_REPORT,
+  DEMO_MEDRAX_REPORT,
 ];

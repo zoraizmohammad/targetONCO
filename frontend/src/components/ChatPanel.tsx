@@ -18,6 +18,8 @@ interface Props {
   prefill?: string;
   /** Called after the prefill has been consumed */
   onPrefillConsumed?: () => void;
+  /** Whether a pipeline is currently running */
+  pipelineRunning?: boolean;
 }
 
 const PIPELINE_HINTS: Record<string, { empty: string; placeholder: string }> = {
@@ -31,7 +33,7 @@ const PIPELINE_HINTS: Record<string, { empty: string; placeholder: string }> = {
   },
 };
 
-export default function ChatPanel({ messages, status, onSend, pipeline, prefill, onPrefillConsumed }: Props) {
+export default function ChatPanel({ messages, status, onSend, pipeline, prefill, onPrefillConsumed, pipelineRunning = false }: Props) {
   const [input, setInput] = useState("");
   const bottomRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -65,7 +67,7 @@ export default function ChatPanel({ messages, status, onSend, pipeline, prefill,
   }, [input]);
 
   const submit = () => {
-    if (!input.trim() || status === "thinking" || status === "executing") return;
+    if (!input.trim() || status === "thinking" || status === "executing" || pipelineRunning) return;
     onSend(input.trim());
     setInput("");
   };
@@ -82,15 +84,31 @@ export default function ChatPanel({ messages, status, onSend, pipeline, prefill,
     submit();
   };
 
-  const busy = status === "thinking" || status === "executing";
+  const busy = status === "thinking" || status === "executing" || pipelineRunning;
   const hasMessages = messages.length > 0;
 
   return (
     <div className="flex flex-col h-full bg-surface">
+      {/* ── Pipeline running banner ────────────────────── */}
+      {pipelineRunning && (
+        <div className="shrink-0 px-4 py-3 bg-accent-2/10 border-b border-accent-2/20">
+          <div className="flex items-center gap-3 max-w-thread mx-auto">
+            <div className="flex gap-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-accent-2 typing-dot" />
+              <span className="w-1.5 h-1.5 rounded-full bg-accent-2 typing-dot" style={{ animationDelay: "0.15s" }} />
+              <span className="w-1.5 h-1.5 rounded-full bg-accent-2 typing-dot" style={{ animationDelay: "0.3s" }} />
+            </div>
+            <p className="text-sm text-accent-2 font-medium">
+              Analysis in progress — agent chat will be available once the pipeline completes
+            </p>
+          </div>
+        </div>
+      )}
+
       {/* ── Messages ───────────────────────────────────── */}
       <div className="flex-1 overflow-y-auto px-4 pt-8 min-h-0">
         {!hasMessages ? (
-          <WelcomeScreen pipeline={pipeline} hints={hints} />
+          <WelcomeScreen pipeline={pipeline} hints={hints} pipelineRunning={pipelineRunning} />
         ) : (
           <div className="max-w-thread mx-auto pb-4">
             {messages.map((msg) => (
@@ -137,7 +155,7 @@ export default function ChatPanel({ messages, status, onSend, pipeline, prefill,
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={onKeyDown}
-              placeholder={busy ? "Pipeline is running..." : (hasMessages ? "Ask follow-up" : hints.placeholder)}
+              placeholder={pipelineRunning ? "Chat available after analysis completes..." : (busy ? "Processing..." : (hasMessages ? "Ask follow-up" : hints.placeholder))}
               disabled={busy}
               rows={1}
               className="flex-1 bg-transparent text-lg text-fg placeholder:text-fg-muted px-3 py-3.5 resize-none outline-none disabled:cursor-not-allowed disabled:opacity-40 focus:ring-0"
@@ -163,10 +181,32 @@ export default function ChatPanel({ messages, status, onSend, pipeline, prefill,
 /* ── Welcome screen ──────────────────────────────────── */
 function WelcomeScreen({
   hints,
+  pipelineRunning,
 }: {
   pipeline: PipelineConfig;
   hints: { empty: string; placeholder: string };
+  pipelineRunning: boolean;
 }) {
+  if (pipelineRunning) {
+    return (
+      <div className="flex h-full w-full items-center justify-center px-4">
+        <div className="flex w-full max-w-thread grow flex-col items-center gap-6">
+          <div className="w-12 h-12 rounded-2xl bg-accent-2/15 flex items-center justify-center mb-2">
+            <svg className="w-6 h-6 text-accent-2 animate-spin" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182M2.985 19.644l3.181-3.183" />
+            </svg>
+          </div>
+          <p className="text-3xl md:text-4xl font-normal text-fg text-center">
+            Pipeline is <span className="text-accent-2">running</span>
+          </p>
+          <p className="text-sm text-fg-2 max-w-md text-center leading-relaxed">
+            The analysis agent is processing your data. You can monitor progress in the terminal below. Agent chat will be available once the pipeline completes.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="flex h-full w-full items-center justify-center px-4">
       <div className="flex w-full max-w-thread grow flex-col items-center gap-6">
