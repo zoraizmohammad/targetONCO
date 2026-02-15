@@ -172,3 +172,21 @@ logs/
 temp/
 
 .gradio/
+
+# Test outputs
+report.json
+*.json.bak
+
+# Node modules
+node_modules/
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Mysterious files (failed pip installs)
+=*

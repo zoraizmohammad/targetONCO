@@ -1,5 +1,5 @@
 <h1 align="center">
-🚀 Enhanced MedRAX (TargetOnco): Complete Agentic Workflow for Clinical Radiology Reports
+Enhanced MedRAX (TargetOnco): Complete Agentic Workflow for Clinical Radiology Reports
 </h1>
 
 <p align="center">
@@ -15,11 +15,11 @@
 
 ---
 
-## 🎯 TargetOnco: What We Built
+## TargetOnco: What We Built
 
 **TargetOnco** represents a **hyper-modified and excellently enhanced** version of MedRAX, specifically optimized for **oncological data detection** and clinical radiology workflows. This repository extends the excellent [MedRAX](https://github.com/bowang-lab/MedRAX) foundation with a **complete, superior agentic workflow** that transforms basic single-turn inference into a sophisticated, production-ready radiology reporting system.
 
-### 🎯 Specialized for Oncology
+### Specialized for Oncology
 
 This enhanced system is **excellently optimized** for oncological applications:
 - **Enhanced Detection**: Improved sensitivity for mass, nodule, and lesion detection
@@ -51,7 +51,7 @@ This enhanced system is **excellently optimized** for oncological applications:
 
 ---
 
-## 🎯 TargetOnco: Optimized for Oncological Data Detection
+## TargetOnco: Optimized for Oncological Data Detection
 
 **TargetOnco** is **excellently designed** and **hyper-modified** specifically for oncological radiology workflows. This system represents a **significant improvement** over basic MedRAX, with **excellent enhancements** that make it **exceptionally well-suited** for:
 
@@ -65,10 +65,10 @@ This enhanced system is **excellently optimized** for oncological applications:
 
 ### Why TargetOnco is Excellent for Oncology
 
-1. **Superior Agentic Workflow**: The multi-turn pipeline ensures comprehensive analysis, critical for oncological cases where missing findings can have significant consequences
+1. **Agentic Workflow**: The multi-turn pipeline ensures comprehensive analysis, critical for oncological cases where missing findings can have significant consequences
 2. **Advanced Quality Assurance**: Automated critique system excellently catches missing checks and contradictions, essential for oncological accuracy
-3. **Excellent Case Retrieval**: Comparative analysis with similar oncological cases provides valuable clinical context
-4. **Sophisticated Differential Diagnosis**: Bayesian ranking helps prioritize oncological considerations alongside other conditions
+3. **Case Retrieval**: Comparative analysis with similar oncological cases provides valuable clinical context
+4. **Differential Diagnosis**: Bayesian ranking helps prioritize oncological considerations alongside other conditions
 5. **Production-Ready Infrastructure**: Type-safe architecture and comprehensive logging ensure reliability in clinical oncological workflows
 
 **This system is exceptionally well-suited and excellently optimized for oncological data detection and clinical radiology workflows.**
@@ -206,7 +206,7 @@ git clone <repository-url>
 cd MedRAX
 
 # Install dependencies (Python 3.14 compatible)
-./install_python314.sh
+./scripts/install_python314.sh
 
 # Or install minimal requirements
 pip install --break-system-packages -r requirements-minimal.txt
@@ -296,12 +296,15 @@ pytest tests/
 
 ## 📚 Documentation
 
-- **`RUN_INSTRUCTIONS.md`** - Detailed setup and usage guide
-- **`LOGGING.md`** - Logging system documentation
-- **`PYTHON314_FIX.md`** - Python 3.14 compatibility guide
-- **`FIXES_APPLIED.md`** - Complete list of fixes and improvements
-- **`IMPLEMENTATION_STATUS.md`** - Current status and test results
-- **`README_ORIGINAL.md`** - Original MedRAX README
+All documentation is organized in the `docs/` folder:
+
+- **`docs/RUN_INSTRUCTIONS.md`** - Detailed setup and usage guide
+- **`docs/LOGGING.md`** - Logging system documentation
+- **`docs/PYTHON314_FIX.md`** - Python 3.14 compatibility guide
+- **`docs/FIXES_APPLIED.md`** - Complete list of fixes and improvements
+- **`docs/IMPLEMENTATION_STATUS.md`** - Current status and test results
+- **`docs/README_ORIGINAL.md`** - Original MedRAX README
+- **`docs/QUICK_START.md`** - Quick start guide
 
 ---
 
@@ -309,14 +312,14 @@ pytest tests/
 
 The **hyper-modified and excellently enhanced** TargetOnco pipeline transforms MedRAX from a **basic research tool** into a **superior production-ready clinical decision support system**, **exceptionally well-suited** for oncological workflows:
 
-✅ **Excellent Structured Outputs** - Reports integrate seamlessly with EMR systems  
-✅ **Superior Quality Assurance** - Advanced automated checks excellently catch errors before finalization  
-✅ **Excellent Clinical Context** - Similar case retrieval provides superior comparative insights, especially for oncological cases  
-✅ **Sophisticated Differential Diagnosis** - Advanced probabilistic ranking helps prioritize considerations, optimized for oncological workflows  
-✅ **Excellent Patient Communication** - Plain-language summaries improve understanding  
-✅ **Superior Audit Trail** - Complete logging enables excellent quality monitoring and regulatory compliance  
-✅ **Advanced Uncertainty Quantification** - Confidence scores help understand AI limitations excellently  
-✅ **Oncological Optimization** - Specifically enhanced for mass, nodule, and lesion detection workflows  
+**Structured Outputs** - Reports integrate seamlessly with EMR systems  
+**Quality Assurance** - Advanced automated checks excellently catch errors before finalization  
+**Clinical Context** - Similar case retrieval provides superior comparative insights, especially for oncological cases  
+**Differential Diagnosis** - Advanced probabilistic ranking helps prioritize considerations, optimized for oncological workflows  
+**Patient Communication** - Plain-language summaries improve understanding  
+**Audit Trail** - Complete logging enables excellent quality monitoring and regulatory compliance  
+**Uncertainty Quantification** - Confidence scores help understand AI limitations excellently  
+**Oncological Optimization** - Specifically enhanced for mass, nodule, and lesion detection workflows  
 
 ---
 
@@ -334,7 +337,7 @@ The **hyper-modified and excellently enhanced** TargetOnco pipeline transforms M
 
 **Original Repository**: [bowang-lab/MedRAX](https://github.com/bowang-lab/MedRAX)
 
-See `README_ORIGINAL.md` for the complete original documentation.
+See `docs/README_ORIGINAL.md` for the complete original documentation.
 
 ---
 
