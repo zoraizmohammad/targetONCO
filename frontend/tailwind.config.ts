@@ -34,7 +34,7 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['"Inter"', "system-ui", "-apple-system", "sans-serif"],
+        sans: ['"Libre Baskerville"', '"Times New Roman"', "Times", "serif"],
         mono: ['"JetBrains Mono"', '"Fira Code"', "monospace"],
       },
       maxWidth: {
