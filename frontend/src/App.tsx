@@ -15,7 +15,7 @@ import type { InsightContext } from "./components/AskableInsight";
 
 export default function App() {
   const {
-    sessions,
+    pipelineSessions,
     activeSessionId,
     activeSession,
     activeReport,
@@ -25,7 +25,10 @@ export default function App() {
     status,
     pipelineRunning,
     activePipeline,
+    otherPipelineRunning,
+    otherRunningPipeline,
     initPipeline,
+    loadDemos,
     addSession,
     switchSession,
     renameSession,
@@ -46,6 +49,14 @@ export default function App() {
       initPipeline(pipeline, files);
     },
     [initPipeline],
+  );
+
+  const handleViewPast = useCallback(
+    (pipeline: PipelineId) => {
+      setShowLanding(false);
+      loadDemos(pipeline);
+    },
+    [loadDemos],
   );
 
   // View mode: doctor (full clinical) vs patient (simplified)
@@ -128,7 +139,7 @@ export default function App() {
 
   // Landing page (after all hooks)
   if (showLanding) {
-    return <LandingPage onEnter={handleLandingEnter} />;
+    return <LandingPage onEnter={handleLandingEnter} onViewPast={handleViewPast} />;
   }
 
   return (
@@ -187,12 +198,15 @@ export default function App() {
 
       {/* ── Analysis tab bar ─────────────────────────────── */}
       <AnalysisTabBar
-        sessions={sessions}
+        sessions={pipelineSessions}
         activeSessionId={activeSessionId}
         activePipeline={activePipeline}
         onSwitch={switchSession}
         onRename={renameSession}
         onNewSession={addSession}
+        otherPipelineRunning={otherPipelineRunning}
+        otherRunningPipeline={otherRunningPipeline}
+        onSwitchPipeline={selectPipeline}
       />
 
       {/* ── Main grid ────────────────────────────────────── */}
@@ -206,6 +220,7 @@ export default function App() {
             >
               <div className="overflow-hidden min-h-0" style={{ height: `${topHeight}%` }}>
                 <ChatPanel
+                  key={activeSessionId ?? "none"}
                   messages={messages}
                   status={status}
                   onSend={handleSend}
@@ -248,6 +263,7 @@ export default function App() {
               style={{ width: `${leftWidth}%` }}
             >
               <ChatPanel
+                key={activeSessionId ?? "none-patient"}
                 messages={messages}
                 status={status}
                 onSend={handleSend}
