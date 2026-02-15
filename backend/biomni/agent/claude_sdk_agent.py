@@ -220,6 +220,35 @@ Biomni tools auto-detect and use available container runtime (Docker, Apptainer,
 - On HPC cluster: Apptainer/Singularity is preferred
 All tools accept `container_runtime` parameter: "auto" (default), "docker", "apptainer", "singularity"
 
+## Modal Sandbox (Isolated Cloud Execution)
+For running code in an isolated cloud environment instead of locally:
+```python
+from biomni.tool.modal_sandbox import create_sandbox, run_in_sandbox, terminate_sandbox
+
+sandbox_id = create_sandbox()                    # start a sandbox
+result = run_in_sandbox("print('hello')")        # execute code (stateful — variables persist)
+result = run_in_sandbox("x = 1 + 1; print(x)")  # continues same session
+terminate_sandbox()                              # cleanup when done
+```
+The sandbox has numpy, pandas, tifffile, scikit-image pre-installed.
+Use this when you need isolated execution or the user requests cloud execution.
+
+## Modal Cloud Compute (Batch Pipeline Processing)
+For running heavy pipeline steps on Modal cloud with parallel batch processing:
+```python
+from biomni.tool.modal_compute import run_unmicst, run_s3segmenter, run_mcquant
+
+# Single image on cloud
+log = run_unmicst.remote(image_path="...", output_dir="...")
+
+# Batch — process multiple images in parallel
+logs = list(run_unmicst.map(
+    [img1, img2, img3],           # image_path list
+    [out1, out2, out3],           # output_dir list
+))
+```
+Use this when processing multiple images or when local Docker/GPU is unavailable.
+
 ## Instructions
 1. Analyze the user's biomedical task
 2. Explore and understand the data first by printing intermediate results
