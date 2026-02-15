@@ -2,7 +2,7 @@
 """
 Preprocess multiplexed tissue imaging CSVs into dense vector embeddings.
 
-Reads mcquant-format CSVs (from Orion-CRC or MCMICRO pipelines), extracts
+Reads mcquant-format CSVs (from Orion-CRC or OncoPathology pipelines), extracts
 the 10 common markers, normalises them (arcsinh + z-score), and outputs
 JSONL files for Elasticsearch ingest:
 
@@ -222,7 +222,7 @@ def process_csv(
     # Detect dataset type
     ds = detect_dataset(list(df.columns))
     if ds == "unknown":
-        log.warning("  Could not auto-detect dataset type; trying orion first, then mcmicro")
+        log.warning("  Could not auto-detect dataset type; trying orion first, then OncoPathology")
         ds = "orion"  # fallback
     log.info("  Dataset type: %s", ds)
 

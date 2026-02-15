@@ -1,11 +1,11 @@
 """
-Tool descriptions for PhenoImager to MCMICRO conversion functions.
+Tool descriptions for PhenoImager to OncoPathology conversion functions.
 """
 
 description = [
     {
-        "name": "convert_phenoimager_to_mcmicro",
-        "description": "Convert PhenoImager .tif files to MCMICRO-compatible OME-TIFF format. The PhenoImager software outputs one float32 .tif file per tile and cycle containing all channels. This function converts them to stacked OME-TIFF files that are compatible with ASHLAR and the MCMICRO pipeline. Conversion steps include: metadata extraction, creation of stacked OME-TIFF files, conversion from float32 to uint16, and normalization.",
+        "name": "convert_phenoimager_to_OncoPathology",
+        "description": "Convert PhenoImager .tif files to OncoPathology-compatible OME-TIFF format. The PhenoImager software outputs one float32 .tif file per tile and cycle containing all channels. This function converts them to stacked OME-TIFF files that are compatible with ASHLAR and the OncoPathology pipeline. Conversion steps include: metadata extraction, creation of stacked OME-TIFF files, conversion from float32 to uint16, and normalization.",
         "required_parameters": [
             {
                 "name": "input_dir",
@@ -43,7 +43,7 @@ description = [
     },
     {
         "name": "batch_convert_phenoimager_cycles",
-        "description": "Batch convert multiple PhenoImager cycles to MCMICRO-compatible format. This function processes multiple cycles of PhenoImager data, converting each cycle's .tif files into a single MCMICRO-compatible OME-TIFF file. Useful for processing entire multi-cycle imaging experiments.",
+        "description": "Batch convert multiple PhenoImager cycles to OncoPathology-compatible format. This function processes multiple cycles of PhenoImager data, converting each cycle's .tif files into a single OncoPathology-compatible OME-TIFF file. Useful for processing entire multi-cycle imaging experiments.",
         "required_parameters": [
             {
                 "name": "input_base_dir",

@@ -1,7 +1,7 @@
 """
 Modal Functions for running heavy pipeline steps in the cloud.
 
-Wraps the MCMicro pipeline tools (UnMICST, S3Segmenter, mcquant) as Modal
+Wraps the OncoPathology pipeline tools (UnMICST, S3Segmenter, mcquant) as Modal
 Functions so they can run on cloud GPUs with parallel batch processing via
 ``.map()``.
 

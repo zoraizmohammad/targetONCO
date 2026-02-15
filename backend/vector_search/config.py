@@ -1,31 +1,31 @@
 """
 Configuration for vector search preprocessing.
 
-Defines the common marker panel between Orion-CRC and MCMICRO datasets,
+Defines the common marker panel between Orion-CRC and OncoPathology datasets,
 column name mappings, and clinical metadata stubs.
 """
 
 # ---------------------------------------------------------------------------
 # Common marker panel
 # ---------------------------------------------------------------------------
-# These 10 markers appear in BOTH the Orion-CRC panel and the MCMICRO
+# These 10 markers appear in BOTH the Orion-CRC panel and the OncoPathology
 # exemplar panel. We use a canonical name as the key and list the
 # dataset-specific column names so any CSV can be mapped.
 #
-# canonical_name -> {orion_col, mcmicro_col, description}
+# canonical_name -> {orion_col, OncoPathology_col, description}
 # ---------------------------------------------------------------------------
 
 COMMON_MARKERS: dict[str, dict[str, str]] = {
-    "CD31":        {"orion": "CD31",        "mcmicro": "CD31",    "desc": "Endothelial (vasculature)"},
-    "CD45":        {"orion": "CD45",        "mcmicro": "CD45",    "desc": "Pan-leukocyte"},
-    "CD4":         {"orion": "CD4",         "mcmicro": "CD4",     "desc": "Helper T cells"},
-    "FOXP3":       {"orion": "FOXP3",       "mcmicro": "FOXP3",   "desc": "Regulatory T cells"},
-    "CD8":         {"orion": "CD8a",        "mcmicro": "CD8A",    "desc": "Cytotoxic T cells"},
-    "CD163":       {"orion": "CD163",       "mcmicro": "CD163",   "desc": "M2 macrophages"},
-    "E_cadherin":  {"orion": "E-cadherin",  "mcmicro": "ECAD",    "desc": "Epithelial adhesion"},
-    "SMA":         {"orion": "SMA",         "mcmicro": "SMA",     "desc": "Smooth muscle / stroma"},
-    "Pan_CK":      {"orion": "Pan-CK",      "mcmicro": "KERATIN", "desc": "Pan-cytokeratin (epithelial)"},
-    "CD3":         {"orion": "CD3e",        "mcmicro": "CD3D",    "desc": "T cell lineage (CD3 complex)"},
+    "CD31":        {"orion": "CD31",        "OncoPathology": "CD31",    "desc": "Endothelial (vasculature)"},
+    "CD45":        {"orion": "CD45",        "OncoPathology": "CD45",    "desc": "Pan-leukocyte"},
+    "CD4":         {"orion": "CD4",         "OncoPathology": "CD4",     "desc": "Helper T cells"},
+    "FOXP3":       {"orion": "FOXP3",       "OncoPathology": "FOXP3",   "desc": "Regulatory T cells"},
+    "CD8":         {"orion": "CD8a",        "OncoPathology": "CD8A",    "desc": "Cytotoxic T cells"},
+    "CD163":       {"orion": "CD163",       "OncoPathology": "CD163",   "desc": "M2 macrophages"},
+    "E_cadherin":  {"orion": "E-cadherin",  "OncoPathology": "ECAD",    "desc": "Epithelial adhesion"},
+    "SMA":         {"orion": "SMA",         "OncoPathology": "SMA",     "desc": "Smooth muscle / stroma"},
+    "Pan_CK":      {"orion": "Pan-CK",      "OncoPathology": "KERATIN", "desc": "Pan-cytokeratin (epithelial)"},
+    "CD3":         {"orion": "CD3e",        "OncoPathology": "CD3D",    "desc": "T cell lineage (CD3 complex)"},
 }
 
 # Ordered list of canonical marker names — defines the vector dimension order
@@ -68,18 +68,18 @@ TISSUE_EMBEDDING_DIM: int = EMBEDDING_DIM * TISSUE_STATS_PER_MARKER  # 10 * 7 = 
 # ---------------------------------------------------------------------------
 
 def detect_dataset(columns: list[str]) -> str:
-    """Detect whether a CSV is from Orion-CRC or MCMICRO based on column names.
+    """Detect whether a CSV is from Orion-CRC or OncoPathology based on column names.
 
     Returns
     -------
-    "orion" | "mcmicro" | "unknown"
+    "orion" | "OncoPathology" | "unknown"
     """
     col_set = set(columns)
-    # Orion has 'E-cadherin' and 'CD8a'; MCMICRO has 'ECAD' and 'CD8A'
+    # Orion has 'E-cadherin' and 'CD8a'; OncoPathology has 'ECAD' and 'CD8A'
     if "E-cadherin" in col_set and "CD8a" in col_set:
         return "orion"
     if "ECAD" in col_set and "CD8A" in col_set:
-        return "mcmicro"
+        return "OncoPathology"
     return "unknown"
 
 
@@ -89,7 +89,7 @@ def get_column_mapping(dataset_type: str) -> dict[str, str]:
     Parameters
     ----------
     dataset_type : str
-        One of "orion" or "mcmicro".
+        One of "orion" or "OncoPathology".
 
     Returns
     -------

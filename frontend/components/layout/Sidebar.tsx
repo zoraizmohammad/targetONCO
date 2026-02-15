@@ -7,15 +7,15 @@ import { cn } from '@/lib/utils'
 import { Activity, Microscope, Database } from 'lucide-react'
 
 const agentIcons = {
-  medrax: Activity,
-  mcmicro: Microscope,
+  OncoRAX: Activity,
+  OncoPathology: Microscope,
   rag: Database,
 }
 
 export function Sidebar() {
   const { selectedAgent, setSelectedAgent } = useAgent()
 
-  const agents: AgentType[] = ['medrax', 'mcmicro', 'rag']
+  const agents: AgentType[] = ['OncoRAX', 'OncoPathology', 'rag']
 
   return (
     <motion.nav

@@ -2,7 +2,7 @@
 Tool descriptions for deep-imcyto cell segmentation functions.
 
 deep-imcyto is a comprehensive deep learning-based pipeline for imaging mass cytometry
-(IMC) single-cell segmentation. Unlike MCMICRO's modular approach, deep-imcyto provides
+(IMC) single-cell segmentation. Unlike OncoPathology's modular approach, deep-imcyto provides
 an integrated end-to-end solution with U-Net++ nuclear segmentation and two cell
 segmentation modes (simple dilation and MCCS).
 """

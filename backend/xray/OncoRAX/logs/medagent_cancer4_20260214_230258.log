@@ -1,0 +1,82 @@
+2026-02-14 23:02:58 - medagent - INFO - [pipeline.py:305] - ================================================================================
+2026-02-14 23:02:58 - medagent - INFO - [pipeline.py:306] - OncoRAX REPORT PIPELINE STARTED
+2026-02-14 23:02:58 - medagent - INFO - [pipeline.py:307] - ================================================================================
+2026-02-14 23:02:58 - medagent - INFO - [pipeline.py:308] - Image: demo/chest/cancer4.png
+2026-02-14 23:02:58 - medagent - INFO - [pipeline.py:309] - Model Directory: default
+2026-02-14 23:02:58 - medagent - INFO - [pipeline.py:310] - Selected Tools: default CPU-safe set
+2026-02-14 23:02:58 - medagent - INFO - [logger.py:96] - [INITIALIZATION] started
+2026-02-14 23:03:01 - medagent - INFO - [logger.py:98] - [INITIALIZATION] completed - tools=['ImageVisualizerTool', 'ChestXRayClassifierTool', 'ChestXRayReportGeneratorTool', 'DicomProcessorTool']
+2026-02-14 23:03:01 - medagent - INFO - [logger.py:96] - [INFERENCE] started
+2026-02-14 23:03:16 - medagent - INFO - [logger.py:116] - [INFERENCE] OncoRAX Output:
+2026-02-14 23:03:16 - medagent - INFO - [logger.py:117] -   Findings: 1. **Mass**: High probability (0.87), indicating a significant likelihood of a mass being present.
+2. **Lung Opacity**: Elevated probability (0.62), suggesting the presence of lung opacities.
+3. **Enl...
+2026-02-14 23:03:16 - medagent - INFO - [logger.py:118] -   Impression: The X-ray suggests the presence of a significant mass, along with lung opacities and possible enlargement of the mediastinum. There is also a moderate likelihood of nodule presence, consolidation, inf...
+2026-02-14 23:03:16 - medagent - INFO - [logger.py:119] -   Structured Findings Count: 8
+2026-02-14 23:03:16 - medagent - INFO - [logger.py:122] -     1. opacity (confidence: 0.80, location: None)
+2026-02-14 23:03:16 - medagent - INFO - [logger.py:122] -     2. opacities (confidence: 0.80, location: mediastinum)
+2026-02-14 23:03:16 - medagent - INFO - [logger.py:122] -     3. atelectasis (confidence: 0.80, location: None)
+2026-02-14 23:03:16 - medagent - INFO - [logger.py:122] -     4. atelectasis (confidence: 0.80, location: None)
+2026-02-14 23:03:16 - medagent - INFO - [logger.py:122] -     5. mass (confidence: 0.80, location: None)
+2026-02-14 23:03:16 - medagent - INFO - [logger.py:98] - [INFERENCE] completed - findings_count=8
+2026-02-14 23:03:16 - medagent - INFO - [logger.py:96] - [CRITIQUE] started
+2026-02-14 23:03:16 - medagent - INFO - [pipeline.py:415] - [CRITIQUE] Missing Checks: ['heart size', 'pneumothorax', 'mediastinal shift']
+2026-02-14 23:03:16 - medagent - INFO - [pipeline.py:416] - [CRITIQUE] Contradictions: []
+2026-02-14 23:03:16 - medagent - INFO - [pipeline.py:417] - [CRITIQUE] Uncertainty Notes: 1 items
+2026-02-14 23:03:16 - medagent - INFO - [logger.py:98] - [CRITIQUE] completed - missing_checks=3
+2026-02-14 23:03:16 - medagent - INFO - [logger.py:96] - [RETRIEVE] started
+2026-02-14 23:03:17 - medagent - INFO - [logger.py:153] - [RETRIEVAL] Retrieved 5 cases:
+2026-02-14 23:03:17 - medagent - INFO - [logger.py:155] -   1. Case 00020622_003:
+2026-02-14 23:03:17 - medagent - INFO - [logger.py:156] -      Similarity: 28.48%
+2026-02-14 23:03:17 - medagent - INFO - [logger.py:157] -      Why Retrieved: Similar word overlap (5 words) and finding patterns (3 matching findings)
+2026-02-14 23:03:17 - medagent - INFO - [logger.py:159] -      Key Differences: Missing in case: opacities, atelectasis, Extra in case: pleural_effusion, pneumothorax
+2026-02-14 23:03:17 - medagent - INFO - [logger.py:155] -   2. Case 00022977_009:
+2026-02-14 23:03:17 - medagent - INFO - [logger.py:156] -      Similarity: 28.48%
+2026-02-14 23:03:17 - medagent - INFO - [logger.py:157] -      Why Retrieved: Similar word overlap (5 words) and finding patterns (3 matching findings)
+2026-02-14 23:03:17 - medagent - INFO - [logger.py:159] -      Key Differences: Missing in case: opacities, atelectasis, Extra in case: pleural_effusion
+2026-02-14 23:03:17 - medagent - INFO - [logger.py:155] -   3. Case 00011782_005:
+2026-02-14 23:03:17 - medagent - INFO - [logger.py:156] -      Similarity: 28.48%
+2026-02-14 23:03:17 - medagent - INFO - [logger.py:157] -      Why Retrieved: Similar word overlap (5 words) and finding patterns (3 matching findings)
+2026-02-14 23:03:17 - medagent - INFO - [logger.py:159] -      Key Differences: Missing in case: opacities, atelectasis, Extra in case: pleural_effusion
+2026-02-14 23:03:17 - medagent - INFO - [logger.py:155] -   4. Case 00010007_017:
+2026-02-14 23:03:17 - medagent - INFO - [logger.py:156] -      Similarity: 27.58%
+2026-02-14 23:03:17 - medagent - INFO - [logger.py:157] -      Why Retrieved: Similar word overlap (4 words) and finding patterns (3 matching findings)
+2026-02-14 23:03:17 - medagent - INFO - [logger.py:159] -      Key Differences: Missing in case: opacities, atelectasis, Extra in case: pleural_effusion
+2026-02-14 23:03:17 - medagent - INFO - [logger.py:155] -   5. Case 00019306_001:
+2026-02-14 23:03:17 - medagent - INFO - [logger.py:156] -      Similarity: 19.58%
+2026-02-14 23:03:17 - medagent - INFO - [logger.py:157] -      Why Retrieved: Similar word overlap (4 words) and finding patterns (2 matching findings)
+2026-02-14 23:03:17 - medagent - INFO - [logger.py:159] -      Key Differences: Missing in case: opacities, atelectasis
+2026-02-14 23:03:17 - medagent - INFO - [logger.py:98] - [RETRIEVE] completed - case_count=5
+2026-02-14 23:03:17 - medagent - INFO - [logger.py:96] - [REVISE] started
+2026-02-14 23:03:17 - medagent - INFO - [pipeline.py:468] - [REVISE] Original: The X-ray suggests the presence of a significant mass, along with lung opacities and possible enlarg...
+2026-02-14 23:03:17 - medagent - INFO - [pipeline.py:469] - [REVISE] Revised: The X-ray suggests the presence of a significant mass, along with lung opacities and possible enlarg...
+2026-02-14 23:03:17 - medagent - INFO - [logger.py:98] - [REVISE] completed
+2026-02-14 23:03:17 - medagent - INFO - [logger.py:96] - [DIFFERENTIAL] started
+2026-02-14 23:03:17 - medagent - INFO - [logger.py:134] - [DIFFERENTIAL] Top 5 Conditions:
+2026-02-14 23:03:17 - medagent - INFO - [logger.py:136] -   Total Probability: 0.9999 (should be ~1.0)
+2026-02-14 23:03:17 - medagent - INFO - [logger.py:139] -   1. Mass/Nodule: 100.0%
+2026-02-14 23:03:17 - medagent - INFO - [logger.py:140] -      Rationale: Supported by: opacity, mass, mass. For research/demo purposes only. Not medical advice....
+2026-02-14 23:03:17 - medagent - INFO - [logger.py:142] -      Supporting: opacity, mass, mass
+2026-02-14 23:03:17 - medagent - INFO - [logger.py:139] -   2. Atelectasis: 0.0%
+2026-02-14 23:03:17 - medagent - INFO - [logger.py:140] -      Rationale: Supported by: opacity. For research/demo purposes only. Not medical advice....
+2026-02-14 23:03:17 - medagent - INFO - [logger.py:142] -      Supporting: opacity
+2026-02-14 23:03:17 - medagent - INFO - [logger.py:139] -   3. Pleural Effusion: 0.0%
+2026-02-14 23:03:17 - medagent - INFO - [logger.py:140] -      Rationale: Based on prior probability. For research/demo purposes only. Not medical advice....
+2026-02-14 23:03:17 - medagent - INFO - [logger.py:139] -   4. Pulmonary Edema: 0.0%
+2026-02-14 23:03:17 - medagent - INFO - [logger.py:140] -      Rationale: Supported by: opacity. For research/demo purposes only. Not medical advice....
+2026-02-14 23:03:17 - medagent - INFO - [logger.py:142] -      Supporting: opacity
+2026-02-14 23:03:17 - medagent - INFO - [logger.py:139] -   5. Pneumonia: 0.0%
+2026-02-14 23:03:17 - medagent - INFO - [logger.py:140] -      Rationale: Supported by: opacity. For research/demo purposes only. Not medical advice....
+2026-02-14 23:03:17 - medagent - INFO - [logger.py:142] -      Supporting: opacity
+2026-02-14 23:03:17 - medagent - INFO - [logger.py:98] - [DIFFERENTIAL] completed - differential_count=8
+2026-02-14 23:03:17 - medagent - INFO - [logger.py:96] - [REPORT] started
+2026-02-14 23:03:18 - medagent - INFO - [pipeline.py:537] - [REPORT] Doctor report sections: 8 findings, 8 differential items
+2026-02-14 23:03:18 - medagent - INFO - [pipeline.py:538] - [REPORT] Patient summary generated: 203 chars
+2026-02-14 23:03:18 - medagent - INFO - [pipeline.py:539] - [REPORT] Visualization data: 5 retrieval cards
+2026-02-14 23:03:18 - medagent - INFO - [logger.py:98] - [REPORT] completed
+2026-02-14 23:03:18 - medagent - INFO - [pipeline.py:570] - ================================================================================
+2026-02-14 23:03:18 - medagent - INFO - [pipeline.py:571] - OncoRAX REPORT PIPELINE COMPLETED
+2026-02-14 23:03:18 - medagent - INFO - [pipeline.py:572] - ================================================================================
+2026-02-14 23:03:18 - medagent - INFO - [pipeline.py:573] - Total Steps: 7
+2026-02-14 23:03:18 - medagent - INFO - [pipeline.py:574] - Report Sections: 8 findings, 8 differential items
+2026-02-14 23:03:18 - medagent - INFO - [pipeline.py:578] - Log file: logs/medagent_cancer4_20260214_230318.log

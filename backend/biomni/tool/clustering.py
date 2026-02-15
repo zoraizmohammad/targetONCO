@@ -2,7 +2,7 @@
 Unsupervised clustering tools using scimap for spatial single-cell analysis.
 
 This module provides wrapper functions for scimap clustering methods, enabling 
-unsupervised clustering of single-cell data following the mcmicro quantification step.
+unsupervised clustering of single-cell data following the OncoPathology quantification step.
 Scimap is a powerful toolkit for integrated spatial analysis of multiplexed imaging data.
 """
 
@@ -105,7 +105,7 @@ def cluster_cells(
     - Clustering is performed on normalized/scaled marker intensities
     - Output includes: clustered CSV, UMAP visualization, cluster statistics
     - This function requires Singularity to be installed
-    - The CSV structure should match the mcmicro/mcquant output format
+    - The CSV structure should match the OncoPathology/mcquant output format
     """
     import os
     import subprocess

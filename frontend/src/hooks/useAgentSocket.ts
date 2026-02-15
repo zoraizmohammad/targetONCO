@@ -8,11 +8,11 @@ import type {
 } from "../types";
 import type { PipelineReport } from "../reportTemplates";
 import {
-  MCMICRO_STAGE_TEMPLATES,
+  OncoPathology_STAGE_TEMPLATES,
   DEMO_REPORTS,
 } from "../reportTemplates";
 import { DEMO_TERMINAL_LINES } from "../demoTerminalLog";
-import { DEMO_MEDRAX_TERMINAL_LINES } from "../demoMedraxTerminalLog";
+import { DEMO_OncoRAX_TERMINAL_LINES } from "../demoOncoRAXTerminalLog";
 
 /* ── Helpers ──────────────────────────────────────────── */
 
@@ -22,7 +22,7 @@ let _sessionId = 0;
 const nextSessionId = () => `session-${++_sessionId}`;
 
 function demoLines(pipeline: PipelineId): string[] {
-  return pipeline === "medrax" ? DEMO_MEDRAX_TERMINAL_LINES : DEMO_TERMINAL_LINES;
+  return pipeline === "OncoRAX" ? DEMO_OncoRAX_TERMINAL_LINES : DEMO_TERMINAL_LINES;
 }
 
 /**
@@ -69,7 +69,7 @@ interface StreamState {
 export function useAgentSocket() {
   const [sessions, setSessions] = useState<AnalysisSession[]>([]);
   const [activeSessionId, setActiveSessionId] = useState<string | null>(null);
-  const [activePipeline, setActivePipeline] = useState<PipelineId>("mcmicro");
+  const [activePipeline, setActivePipeline] = useState<PipelineId>("OncoPathology");
 
   // Per-session streaming timers (refs so callbacks don't go stale)
   const streamsRef = useRef<Map<string, StreamState>>(new Map());

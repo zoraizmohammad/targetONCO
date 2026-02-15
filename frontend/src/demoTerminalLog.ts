@@ -27,10 +27,10 @@ export const DEMO_TERMINAL_LINES: string[] = [
   `${B}══════════════════════════════════════════════════════════════${X}`,
   `${D}Timestamp:${X} 2026-02-14T18:44:17.643469`,
   `${D}Model:${X}     claude-sonnet-4-20250514`,
-  `${D}Pipeline:${X}  MCMicro → Single-Core Spatial Proteomics`,
+  `${D}Pipeline:${X}  OncoPathology → Single-Core Spatial Proteomics`,
   `${D}Input:${X}     1.ome.tif  (19 markers, ~600 MB)`,
   ``,
-  `${Y}📚 Skill activated: Full MCMICRO Pipeline${X}`,
+  `${Y}📚 Skill activated: Full OncoPathology Pipeline${X}`,
   `${G}🚀 Session started${X}`,
   ``,
   // ── Step 0: Examine inputs ──

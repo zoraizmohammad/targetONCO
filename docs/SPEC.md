@@ -109,8 +109,8 @@ App (page.tsx)
 ├── RootLayout
 │   ├── Sidebar
 │   │   ├── AgentSelector
-│   │   │   ├── AgentItem (MedRAX)
-│   │   │   ├── AgentItem (MCMicro)
+│   │   │   ├── AgentItem (OncoRAX)
+│   │   │   ├── AgentItem (OncoPathology)
 │   │   │   └── AgentItem (RAG)
 │   │   └── (minimal icons)
 │   │
@@ -144,8 +144,8 @@ App (page.tsx)
 │       │   └── ResponseTimeChart
 │       │
 │       └── AgentTimeline
-│           ├── TimelineNode (MedRAX)
-│           ├── TimelineNode (MCMicro)
+│           ├── TimelineNode (OncoRAX)
+│           ├── TimelineNode (OncoPathology)
 │           └── TimelineNode (RAG)
 ```
 
@@ -166,7 +166,7 @@ App (page.tsx)
 ```typescript
 // Context structure
 AgentContext
-  - selectedAgent: 'medrax' | 'mcmicro' | 'rag'
+  - selectedAgent: 'OncoRAX' | 'OncoPathology' | 'rag'
   - setSelectedAgent: (agent) => void
 
 ReportContext
@@ -194,7 +194,7 @@ LogsContext
 
 ```typescript
 // Agent types
-type AgentType = 'medrax' | 'mcmicro' | 'rag';
+type AgentType = 'OncoRAX' | 'OncoPathology' | 'rag';
 
 // Patient data
 interface Patient {
@@ -283,32 +283,32 @@ export const mockPatients: Patient[] = [
 ];
 
 export const mockReports: Record<AgentType, Report[]> = {
-  medrax: [/* 2 radiology reports */],
-  mcmicro: [/* 2 pathology reports */],
+  OncoRAX: [/* 2 radiology reports */],
+  OncoPathology: [/* 2 pathology reports */],
   rag: [/* 2 retrieval summaries */]
 };
 
 export const mockReasoning: Record<AgentType, ReasoningBubble[]> = {
-  medrax: [/* 5-10 reasoning bubbles */],
-  mcmicro: [/* 5-10 reasoning bubbles */],
+  OncoRAX: [/* 5-10 reasoning bubbles */],
+  OncoPathology: [/* 5-10 reasoning bubbles */],
   rag: [/* 5-10 reasoning bubbles */]
 };
 
 export const mockLogs: Record<AgentType, LogEntry[]> = {
-  medrax: [/* 10+ log entries */],
-  mcmicro: [/* 10+ log entries */],
+  OncoRAX: [/* 10+ log entries */],
+  OncoPathology: [/* 10+ log entries */],
   rag: [/* 10+ log entries */]
 };
 
 export const mockMetrics: Record<AgentType, Metrics> = {
-  medrax: {/* accuracy, confidence, responseTime */},
-  mcmicro: {/* accuracy, confidence, responseTime */},
+  OncoRAX: {/* accuracy, confidence, responseTime */},
+  OncoPathology: {/* accuracy, confidence, responseTime */},
   rag: {/* accuracy, confidence, responseTime */}
 };
 
 export const mockTimelines: Record<AgentType, TimelineNode[]> = {
-  medrax: [/* timeline nodes */],
-  mcmicro: [/* timeline nodes */],
+  OncoRAX: [/* timeline nodes */],
+  OncoPathology: [/* timeline nodes */],
   rag: [/* timeline nodes */]
 };
 ```
@@ -320,13 +320,13 @@ export const mockTimelines: Record<AgentType, TimelineNode[]> = {
 ### Agent Selection State
 
 ```
-Initial State: 'medrax'
+Initial State: 'OncoRAX'
   ↓
-User clicks 'mcmicro'
+User clicks 'OncoPathology'
   ↓
-Transition: fade out medrax → fade in mcmicro (300ms)
+Transition: fade out OncoRAX → fade in OncoPathology (300ms)
   ↓
-State: 'mcmicro'
+State: 'OncoPathology'
   ↓
 Update: Report, Logs, Metrics, Timeline
 ```
@@ -443,8 +443,8 @@ const backgrounds = {
 
 // Agent Accents
 const accents = {
-  medrax: '#06B6D4',     // cyan-500
-  mcmicro: '#F59E0B',    // amber-500
+  OncoRAX: '#06B6D4',     // cyan-500
+  OncoPathology: '#F59E0B',    // amber-500
   rag: '#8B5CF6',        // violet-500
 };
 

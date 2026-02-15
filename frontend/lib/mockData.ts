@@ -34,10 +34,10 @@ export const mockPatients: Patient[] = [
 
 // Reports
 export const mockReports: Record<AgentType, Report[]> = {
-  medrax: [
+  OncoRAX: [
     {
       id: 'r1',
-      agent: 'medrax',
+      agent: 'OncoRAX',
       findings: 'Bilateral lower lobe opacities are present, consistent with airspace consolidation. The opacities are patchy and asymmetric, more pronounced in the right lower lobe. No pleural effusion is identified. The cardiac silhouette is within normal limits. The mediastinal contours are unremarkable.',
       impression: 'Acute bacterial pneumonia, most likely community-acquired. The distribution and appearance are consistent with a lower respiratory tract infection. Clinical correlation and follow-up imaging in 7-10 days are recommended.',
       differential: [
@@ -58,7 +58,7 @@ export const mockReports: Record<AgentType, Report[]> = {
     },
     {
       id: 'r2',
-      agent: 'medrax',
+      agent: 'OncoRAX',
       findings: 'The lungs are clear bilaterally with no acute infiltrates, consolidation, or pleural effusion. The cardiac silhouette is normal in size. The mediastinal contours are within normal limits. No pneumothorax is identified.',
       impression: 'Normal chest X-ray. No acute cardiopulmonary abnormalities detected.',
       differential: [
@@ -76,10 +76,10 @@ export const mockReports: Record<AgentType, Report[]> = {
       patientSummary: 'Your chest X-ray looks normal. There are no signs of infection or other problems in your lungs or heart. This is good news!',
     },
   ],
-  mcmicro: [
+  OncoPathology: [
     {
       id: 'r3',
-      agent: 'mcmicro',
+      agent: 'OncoPathology',
       findings: 'A total of 1,247 cells were annotated across the tissue sample. Three distinct cell clusters were identified: Cluster A (n=523, 42%), Cluster B (n=398, 32%), and Cluster C (n=326, 26%). Cell morphology analysis reveals benign characteristics with no evidence of malignant features. Nuclear-to-cytoplasmic ratios are within normal limits.',
       impression: 'Benign cell morphology with no malignant features identified. The cellular distribution and clustering pattern are consistent with normal tissue architecture. No atypical cells or mitotic figures are present.',
       differential: [
@@ -99,7 +99,7 @@ export const mockReports: Record<AgentType, Report[]> = {
     },
     {
       id: 'r4',
-      agent: 'mcmicro',
+      agent: 'OncoPathology',
       findings: 'A total of 2,103 cells were annotated. Analysis reveals atypical cellular features including increased nuclear-to-cytoplasmic ratios, nuclear pleomorphism, and occasional mitotic figures. Three cell clusters identified with Cluster A showing the most significant atypia (n=892, 42%).',
       impression: 'Atypical cellular features identified, warranting further investigation. The presence of increased nuclear-to-cytoplasmic ratios and nuclear pleomorphism suggests the need for additional diagnostic workup.',
       differential: [
@@ -164,75 +164,75 @@ export const mockReports: Record<AgentType, Report[]> = {
 
 // Reasoning Bubbles
 export const mockReasoning: Record<AgentType, ReasoningBubble[]> = {
-  medrax: [
+  OncoRAX: [
     {
       id: 'rb1',
-      agent: 'medrax',
+      agent: 'OncoRAX',
       message: 'Initializing image analysis. Detecting lung fields and identifying anatomical structures.',
       timestamp: '2024-01-15T08:30:15Z',
       type: 'analysis',
     },
     {
       id: 'rb2',
-      agent: 'medrax',
+      agent: 'OncoRAX',
       message: 'Detecting opacities in bilateral lower lobes. Analyzing distribution and density patterns.',
       timestamp: '2024-01-15T08:30:32Z',
       type: 'analysis',
     },
     {
       id: 'rb3',
-      agent: 'medrax',
+      agent: 'OncoRAX',
       message: 'Evaluating cardiac silhouette and mediastinal contours. No cardiomegaly detected.',
       timestamp: '2024-01-15T08:30:48Z',
       type: 'analysis',
     },
     {
       id: 'rb4',
-      agent: 'medrax',
+      agent: 'OncoRAX',
       message: 'Pattern recognition suggests airspace consolidation consistent with pneumonia. Calculating confidence scores.',
       timestamp: '2024-01-15T08:31:05Z',
       type: 'reasoning',
     },
     {
       id: 'rb5',
-      agent: 'medrax',
+      agent: 'OncoRAX',
       message: 'Generating structured report with findings, impression, and recommendations. Cross-referencing with clinical guidelines.',
       timestamp: '2024-01-15T08:31:22Z',
       type: 'reasoning',
     },
   ],
-  mcmicro: [
+  OncoPathology: [
     {
       id: 'rb6',
-      agent: 'mcmicro',
+      agent: 'OncoPathology',
       message: 'Loading tissue sample image. Initializing cell detection algorithm.',
       timestamp: '2024-01-15T14:20:10Z',
       type: 'annotation',
     },
     {
       id: 'rb7',
-      agent: 'mcmicro',
+      agent: 'OncoPathology',
       message: 'Annotating cell boundaries and identifying individual cells. Current count: 523 cells.',
       timestamp: '2024-01-15T14:20:28Z',
       type: 'annotation',
     },
     {
       id: 'rb8',
-      agent: 'mcmicro',
+      agent: 'OncoPathology',
       message: 'Classifying cell types and analyzing morphological features. Identifying cell clusters.',
       timestamp: '2024-01-15T14:20:45Z',
       type: 'annotation',
     },
     {
       id: 'rb9',
-      agent: 'mcmicro',
+      agent: 'OncoPathology',
       message: 'Calculating nuclear-to-cytoplasmic ratios. Assessing for atypical features.',
       timestamp: '2024-01-15T14:21:02Z',
       type: 'analysis',
     },
     {
       id: 'rb10',
-      agent: 'mcmicro',
+      agent: 'OncoPathology',
       message: 'Final cell count: 1,247 cells across 3 distinct clusters. Generating pathology summary.',
       timestamp: '2024-01-15T14:21:19Z',
       type: 'reasoning',
@@ -279,146 +279,146 @@ export const mockReasoning: Record<AgentType, ReasoningBubble[]> = {
 
 // Log Entries
 export const mockLogs: Record<AgentType, LogEntry[]> = {
-  medrax: [
+  OncoRAX: [
     {
       id: 'l1',
-      agent: 'medrax',
-      message: 'MedRAX: Initializing chest X-ray analysis pipeline',
+      agent: 'OncoRAX',
+      message: 'OncoRAX: Initializing chest X-ray analysis pipeline',
       timestamp: '2024-01-15T08:30:00Z',
       level: 'info',
     },
     {
       id: 'l2',
-      agent: 'medrax',
-      message: 'MedRAX: Image preprocessing complete. Resolution: 2048x2048',
+      agent: 'OncoRAX',
+      message: 'OncoRAX: Image preprocessing complete. Resolution: 2048x2048',
       timestamp: '2024-01-15T08:30:05Z',
       level: 'info',
     },
     {
       id: 'l3',
-      agent: 'medrax',
-      message: 'MedRAX: Detecting lung fields and anatomical landmarks',
+      agent: 'OncoRAX',
+      message: 'OncoRAX: Detecting lung fields and anatomical landmarks',
       timestamp: '2024-01-15T08:30:12Z',
       level: 'info',
     },
     {
       id: 'l4',
-      agent: 'medrax',
-      message: 'MedRAX: Opacity detection algorithm running',
+      agent: 'OncoRAX',
+      message: 'OncoRAX: Opacity detection algorithm running',
       timestamp: '2024-01-15T08:30:18Z',
       level: 'info',
     },
     {
       id: 'l5',
-      agent: 'medrax',
-      message: 'MedRAX: Bilateral lower lobe opacities detected. Confidence: 0.92',
+      agent: 'OncoRAX',
+      message: 'OncoRAX: Bilateral lower lobe opacities detected. Confidence: 0.92',
       timestamp: '2024-01-15T08:30:25Z',
       level: 'info',
     },
     {
       id: 'l6',
-      agent: 'medrax',
-      message: 'MedRAX: Analyzing opacity distribution and density patterns',
+      agent: 'OncoRAX',
+      message: 'OncoRAX: Analyzing opacity distribution and density patterns',
       timestamp: '2024-01-15T08:30:32Z',
       level: 'info',
     },
     {
       id: 'l7',
-      agent: 'medrax',
-      message: 'MedRAX: Cardiac silhouette analysis: Normal',
+      agent: 'OncoRAX',
+      message: 'OncoRAX: Cardiac silhouette analysis: Normal',
       timestamp: '2024-01-15T08:30:38Z',
       level: 'info',
     },
     {
       id: 'l8',
-      agent: 'medrax',
-      message: 'MedRAX: Pattern recognition: Airspace consolidation consistent with pneumonia',
+      agent: 'OncoRAX',
+      message: 'OncoRAX: Pattern recognition: Airspace consolidation consistent with pneumonia',
       timestamp: '2024-01-15T08:30:45Z',
       level: 'info',
     },
     {
       id: 'l9',
-      agent: 'medrax',
-      message: 'MedRAX: Cross-referencing with clinical guidelines and differential diagnoses',
+      agent: 'OncoRAX',
+      message: 'OncoRAX: Cross-referencing with clinical guidelines and differential diagnoses',
       timestamp: '2024-01-15T08:30:52Z',
       level: 'info',
     },
     {
       id: 'l10',
-      agent: 'medrax',
-      message: 'MedRAX: Report generation complete. Final confidence: 0.89',
+      agent: 'OncoRAX',
+      message: 'OncoRAX: Report generation complete. Final confidence: 0.89',
       timestamp: '2024-01-15T08:31:00Z',
       level: 'info',
     },
   ],
-  mcmicro: [
+  OncoPathology: [
     {
       id: 'l11',
-      agent: 'mcmicro',
-      message: 'MCMicro: Loading tissue sample image for cell annotation',
+      agent: 'OncoPathology',
+      message: 'OncoPathology: Loading tissue sample image for cell annotation',
       timestamp: '2024-01-15T14:20:00Z',
       level: 'info',
     },
     {
       id: 'l12',
-      agent: 'mcmicro',
-      message: 'MCMicro: Initializing cell detection algorithm',
+      agent: 'OncoPathology',
+      message: 'OncoPathology: Initializing cell detection algorithm',
       timestamp: '2024-01-15T14:20:08Z',
       level: 'info',
     },
     {
       id: 'l13',
-      agent: 'mcmicro',
-      message: 'MCMicro: Detecting cell boundaries and nuclei',
+      agent: 'OncoPathology',
+      message: 'OncoPathology: Detecting cell boundaries and nuclei',
       timestamp: '2024-01-15T14:20:15Z',
       level: 'info',
     },
     {
       id: 'l14',
-      agent: 'mcmicro',
-      message: 'MCMicro: Annotating cells... Current count: 523',
+      agent: 'OncoPathology',
+      message: 'OncoPathology: Annotating cells... Current count: 523',
       timestamp: '2024-01-15T14:20:22Z',
       level: 'info',
     },
     {
       id: 'l15',
-      agent: 'mcmicro',
-      message: 'MCMicro: Classifying cell types and morphological features',
+      agent: 'OncoPathology',
+      message: 'OncoPathology: Classifying cell types and morphological features',
       timestamp: '2024-01-15T14:20:30Z',
       level: 'info',
     },
     {
       id: 'l16',
-      agent: 'mcmicro',
-      message: 'MCMicro: Identifying cell clusters... 3 distinct clusters found',
+      agent: 'OncoPathology',
+      message: 'OncoPathology: Identifying cell clusters... 3 distinct clusters found',
       timestamp: '2024-01-15T14:20:37Z',
       level: 'info',
     },
     {
       id: 'l17',
-      agent: 'mcmicro',
-      message: 'MCMicro: Calculating nuclear-to-cytoplasmic ratios',
+      agent: 'OncoPathology',
+      message: 'OncoPathology: Calculating nuclear-to-cytoplasmic ratios',
       timestamp: '2024-01-15T14:20:44Z',
       level: 'info',
     },
     {
       id: 'l18',
-      agent: 'mcmicro',
-      message: 'MCMicro: Assessing for atypical features... None detected',
+      agent: 'OncoPathology',
+      message: 'OncoPathology: Assessing for atypical features... None detected',
       timestamp: '2024-01-15T14:20:51Z',
       level: 'info',
     },
     {
       id: 'l19',
-      agent: 'mcmicro',
-      message: 'MCMicro: Final cell count: 1,247 cells. Generating pathology summary',
+      agent: 'OncoPathology',
+      message: 'OncoPathology: Final cell count: 1,247 cells. Generating pathology summary',
       timestamp: '2024-01-15T14:20:58Z',
       level: 'info',
     },
     {
       id: 'l20',
-      agent: 'mcmicro',
-      message: 'MCMicro: Analysis complete. Confidence: 0.88',
+      agent: 'OncoPathology',
+      message: 'OncoPathology: Analysis complete. Confidence: 0.88',
       timestamp: '2024-01-15T14:21:05Z',
       level: 'info',
     },
@@ -510,8 +510,8 @@ function generateDateRange(days: number): string[] {
 }
 
 export const mockMetrics: Record<AgentType, Metrics> = {
-  medrax: {
-    agent: 'medrax',
+  OncoRAX: {
+    agent: 'OncoRAX',
     accuracy: generateDateRange(30).map((date, i) => ({
       date,
       value: 85 + Math.random() * 10 + (i % 7) * 0.5, // 85-95% range with slight trend
@@ -522,8 +522,8 @@ export const mockMetrics: Record<AgentType, Metrics> = {
       value: 1200 + Math.random() * 400, // 1200-1600ms
     })),
   },
-  mcmicro: {
-    agent: 'mcmicro',
+  OncoPathology: {
+    agent: 'OncoPathology',
     accuracy: generateDateRange(30).map((date, i) => ({
       date,
       value: 88 + Math.random() * 7 + (i % 5) * 0.3, // 88-95% range
@@ -550,9 +550,9 @@ export const mockMetrics: Record<AgentType, Metrics> = {
 
 // Timelines
 export const mockTimelines: Record<AgentType, TimelineNode[]> = {
-  medrax: [
+  OncoRAX: [
     {
-      agent: 'medrax',
+      agent: 'OncoRAX',
       timestamp: '2024-01-15T08:30:00Z',
       status: 'completed',
       output: 'Image analysis initiated',
@@ -564,15 +564,15 @@ export const mockTimelines: Record<AgentType, TimelineNode[]> = {
       output: 'Historical comparison retrieved',
     },
     {
-      agent: 'medrax',
+      agent: 'OncoRAX',
       timestamp: '2024-01-15T08:31:00Z',
       status: 'completed',
       output: 'Final report generated',
     },
   ],
-  mcmicro: [
+  OncoPathology: [
     {
-      agent: 'mcmicro',
+      agent: 'OncoPathology',
       timestamp: '2024-01-15T14:20:00Z',
       status: 'completed',
       output: 'Cell annotation initiated',
@@ -584,7 +584,7 @@ export const mockTimelines: Record<AgentType, TimelineNode[]> = {
       output: 'Historical pathology data retrieved',
     },
     {
-      agent: 'mcmicro',
+      agent: 'OncoPathology',
       timestamp: '2024-01-15T14:21:00Z',
       status: 'completed',
       output: 'Pathology summary complete',
@@ -598,7 +598,7 @@ export const mockTimelines: Record<AgentType, TimelineNode[]> = {
       output: 'Query embedding generated',
     },
     {
-      agent: 'medrax',
+      agent: 'OncoRAX',
       timestamp: '2024-01-15T10:15:20Z',
       status: 'completed',
       output: 'Cross-referencing imaging data',

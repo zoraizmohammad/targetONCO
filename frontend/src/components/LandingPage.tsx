@@ -3,8 +3,8 @@
  *
  * Background shifts per selection:
  *   - Nothing selected → white/light neutral
- *   - MedRAX           → deep blue (matches MedRAX tab accent)
- *   - MCMicro          → deep purple (matches MCMicro tab accent)
+ *   - OncoRAX           → deep blue (matches OncoRAX tab accent)
+ *   - OncoPathology          → deep purple (matches OncoPathology tab accent)
  */
 
 import { useState, useRef, useCallback, useMemo } from "react";
@@ -78,8 +78,8 @@ const NEUTRAL: ThemeColors = {
   logoIcon: "text-gray-400",
 };
 
-/** MedRAX selected — white text on deep blue */
-const MEDRAX: ThemeColors = {
+/** OncoRAX selected — white text on deep blue */
+const OncoRAX: ThemeColors = {
   cardBg: "bg-white/15",
   cardBorder: "border-blue-400/50",
   cardShadow: "shadow-[0_0_30px_rgba(37,99,235,0.2)]",
@@ -109,8 +109,8 @@ const MEDRAX: ThemeColors = {
   logoIcon: "text-blue-300",
 };
 
-/** MCMicro selected — white text on deep purple */
-const MCMICRO: ThemeColors = {
+/** OncoPathology selected — white text on deep purple */
+const OncoPathology: ThemeColors = {
   cardBg: "bg-white/15",
   cardBorder: "border-purple-400/50",
   cardShadow: "shadow-[0_0_30px_rgba(139,92,246,0.2)]",
@@ -141,8 +141,8 @@ const MCMICRO: ThemeColors = {
 };
 
 const COLOR_MAP: Record<PipelineId, ThemeColors> = {
-  medrax: MEDRAX,
-  mcmicro: MCMICRO,
+  OncoRAX: OncoRAX,
+  OncoPathology: OncoPathology,
 };
 
 const PIPELINES: {
@@ -155,18 +155,18 @@ const PIPELINES: {
   icon: string;
 }[] = [
   {
-    id: "medrax",
-    label: "MedRAX — Radiology Report",
-    short: "MedRAX",
+    id: "OncoRAX",
+    label: "OncoRAX — Radiology Report",
+    short: "OncoRAX",
     desc: "Upload a chest X-ray image for automated radiology analysis, report generation, and clinical recommendations.",
     accept: ".png,.jpg,.jpeg",
     hint: "Accepts .jpg / .png X-ray images",
     icon: "M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z M15 12a3 3 0 11-6 0 3 3 0 016 0z",
   },
   {
-    id: "mcmicro",
-    label: "MCMicro — Spatial Proteomics",
-    short: "MCMicro",
+    id: "OncoPathology",
+    label: "OncoPathology — Spatial Proteomics",
+    short: "OncoPathology",
     desc: "Upload an OME-TIFF and a markers CSV to run segmentation, quantification, clustering, annotation, and RAG retrieval.",
     accept: ".tif,.tiff,.ome.tif,.ome.tiff,.csv",
     hint: "Requires .ome.tif + markers .csv",
@@ -176,8 +176,8 @@ const PIPELINES: {
 
 /** Orb color sets per pipeline */
 const ORB_COLORS: Record<PipelineId, [string, string, string]> = {
-  medrax: ["#2563eb", "#3b82f6", "#1d4ed8"],
-  mcmicro: ["#7c3aed", "#a855f7", "#6d28d9"],
+  OncoRAX: ["#2563eb", "#3b82f6", "#1d4ed8"],
+  OncoPathology: ["#7c3aed", "#a855f7", "#6d28d9"],
 };
 const ORB_NEUTRAL: [string, string, string] = ["#4a4a5a", "#3a3a4a", "#555565"];
 
@@ -207,8 +207,8 @@ export default function LandingPage({ onEnter, onViewPast }: Props) {
   const canRun = selected && files.length > 0;
 
   // Compute overlay opacities — selected = full, hovered = partial preview
-  const medraxOpacity = selected === "medrax" ? 1 : hovered === "medrax" && !selected ? 0.55 : 0;
-  const mcmicroOpacity = selected === "mcmicro" ? 1 : hovered === "mcmicro" && !selected ? 0.55 : 0;
+  const OncoRAXOpacity = selected === "OncoRAX" ? 1 : hovered === "OncoRAX" && !selected ? 0.55 : 0;
+  const OncoPathologyOpacity = selected === "OncoPathology" ? 1 : hovered === "OncoPathology" && !selected ? 0.55 : 0;
   const heroActive = activeVisual !== null;
 
   // Orb colors: follow active visual
@@ -218,8 +218,8 @@ export default function LandingPage({ onEnter, onViewPast }: Props) {
   return (
     <div className={`landing-page ${exiting ? "landing-exit" : "landing-enter"}`}>
       {/* Color overlay layers — opacity-driven for smooth transitions */}
-      <div className="landing-bg-layer landing-bg-medrax" style={{ opacity: medraxOpacity }} />
-      <div className="landing-bg-layer landing-bg-mcmicro" style={{ opacity: mcmicroOpacity }} />
+      <div className="landing-bg-layer landing-bg-OncoRAX" style={{ opacity: OncoRAXOpacity }} />
+      <div className="landing-bg-layer landing-bg-OncoPathology" style={{ opacity: OncoPathologyOpacity }} />
 
       {/* Animated background orbs — colors driven by inline styles */}
       <div className="landing-orb landing-orb-1" style={{ background: orbColors[0], opacity: orbOpacity }} />
@@ -309,20 +309,23 @@ export default function LandingPage({ onEnter, onViewPast }: Props) {
           </div>
         </div>
 
-        {/* View past analyses — subtle link */}
-        {selected && onViewPast && (
-          <div className="landing-fade-up" style={{ animationDelay: "0.05s" }}>
+        {/* View past analyses — visible only before selecting a pipeline */}
+        {onViewPast && !selected && (
+          <div className="landing-fade-up" style={{ animationDelay: "0.8s" }}>
             <button
               onClick={() => {
                 setExiting(true);
-                setTimeout(() => onViewPast(selected), 350);
+                setTimeout(() => onViewPast(selected ?? "OncoRAX"), 350);
               }}
-              className={`text-[11px] ${t.textSoft} hover:opacity-100 transition-all flex items-center gap-1.5 mx-auto mt-1`}
+              className="flex items-center gap-2 mx-auto px-4 py-2 rounded-xl border border-white/10 hover:border-white/25 bg-white/[0.04] hover:bg-white/[0.08] text-white/40 hover:text-white/70 text-xs transition-all duration-200"
             >
-              <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
               View past analyses
+              <svg className="w-3 h-3 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
             </button>
           </div>
         )}

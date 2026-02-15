@@ -11,9 +11,9 @@ conda activate biomni_e1
 
 This installs Python 3.11 and core packages (numpy, pandas, langchain, anthropic, claude-agent-sdk, etc.).
 
-## MCMICRO Tools (Docker)
+## OncoPathology Tools (Docker)
 
-MCMICRO pipeline tools run via Docker and are auto-pulled on first use. To pre-pull on Mac (ARM64):
+OncoPathology pipeline tools run via Docker and are auto-pulled on first use. To pre-pull on Mac (ARM64):
 
 ```bash
 docker pull labsyspharm/mcquant:arm64-local

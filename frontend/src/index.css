@@ -268,10 +268,10 @@ html {
   transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1);
   pointer-events: none;
 }
-.landing-bg-medrax {
+.landing-bg-OncoRAX {
   background: radial-gradient(ellipse at 50% 40%, #1e3a5f 0%, #0f1f3a 40%, #070d1a 100%);
 }
-.landing-bg-mcmicro {
+.landing-bg-OncoPathology {
   background: radial-gradient(ellipse at 50% 40%, #2e1065 0%, #1a0a3e 40%, #0c0518 100%);
 }
 

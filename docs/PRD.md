@@ -55,20 +55,20 @@ Create a production-grade clinical dashboard that feels like a real hospital sys
 
 **Steps:**
 1. Opens MedAgent Command Center
-2. Selects **MedRAX** agent from sidebar
+2. Selects **OncoRAX** agent from sidebar
 3. Views case header: Patient "John D.", Age 67, Chest X-Ray, Risk Score: HIGH
-4. MedRAX processes image → reasoning bubbles appear in left panel
+4. OncoRAX processes image → reasoning bubbles appear in left panel
 5. Toggles to **Doctor Summary** view
 6. Reviews structured report in right panel:
    - Findings: "Bilateral lower lobe opacities, consistent with pneumonia"
    - Impression: "Acute bacterial pneumonia, recommend antibiotics"
    - Differential: "Pneumonia vs. Atelectasis vs. Pleural effusion"
-7. Checks agent collaboration timeline: MedRAX → RAG (historical comparison) → Final report
-8. Reviews live logs: "MedRAX: Detecting opacities... RAG: Retrieving similar cases..."
+7. Checks agent collaboration timeline: OncoRAX → RAG (historical comparison) → Final report
+8. Reviews live logs: "OncoRAX: Detecting opacities... RAG: Retrieving similar cases..."
 9. Confirms diagnosis and proceeds to patient care
 
 **Acceptance Criteria:**
-- [ ] Agent selector clearly shows MedRAX as active
+- [ ] Agent selector clearly shows OncoRAX as active
 - [ ] Case header displays all required patient metadata
 - [ ] Reasoning bubbles appear sequentially with realistic medical terminology
 - [ ] Doctor summary toggle works and shows clinical-grade language
@@ -90,22 +90,22 @@ Create a production-grade clinical dashboard that feels like a real hospital sys
 
 **Steps:**
 1. Opens dashboard
-2. Selects **MCMicro** agent
+2. Selects **OncoPathology** agent
 3. Views case: Patient "Maria L.", Age 45, Pathology Study
-4. MCMicro begins cell annotation → logs show: "Annotating cell clusters... Classifying cell types..."
+4. OncoPathology begins cell annotation → logs show: "Annotating cell clusters... Classifying cell types..."
 5. Reviews pathology summary in right panel:
    - Findings: "1,247 cells annotated, 3 distinct clusters identified"
    - Impression: "Benign cell morphology, no malignant features"
    - Recommendations: "Routine follow-up in 6 months"
 6. Checks metrics panel: Agent accuracy: 94.2%, Confidence: 0.89
-7. Reviews collaboration timeline: MCMicro → RAG (historical pathology data)
+7. Reviews collaboration timeline: OncoPathology → RAG (historical pathology data)
 8. Exports report for clinical records
 
 **Acceptance Criteria:**
-- [ ] MCMicro agent interface shows cell annotation progress
+- [ ] OncoPathology agent interface shows cell annotation progress
 - [ ] Pathology summary uses appropriate medical terminology
 - [ ] Metrics display realistic accuracy and confidence scores
-- [ ] Timeline shows MCMicro → RAG collaboration
+- [ ] Timeline shows OncoPathology → RAG collaboration
 - [ ] All data appears clinically believable
 
 **Pain Points Addressed:**
@@ -130,7 +130,7 @@ Create a production-grade clinical dashboard that feels like a real hospital sys
    - Longitudinal trends: "Progressive improvement over 6 months"
    - Context-aware reasoning: "Based on patient history, recommend..."
 6. Checks retrieval confidence: 0.87
-7. Reviews agent collaboration: RAG → MedRAX (cross-referencing imaging)
+7. Reviews agent collaboration: RAG → OncoRAX (cross-referencing imaging)
 8. Uses insights for research publication
 
 **Acceptance Criteria:**
@@ -154,8 +154,8 @@ Create a production-grade clinical dashboard that feels like a real hospital sys
 **Description:** Agent selector with active state highlighting
 
 **Components:**
-- MedRAX (X-ray analysis)
-- MCMicro (Cell annotation)
+- OncoRAX (X-ray analysis)
+- OncoPathology (Cell annotation)
 - RAG Agent (Historical retrieval)
 
 **Acceptance Criteria:**
@@ -167,7 +167,7 @@ Create a production-grade clinical dashboard that feels like a real hospital sys
 - [ ] Professional, medical-grade appearance
 
 **Edge Cases:**
-- No agent selected → default to MedRAX
+- No agent selected → default to OncoRAX
 - Rapid clicking → debounced transitions
 
 ---
@@ -256,7 +256,7 @@ Create a production-grade clinical dashboard that feels like a real hospital sys
 **Components:**
 - Monospace font log entries
 - Timestamp per entry
-- Agent prefix (MedRAX:, MCMicro:, RAG:)
+- Agent prefix (OncoRAX:, OncoPathology:, RAG:)
 - Subtle animation (fade-in, no bounce)
 - Auto-scroll to latest
 
@@ -304,7 +304,7 @@ Create a production-grade clinical dashboard that feels like a real hospital sys
 
 **Components:**
 - Horizontal timeline
-- Agent nodes (MedRAX, MCMicro, RAG)
+- Agent nodes (OncoRAX, OncoPathology, RAG)
 - Animated transitions between agents
 - Causal sequencing indicators
 
@@ -326,8 +326,8 @@ Create a production-grade clinical dashboard that feels like a real hospital sys
 ### Visual Tone
 - **Dark Clinical Theme:** Deep slate/navy background (#0F172A, #1E293B)
 - **Accent Colors:**
-  - MedRAX → Cyan (#06B6D4)
-  - MCMicro → Amber (#F59E0B)
+  - OncoRAX → Cyan (#06B6D4)
+  - OncoPathology → Amber (#F59E0B)
   - RAG → Violet (#8B5CF6)
 - **No Excessive Gradients:** Subtle gradients only, no neon
 - **No Glow Effects:** Soft shadows only
@@ -472,8 +472,8 @@ The MVP is complete when:
 - Pathology Report 2: Malignant features detected
 
 ### Log Entries (10+ per agent)
-- MedRAX: "Detecting opacities...", "Analyzing lung fields...", etc.
-- MCMicro: "Annotating cell clusters...", "Classifying cell types...", etc.
+- OncoRAX: "Detecting opacities...", "Analyzing lung fields...", etc.
+- OncoPathology: "Annotating cell clusters...", "Classifying cell types...", etc.
 - RAG: "Embedding query...", "Retrieving historical cases...", etc.
 
 ### Time-Series Metrics
