@@ -2,6 +2,12 @@
 
 Run the complete MCMICRO spatial proteomics pipeline: probability mapping → segmentation → quantification.
 
+## IMPORTANT: Do NOT Dearray
+
+**Do NOT run TMA dearraying (Coreograph/UNetCoreograph) unless the user explicitly asks for it.**
+Process the full image directly through the pipeline. Dearraying splits a TMA into individual cores,
+which results in tiny per-core CSVs. Most users want whole-image quantification.
+
 ## CRITICAL: Long-Running Tasks
 
 **These tools run inside Docker/Singularity containers and process large images. They take 2–15+ minutes each.**

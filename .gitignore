@@ -28,6 +28,7 @@ Thumbs.db
 
 # Environment
 .env
+setup_local.sh
 
 # Node
 node_modules/

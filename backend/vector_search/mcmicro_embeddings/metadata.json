@@ -1,0 +1,59 @@
+{
+  "markers": [
+    "CD31",
+    "CD45",
+    "CD4",
+    "FOXP3",
+    "CD8",
+    "CD163",
+    "E_cadherin",
+    "SMA",
+    "Pan_CK",
+    "CD3"
+  ],
+  "marker_descriptions": {
+    "CD31": "Endothelial (vasculature)",
+    "CD45": "Pan-leukocyte",
+    "CD4": "Helper T cells",
+    "FOXP3": "Regulatory T cells",
+    "CD8": "Cytotoxic T cells",
+    "CD163": "M2 macrophages",
+    "E_cadherin": "Epithelial adhesion",
+    "SMA": "Smooth muscle / stroma",
+    "Pan_CK": "Pan-cytokeratin (epithelial)",
+    "CD3": "T cell lineage (CD3 complex)"
+  },
+  "embedding_dim_cell": 10,
+  "embedding_dim_tissue": 70,
+  "arcsinh_cofactor": 5.0,
+  "patient": {
+    "patient_id": "exemplar_pipeline1",
+    "arcsinh_cofactor": 5.0,
+    "zscore_means": [
+      5.734894819497908,
+      4.939958022156265,
+      5.726595623643322,
+      4.674175608222406,
+      5.865238516520194,
+      6.440386074070421,
+      6.268057825616751,
+      6.030513674585092,
+      3.419244986067436,
+      5.8132134558483095
+    ],
+    "zscore_stds": [
+      0.5637205258822527,
+      0.5974266856940932,
+      0.36451496049310894,
+      0.21099434562689875,
+      0.6103038976254561,
+      0.3213044959721881,
+      0.41390422511004854,
+      0.7869656464849373,
+      1.1952949338336702,
+      0.5044608626460273
+    ],
+    "total_cells": 29622,
+    "sampled_cells": 5000
+  }
+}
