@@ -40,10 +40,15 @@ def generate_embedding(text: str) -> List[float]:
     if not jina_api_key:
         raise ValueError("JINA_API_KEY environment variable is required for embeddings. No fallback available.")
     
-    # Use Jina v2 API
-    if jina_api_key:
+    # Use Jina v2 API with retry logic for rate limiting
+    import requests
+    import time
+    
+    max_retries = 5
+    retry_delay = 2  # Start with 2 seconds
+    
+    for attempt in range(max_retries):
         try:
-            import requests
             response = requests.post(
                 "https://api.jina.ai/v1/embeddings",
                 headers={
@@ -57,11 +62,34 @@ def generate_embedding(text: str) -> List[float]:
                 },
                 timeout=30
             )
+            
+            # Handle rate limiting (429)
+            if response.status_code == 429:
+                if attempt < max_retries - 1:
+                    wait_time = retry_delay * (2 ** attempt)  # Exponential backoff
+                    print(f"   Rate limited, waiting {wait_time}s before retry {attempt + 1}/{max_retries}...")
+                    time.sleep(wait_time)
+                    continue
+                else:
+                    raise Exception(f"Rate limit exceeded after {max_retries} attempts")
+            
             response.raise_for_status()
             result = response.json()
             return result["data"][0]["embedding"]
+        except requests.exceptions.HTTPError as e:
+            if e.response.status_code == 429 and attempt < max_retries - 1:
+                wait_time = retry_delay * (2 ** attempt)
+                print(f"   Rate limited, waiting {wait_time}s before retry {attempt + 1}/{max_retries}...")
+                time.sleep(wait_time)
+                continue
+            raise
         except Exception as e:
-            print(f"Warning: Jina API failed ({e}), falling back to sentence-transformers")
+            if attempt < max_retries - 1:
+                wait_time = retry_delay * (2 ** attempt)
+                print(f"   Error ({e}), waiting {wait_time}s before retry {attempt + 1}/{max_retries}...")
+                time.sleep(wait_time)
+                continue
+            raise ValueError(f"Jina API embedding generation failed after {max_retries} attempts: {e}")
     
     # No fallback - Jina API key is required
     raise ValueError("Jina API embedding generation failed. JINA_API_KEY is required.")
@@ -206,11 +234,21 @@ def main():
     
     try:
         # Create Elasticsearch client
-        es_client = Elasticsearch(
-            cloud_id=elastic_cloud_id,
-            api_key=elastic_api_key,
-            request_timeout=30
-        )
+        # Handle both Cloud ID and URL formats
+        if elastic_cloud_id.startswith('http'):
+            # If it's a URL, use hosts parameter instead
+            es_client = Elasticsearch(
+                hosts=[elastic_cloud_id],
+                api_key=elastic_api_key,
+                request_timeout=30
+            )
+        else:
+            # Use Cloud ID format
+            es_client = Elasticsearch(
+                cloud_id=elastic_cloud_id,
+                api_key=elastic_api_key,
+                request_timeout=30
+            )
         
         # Test connection
         if not es_client.ping():

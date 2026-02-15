@@ -258,6 +258,13 @@ def create_likelihood_heatmap(output_path: Path):
     if not HAS_VISUALIZATIONS:
         return
     
+    # Add parent directory to path for imports
+    import sys
+    from pathlib import Path as PathLib
+    script_dir = PathLib(__file__).parent.parent
+    if str(script_dir) not in sys.path:
+        sys.path.insert(0, str(script_dir))
+    
     from medagent.differential import LIKELIHOODS
     
     # Get cancer-relevant findings
