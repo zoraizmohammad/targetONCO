@@ -5,42 +5,23 @@ import type { PipelineReport, ReportStage, StageImage } from "../reportTemplates
 
 interface Props {
   reports: PipelineReport[];
-  /** Called whenever the user selects a different report */
-  onSelectReport?: (reportId: string) => void;
-  /** Externally-controlled active report ID */
-  activeReportId?: string | null;
 }
 
-export default function ReportDrawer({ reports, onSelectReport, activeReportId: externalActiveId }: Props) {
+export default function ReportDrawer({ reports }: Props) {
   const [open, setOpen] = useState(false);
-  const [internalActiveId, setInternalActiveId] = useState<string | null>(null);
   const [expandedImg, setExpandedImg] = useState<string | null>(null);
 
-  // Use external ID if provided, otherwise internal
-  const activeReportId = externalActiveId ?? internalActiveId;
-  const setActiveReportId = (id: string) => {
-    setInternalActiveId(id);
-    onSelectReport?.(id);
-  };
-
-  const hasReports = reports.length > 0;
-  const activeReport = reports.find((r) => r.id === activeReportId) ?? null;
+  const report = reports[0] ?? null;
 
   return (
     <>
       {/* ── Tab handle — always visible at bottom edge ───── */}
       <button
-        onClick={() => {
-          setOpen((v) => !v);
-          // Auto-select first report if none selected
-          if (!open && !activeReportId && reports.length > 0) {
-            setActiveReportId(reports[0].id);
-          }
-        }}
+        onClick={() => setOpen((v) => !v)}
         className={`
           flex items-center justify-center gap-2 w-full py-2.5 border-t border-border
           bg-surface hover:bg-surface-1 transition-colors text-xs font-medium shrink-0
-          ${hasReports ? "text-accent" : "text-fg-muted"}
+          ${report ? "text-accent" : "text-fg-muted"}
         `}
       >
         <svg
@@ -52,59 +33,18 @@ export default function ReportDrawer({ reports, onSelectReport, activeReportId: 
         >
           <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
         </svg>
-        <span>
-          {hasReports ? "Pipeline Reports" : "Reports"}
-          {hasReports && (
-            <span className="ml-1.5 px-1.5 py-0.5 rounded-full bg-accent/15 text-accent text-[10px]">
-              {reports.length}
-            </span>
-          )}
-        </span>
+        <span>Pipeline Report</span>
       </button>
 
       {/* ── Drawer body ────────────────────────────────────── */}
       {open && (
         <div className="border-t border-border bg-surface overflow-hidden flex flex-col" style={{ maxHeight: "85vh" }}>
-          {/* Report list (clickable titles) */}
-          <div className="flex gap-0 border-b border-border bg-surface shrink-0 overflow-x-auto px-2">
-            {reports.map((report) => (
-              <button
-                key={report.id}
-                onClick={() => setActiveReportId(report.id)}
-                className={`
-                  px-4 py-2.5 text-xs font-medium transition-colors whitespace-nowrap relative
-                  ${activeReportId === report.id ? "text-accent" : "text-fg-muted hover:text-fg-2"}
-                `}
-              >
-                <span className="flex items-center gap-1.5">
-                  <svg className="w-3 h-3 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
-                  </svg>
-                  {report.title}
-                </span>
-                {activeReportId === report.id && (
-                  <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-accent rounded-full" />
-                )}
-              </button>
-            ))}
-
-            {!hasReports && (
-              <span className="px-4 py-2.5 text-xs text-fg-muted italic">
-                No reports yet -- run a pipeline to generate one
-              </span>
-            )}
-          </div>
-
-          {/* Active report content */}
           <div className="flex-1 overflow-y-auto min-h-0">
-            {activeReport ? (
-              <ReportContent
-                report={activeReport}
-                onImageClick={setExpandedImg}
-              />
+            {report ? (
+              <ReportContent report={report} onImageClick={setExpandedImg} />
             ) : (
               <div className="flex items-center justify-center py-12 text-fg-muted text-xs opacity-50">
-                Select a report to view
+                No report available — run a pipeline to generate one
               </div>
             )}
           </div>
@@ -187,7 +127,6 @@ function ReportContent({
       {report.stages.map((stage) => {
         const isCollapsed = collapsedStages.has(stage.id);
         const imageCount = stage.images.length;
-
         return (
           <StageSection
             key={stage.id}
@@ -219,27 +158,19 @@ function StageSection({
 }) {
   return (
     <div className="rounded-xl border border-border overflow-hidden">
-      {/* Clickable stage header */}
       <button
         onClick={onToggle}
         className="w-full flex items-center gap-3 px-5 py-3.5 bg-surface-1 hover:bg-surface-2 transition-colors text-left"
       >
-        {/* Stage number badge */}
         <span className="flex items-center justify-center w-6 h-6 rounded-full bg-accent-2/15 text-accent-2 text-[11px] font-bold shrink-0">
           {stage.stageNumber}
         </span>
-
-        {/* Title + description */}
         <div className="flex-1 min-w-0">
           <h4 className="text-xs font-semibold text-fg">{stage.title}</h4>
           {isCollapsed && (
-            <p className="text-[10px] text-fg-muted truncate mt-0.5">
-              {stage.description}
-            </p>
+            <p className="text-[10px] text-fg-muted truncate mt-0.5">{stage.description}</p>
           )}
         </div>
-
-        {/* Item count + chevron */}
         <div className="flex items-center gap-2 shrink-0">
           {imageCount > 0 && (
             <span className="px-2 py-0.5 rounded-full bg-surface-3 text-fg-muted text-[10px]">
@@ -248,40 +179,24 @@ function StageSection({
           )}
           <svg
             className={`w-3.5 h-3.5 text-fg-muted transition-transform ${isCollapsed ? "" : "rotate-180"}`}
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            strokeWidth={2}
+            fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}
           >
             <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
           </svg>
         </div>
       </button>
 
-      {/* Expandable content */}
       {!isCollapsed && (
         <div className="px-5 py-4 bg-surface space-y-3">
-          <p className="text-[11px] text-fg-2 leading-relaxed">
-            {stage.description}
-          </p>
-
-          {/* Image grid (regular images) */}
+          <p className="text-[11px] text-fg-2 leading-relaxed">{stage.description}</p>
           {stage.images.filter((i) => i.type !== "html").length > 0 && (
-            <ImageGrid
-              images={stage.images.filter((i) => i.type !== "html")}
-              onImageClick={onImageClick}
-            />
+            <ImageGrid images={stage.images.filter((i) => i.type !== "html")} onImageClick={onImageClick} />
           )}
-
-          {/* Interactive HTML views */}
           {stage.images.filter((i) => i.type === "html").length > 0 && (
             <HtmlViewCards items={stage.images.filter((i) => i.type === "html")} />
           )}
-
           {stage.images.length === 0 && (
-            <p className="text-[10px] text-fg-muted italic py-2">
-              No images yet for this stage
-            </p>
+            <p className="text-[10px] text-fg-muted italic py-2">No images yet for this stage</p>
           )}
         </div>
       )}
@@ -290,44 +205,26 @@ function StageSection({
 }
 
 /* ── Interactive HTML view cards ──────────────────────── */
-
-/** Virtual size the iframe renders at before being scaled down */
 const PREVIEW_W = 1440;
 const PREVIEW_H = 900;
-/** Visible preview height in the card */
 const PREVIEW_VISIBLE_H = 220;
 
 function HtmlViewCards({ items }: { items: StageImage[] }) {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
       {items.map((item, i) => (
-        <div
-          key={`${item.src}-${i}`}
-          className="rounded-xl border border-border bg-surface-1 overflow-hidden flex flex-col"
-        >
-          {/* Zoomed-out, non-interactive preview thumbnail */}
-          <div
-            className="relative w-full bg-black overflow-hidden"
-            style={{ height: PREVIEW_VISIBLE_H }}
-          >
+        <div key={`${item.src}-${i}`} className="rounded-xl border border-border bg-surface-1 overflow-hidden flex flex-col">
+          <div className="relative w-full bg-black overflow-hidden" style={{ height: PREVIEW_VISIBLE_H }}>
             <iframe
               src={item.src}
               title={item.caption}
               className="absolute top-0 left-0 border-0 origin-top-left"
-              style={{
-                width: PREVIEW_W,
-                height: PREVIEW_H,
-                transform: `scale(${PREVIEW_VISIBLE_H / PREVIEW_H})`,
-                pointerEvents: "none",
-              }}
+              style={{ width: PREVIEW_W, height: PREVIEW_H, transform: `scale(${PREVIEW_VISIBLE_H / PREVIEW_H})`, pointerEvents: "none" }}
               tabIndex={-1}
               sandbox="allow-scripts allow-same-origin"
             />
-            {/* Overlay blocks all mouse events */}
             <div className="absolute inset-0 z-10" />
           </div>
-
-          {/* Caption + Open Full View link */}
           <div className="px-4 py-2.5 flex items-center justify-between border-t border-border">
             <div className="min-w-0">
               <p className="text-xs font-semibold text-fg truncate">{item.caption}</p>
@@ -337,8 +234,7 @@ function HtmlViewCards({ items }: { items: StageImage[] }) {
               href={item.src}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg shrink-0
-                bg-accent/15 hover:bg-accent/25 text-[11px] font-medium text-accent transition-colors"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg shrink-0 bg-accent/15 hover:bg-accent/25 text-[11px] font-medium text-accent transition-colors"
             >
               <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
@@ -352,21 +248,12 @@ function HtmlViewCards({ items }: { items: StageImage[] }) {
   );
 }
 
-/* ── Image grid for a stage ───────────────────────────── */
-function ImageGrid({
-  images,
-  onImageClick,
-}: {
-  images: StageImage[];
-  onImageClick: (src: string) => void;
-}) {
-  // 1 image: full width. 2: side by side. 3+: 2-col grid
+/* ── Image grid ───────────────────────────────────────── */
+function ImageGrid({ images, onImageClick }: { images: StageImage[]; onImageClick: (src: string) => void }) {
   const gridClass =
-    images.length === 1
-      ? "grid grid-cols-1"
-      : images.length === 2
-        ? "grid grid-cols-2 gap-3"
-        : "grid grid-cols-2 xl:grid-cols-3 gap-3";
+    images.length === 1 ? "grid grid-cols-1"
+    : images.length === 2 ? "grid grid-cols-2 gap-3"
+    : "grid grid-cols-2 xl:grid-cols-3 gap-3";
 
   return (
     <div className={gridClass}>
@@ -376,17 +263,10 @@ function ImageGrid({
           className="group rounded-xl border border-border bg-surface-1 overflow-hidden cursor-pointer hover:border-accent/40 transition-all hover:shadow-lg hover:shadow-accent/5"
           onClick={() => onImageClick(img.src)}
         >
-          <img
-            src={img.src}
-            alt={img.caption}
-            className="w-full h-auto"
-            loading="lazy"
-          />
+          <img src={img.src} alt={img.caption} className="w-full h-auto" loading="lazy" />
           <div className="px-3 py-2 text-[10px] text-fg-muted border-t border-border flex items-center justify-between">
             <span className="truncate">{img.caption}</span>
-            <span className="text-fg-muted opacity-0 group-hover:opacity-100 transition-opacity shrink-0 ml-2">
-              Expand
-            </span>
+            <span className="text-fg-muted opacity-0 group-hover:opacity-100 transition-opacity shrink-0 ml-2">Expand</span>
           </div>
         </div>
       ))}

@@ -13,13 +13,12 @@ import { useState } from "react";
 import type { PipelineReport, StageImage } from "../reportTemplates";
 import ReportDrawer from "./ReportDrawer";
 import AskableInsight from "./AskableInsight";
+import type { InsightContext } from "./AskableInsight";
 
 interface Props {
   reports: PipelineReport[];
-  onAskAgent: (context: string) => void;
+  onAskAgent: (ctx: InsightContext) => void;
   pipelineRunning?: boolean;
-  onSelectReport?: (reportId: string) => void;
-  activeReportId?: string | null;
 }
 
 /** Collect patient-friendly images from reports (skip empty stages) */
@@ -35,7 +34,7 @@ function collectImages(reports: PipelineReport[]): { src: string; caption: strin
   return imgs;
 }
 
-export default function PatientInsightsPanel({ reports, onAskAgent, pipelineRunning = false, onSelectReport, activeReportId }: Props) {
+export default function PatientInsightsPanel({ reports, onAskAgent, pipelineRunning = false }: Props) {
   const [showFullSummary, setShowFullSummary] = useState(false);
   const [showVisuals, setShowVisuals] = useState(false);
   const [expandedImg, setExpandedImg] = useState<string | null>(null);
@@ -77,6 +76,7 @@ export default function PatientInsightsPanel({ reports, onAskAgent, pipelineRunn
 
         {/* Status card */}
         <AskableInsight
+          label="Analysis Status"
           context="Can you explain what the analysis of my tissue sample found? 3,520 cells were examined — what does that mean?"
           onAsk={onAskAgent}
         >
@@ -109,6 +109,7 @@ export default function PatientInsightsPanel({ reports, onAskAgent, pipelineRunn
           </h3>
           <div className="space-y-4">
             <AskableInsight
+              label="Cell Types"
               context="What does it mean that three types of cells were found — structural (68%), surface lining (18%), and immune (14%)? Is this normal?"
               onAsk={onAskAgent}
             >
@@ -119,6 +120,7 @@ export default function PatientInsightsPanel({ reports, onAskAgent, pipelineRunn
               />
             </AskableInsight>
             <AskableInsight
+              label="Immune Activity"
               context="I see that 14% of cells are immune cells (macrophages). What are macrophages and what does immune system activity in my tissue mean?"
               onAsk={onAskAgent}
             >
@@ -129,6 +131,7 @@ export default function PatientInsightsPanel({ reports, onAskAgent, pipelineRunn
               />
             </AskableInsight>
             <AskableInsight
+              label="Tissue Structure"
               context="The results mention that immune cells are found around clusters of other cells. What does this tissue structure pattern mean?"
               onAsk={onAskAgent}
             >
@@ -183,7 +186,7 @@ export default function PatientInsightsPanel({ reports, onAskAgent, pipelineRunn
                       <div className="px-3 py-2 text-[10px] text-fg-muted border-t border-border flex items-center justify-between">
                         <span>{img.caption}</span>
                         <button
-                          onClick={(e) => { e.stopPropagation(); onAskAgent(`What does this image show? Image: "${img.caption}"`); }}
+                          onClick={(e) => { e.stopPropagation(); onAskAgent({ label: img.caption, context: `What does this image show? Image: "${img.caption}"` }); }}
                           className="opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center gap-1 px-2 py-0.5 rounded-full bg-accent text-white text-[9px] font-medium"
                         >
                           <svg className="w-2.5 h-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -202,6 +205,7 @@ export default function PatientInsightsPanel({ reports, onAskAgent, pipelineRunn
 
         {/* What happens next */}
         <AskableInsight
+          label="Next Steps"
           context="What are the next steps after my tissue analysis is complete? What should I expect at my next appointment?"
           onAsk={onAskAgent}
         >
@@ -230,18 +234,21 @@ export default function PatientInsightsPanel({ reports, onAskAgent, pipelineRunn
           </h3>
           <div className="space-y-3">
             <AskableInsight
+              label="Spatial Proteomics"
               context="What is spatial proteomics and how does it work? How is it different from a regular biopsy?"
               onAsk={onAskAgent}
             >
               <FactCard text="This analysis used spatial proteomics — a technology that can identify proteins on the surface of individual cells and map where they are in your tissue." />
             </AskableInsight>
             <AskableInsight
+              label="Immune Cells Info"
               context="Is it normal to have immune cells in tissue? What do the types and amounts of immune cells tell my doctor?"
               onAsk={onAskAgent}
             >
               <FactCard text="Having immune cells in your tissue is completely normal. Your doctor uses the specific type and amount to inform your care plan." />
             </AskableInsight>
             <AskableInsight
+              label="Protein Markers"
               context="What are the 19 protein markers that were tested? What can they tell us about my tissue?"
               onAsk={onAskAgent}
             >
@@ -310,7 +317,7 @@ export default function PatientInsightsPanel({ reports, onAskAgent, pipelineRunn
       )}
 
       {/* ── Report drawer at bottom ──────────────────────── */}
-      <ReportDrawer reports={reports} onSelectReport={onSelectReport} activeReportId={activeReportId} />
+      <ReportDrawer reports={reports} />
 
       {/* ── Lightbox ─────────────────────────────────────── */}
       {expandedImg && (

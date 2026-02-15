@@ -14,26 +14,22 @@ import { useState } from "react";
 import type { PipelineReport } from "../reportTemplates";
 import ReportDrawer from "./ReportDrawer";
 import AskableInsight from "./AskableInsight";
+import type { InsightContext } from "./AskableInsight";
 
 interface Props {
   reports: PipelineReport[];
-  onAskAgent: (context: string) => void;
+  onAskAgent: (ctx: InsightContext) => void;
   pipelineRunning?: boolean;
-  onSelectReport?: (reportId: string) => void;
-  activeReportId?: string | null;
 }
 
 /* ── Static data from cancer4_full_report.json ─────────── */
 
 const FINDINGS = [
-  { name: "Opacity", location: null, confidence: 0.8 },
-  { name: "Opacities", location: "mediastinum", confidence: 0.8 },
-  { name: "Atelectasis", location: null, confidence: 0.8 },
-  { name: "Atelectasis", location: null, confidence: 0.8 },
-  { name: "Mass", location: null, confidence: 0.8 },
-  { name: "Mass", location: null, confidence: 0.8 },
-  { name: "Nodule", location: null, confidence: 0.8 },
-  { name: "Nodule", location: null, confidence: 0.8 },
+  { name: "Opacity", location: null, confidence: 0.8, count: 1 },
+  { name: "Opacities", location: "mediastinum", confidence: 0.8, count: 1 },
+  { name: "Atelectasis", location: null, confidence: 0.8, count: 2 },
+  { name: "Mass", location: null, confidence: 0.8, count: 2 },
+  { name: "Nodule", location: null, confidence: 0.8, count: 2 },
 ];
 
 const IMPRESSION =
@@ -52,7 +48,7 @@ const RECOMMENDATIONS =
   "heart size, pneumothorax, mediastinal shift.";
 
 const DIFFERENTIAL = [
-  { condition: "Mass/Nodule", probability: 0.9998, supporting: ["opacity", "mass", "mass", "nodule", "nodule"] },
+  { condition: "Mass/Nodule", probability: 0.9998, supporting: ["opacity", "mass", "nodule"] },
   { condition: "Atelectasis", probability: 0.0001, supporting: ["opacity"] },
   { condition: "Pleural Effusion", probability: 0.0, supporting: [] },
   { condition: "Pulmonary Edema", probability: 0.0, supporting: ["opacity"] },
@@ -80,7 +76,7 @@ const VIZ_IMAGES = [
 
 type Tab = "findings" | "differential" | "comparisons" | "visualizations";
 
-export default function MedraxInsightsPanel({ reports, onAskAgent, pipelineRunning = false, onSelectReport, activeReportId }: Props) {
+export default function MedraxInsightsPanel({ reports, onAskAgent, pipelineRunning = false }: Props) {
   const [activeTab, setActiveTab] = useState<Tab>("findings");
   const [expandedImg, setExpandedImg] = useState<string | null>(null);
 
@@ -109,7 +105,7 @@ export default function MedraxInsightsPanel({ reports, onAskAgent, pipelineRunni
             <p className="text-[11px] text-fg-muted mt-0.5">cancer4.png — Chest X-ray Analysis</p>
           </div>
           <span className="text-[10px] text-fg-muted bg-surface-2 px-2 py-1 rounded-full">
-            8 findings &middot; 80% confidence
+            5 unique findings &middot; 80% confidence
           </span>
         </div>
 
@@ -158,7 +154,7 @@ export default function MedraxInsightsPanel({ reports, onAskAgent, pipelineRunni
       )}
 
       {/* Report drawer */}
-      {reports.length > 0 && <ReportDrawer reports={reports} onSelectReport={onSelectReport} activeReportId={activeReportId} />}
+      {reports.length > 0 && <ReportDrawer reports={reports} />}
 
       {/* Lightbox */}
       {expandedImg && (
@@ -177,11 +173,12 @@ export default function MedraxInsightsPanel({ reports, onAskAgent, pipelineRunni
    FINDINGS TAB
    ═══════════════════════════════════════════════════════ */
 
-function FindingsTab({ onAsk }: { onAsk: (c: string) => void }) {
+function FindingsTab({ onAsk }: { onAsk: (c: InsightContext) => void }) {
   return (
     <>
       {/* Impression banner */}
       <AskableInsight
+        label="Impression"
         context={`Tell me more about this impression: "${IMPRESSION}" — what additional imaging would you recommend?`}
         onAsk={onAsk}
       >
@@ -209,6 +206,7 @@ function FindingsTab({ onAsk }: { onAsk: (c: string) => void }) {
         {FINDINGS.map((f, i) => (
           <AskableInsight
             key={i}
+            label={f.name}
             context={`What does "${f.name}" finding mean${f.location ? ` in the ${f.location}` : ""}? Confidence is ${Math.round(f.confidence * 100)}%. What are the clinical implications?`}
             onAsk={onAsk}
           >
@@ -216,6 +214,11 @@ function FindingsTab({ onAsk }: { onAsk: (c: string) => void }) {
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-semibold text-fg">{f.name}</span>
+                  {f.count > 1 && (
+                    <span className="text-[10px] text-accent font-medium bg-accent/10 px-1.5 py-0.5 rounded">
+                      ×{f.count}
+                    </span>
+                  )}
                   {f.location && (
                     <span className="text-[10px] text-fg-muted bg-surface-2 px-1.5 py-0.5 rounded">
                       {f.location}
@@ -241,6 +244,7 @@ function FindingsTab({ onAsk }: { onAsk: (c: string) => void }) {
 
       {/* Recommendations */}
       <AskableInsight
+        label="Recommendations"
         context={`Explain the recommended follow-up: "${RECOMMENDATIONS}" — what tests should be prioritized?`}
         onAsk={onAsk}
       >
@@ -262,7 +266,7 @@ function FindingsTab({ onAsk }: { onAsk: (c: string) => void }) {
    DIFFERENTIAL TAB
    ═══════════════════════════════════════════════════════ */
 
-function DifferentialTab({ onAsk }: { onAsk: (c: string) => void }) {
+function DifferentialTab({ onAsk }: { onAsk: (c: InsightContext) => void }) {
   return (
     <div className="space-y-2">
       <h3 className="text-xs font-semibold text-fg-muted uppercase tracking-wider mb-3">
@@ -271,6 +275,7 @@ function DifferentialTab({ onAsk }: { onAsk: (c: string) => void }) {
       {DIFFERENTIAL.map((d, i) => (
         <AskableInsight
           key={i}
+          label={d.condition}
           context={`Tell me more about the differential diagnosis "${d.condition}" with probability ${(d.probability * 100).toFixed(2)}%. What does this mean clinically?`}
           onAsk={onAsk}
         >
@@ -310,7 +315,7 @@ function DifferentialTab({ onAsk }: { onAsk: (c: string) => void }) {
    COMPARISONS TAB
    ═══════════════════════════════════════════════════════ */
 
-function ComparisonsTab({ onAsk }: { onAsk: (c: string) => void }) {
+function ComparisonsTab({ onAsk }: { onAsk: (c: InsightContext) => void }) {
   return (
     <div className="space-y-3">
       <h3 className="text-xs font-semibold text-fg-muted uppercase tracking-wider mb-3">
@@ -319,6 +324,7 @@ function ComparisonsTab({ onAsk }: { onAsk: (c: string) => void }) {
       {RETRIEVAL_CARDS.map((c, i) => (
         <AskableInsight
           key={i}
+          label={`Case ${c.caseId}`}
           context={`Tell me more about the comparison with Case ${c.caseId} (similarity ${(c.similarity * 100).toFixed(1)}%). Key differences: ${c.diffs.join("; ")}. What does this comparison tell us?`}
           onAsk={onAsk}
         >
@@ -353,7 +359,7 @@ function VisualizationsTab({
   expandedImg,
   setExpandedImg,
 }: {
-  onAsk: (c: string) => void;
+  onAsk: (c: InsightContext) => void;
   expandedImg: string | null;
   setExpandedImg: (v: string | null) => void;
 }) {
@@ -366,6 +372,7 @@ function VisualizationsTab({
         {VIZ_IMAGES.map((img, i) => (
           <AskableInsight
             key={i}
+            label={img.caption}
             context={`Explain this visualization: "${img.caption}" — what does it show about the patient's X-ray findings?`}
             onAsk={onAsk}
           >

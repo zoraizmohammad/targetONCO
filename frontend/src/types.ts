@@ -122,6 +122,21 @@ export type AgentStatus = "idle" | "thinking" | "executing" | "done" | "error";
 
 export type ViewMode = "doctor" | "patient";
 
+/** A single analysis tab — each has its own chat, terminal, insights, and report */
+export interface AnalysisSession {
+  id: string;
+  name: string;               // empty string = unnamed (must name before switching away)
+  pipeline: PipelineId;
+  running: boolean;            // true = pipeline still executing
+  messages: Message[];
+  terminalLines: string[];
+  artifacts: Artifact[];
+  chatStatus: AgentStatus;
+  /** Report ID (references a PipelineReport from reportTemplates) */
+  reportId: string | null;
+  createdAt: number;
+}
+
 // --- Report ---
 
 export interface ReportSection {

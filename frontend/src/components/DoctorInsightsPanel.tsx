@@ -15,15 +15,14 @@ import type { Artifact, PipelineConfig } from "../types";
 import type { PipelineReport } from "../reportTemplates";
 import ReportDrawer from "./ReportDrawer";
 import AskableInsight from "./AskableInsight";
+import type { InsightContext } from "./AskableInsight";
 
 interface Props {
   artifacts: Artifact[];
   pipeline: PipelineConfig;
   reports: PipelineReport[];
-  onAskAgent: (context: string) => void;
+  onAskAgent: (ctx: InsightContext) => void;
   pipelineRunning?: boolean;
-  onSelectReport?: (reportId: string) => void;
-  activeReportId?: string | null;
 }
 
 type Tab = "findings" | "biomarkers" | "pipeline" | "data";
@@ -59,7 +58,7 @@ const CLINICAL_RECS = [
   { priority: "low" as const, text: "SMA+ CAF population suggests potential TGF-β pathway involvement" },
 ];
 
-export default function DoctorInsightsPanel({ artifacts, pipeline, reports, onAskAgent, pipelineRunning = false, onSelectReport, activeReportId }: Props) {
+export default function DoctorInsightsPanel({ artifacts, pipeline, reports, onAskAgent, pipelineRunning = false }: Props) {
   const [activeTab, setActiveTab] = useState<Tab>("findings");
   const [expandedImg, setExpandedImg] = useState<string | null>(null);
 
@@ -137,7 +136,7 @@ export default function DoctorInsightsPanel({ artifacts, pipeline, reports, onAs
       )}
 
       {/* ── Report drawer at bottom ──────────────────────── */}
-      <ReportDrawer reports={reports} onSelectReport={onSelectReport} activeReportId={activeReportId} />
+      <ReportDrawer reports={reports} />
 
       {/* ── Lightbox ─────────────────────────────────────── */}
       {expandedImg && (
@@ -157,11 +156,11 @@ export default function DoctorInsightsPanel({ artifacts, pipeline, reports, onAs
    FINDINGS TAB
    ═══════════════════════════════════════════════════════ */
 
-function FindingsTab({ onAsk }: { onAsk: (ctx: string) => void }) {
+function FindingsTab({ onAsk }: { onAsk: (ctx: InsightContext) => void }) {
   return (
     <div className="space-y-5">
       {/* Tissue classification banner */}
-      <AskableInsight context="Tell me more about the tissue classification 'Mixed Tumor Type' — what does moderate confidence mean and what additional markers would clarify the diagnosis?" onAsk={onAsk}>
+      <AskableInsight label="Tissue Classification" context="Tell me more about the tissue classification 'Mixed Tumor Type' — what does moderate confidence mean and what additional markers would clarify the diagnosis?" onAsk={onAsk}>
         <div className="bg-amber-500/10 border border-amber-500/20 rounded-xl p-4">
           <div className="flex items-start gap-3">
             <svg className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -192,6 +191,7 @@ function FindingsTab({ onAsk }: { onAsk: (ctx: string) => void }) {
           {CELL_POPULATIONS.map((pop) => (
             <AskableInsight
               key={pop.name}
+              label={pop.name}
               context={`Explain the ${pop.name} cell population (${pop.pct}%, ${pop.count.toLocaleString()} cells). Markers: ${pop.markers}.${pop.flag ? ` Flag: ${pop.flag}.` : ""} What does this mean clinically?`}
               onAsk={onAsk}
             >
@@ -229,6 +229,7 @@ function FindingsTab({ onAsk }: { onAsk: (ctx: string) => void }) {
           {SPATIAL_FINDINGS.map((f) => (
             <AskableInsight
               key={f.title}
+              label={f.title}
               context={`Explain the spatial finding "${f.title}": ${f.detail} What is the clinical significance?`}
               onAsk={onAsk}
             >
@@ -253,6 +254,7 @@ function FindingsTab({ onAsk }: { onAsk: (ctx: string) => void }) {
           {CLINICAL_RECS.map((rec, i) => (
             <AskableInsight
               key={i}
+              label={`Recommendation — ${rec.priority}`}
               context={`Tell me more about this recommendation: "${rec.text}" (priority: ${rec.priority}). Why is this recommended and what would the next steps be?`}
               onAsk={onAsk}
             >
@@ -274,7 +276,7 @@ function FindingsTab({ onAsk }: { onAsk: (ctx: string) => void }) {
    BIOMARKERS TAB
    ═══════════════════════════════════════════════════════ */
 
-function BiomarkersTab({ onAsk }: { onAsk: (ctx: string) => void }) {
+function BiomarkersTab({ onAsk }: { onAsk: (ctx: InsightContext) => void }) {
   return (
     <div className="space-y-5">
       <div className="bg-surface-1 rounded-xl border border-border p-5">
@@ -289,6 +291,7 @@ function BiomarkersTab({ onAsk }: { onAsk: (ctx: string) => void }) {
           {BIOMARKER_FLAGS.map((b) => (
             <AskableInsight
               key={b.marker}
+              label={`${b.marker} Biomarker`}
               context={`Tell me about the ${b.marker} biomarker: "${b.finding}" — significance: "${b.significance}" (severity: ${b.severity}). What does this mean for diagnosis and treatment?`}
               onAsk={onAsk}
             >
@@ -326,7 +329,7 @@ function BiomarkersTab({ onAsk }: { onAsk: (ctx: string) => void }) {
             return (
               <span
                 key={m}
-                onClick={() => onAsk(`Tell me about the ${m} marker — what does it indicate and what were the findings from this analysis?`)}
+                onClick={() => onAsk({ label: `${m} Marker`, context: `Tell me about the ${m} marker — what does it indicate and what were the findings from this analysis?` })}
                 className={`px-2.5 py-1 rounded-full text-[11px] font-mono border cursor-pointer hover:ring-1 hover:ring-accent/40 transition-all ${
                   flagged
                     ? flagged.severity === "high"
