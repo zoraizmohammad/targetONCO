@@ -6,6 +6,7 @@ Filters Mass/Nodule cases, creates curated corpus, and computes priors.
 """
 
 import os
+import sys
 import json
 import shutil
 import random
@@ -164,6 +165,40 @@ def compute_dataset_priors(df: pd.DataFrame) -> Dict[str, float]:
 # MAIN SCRIPT
 # =========================
 
+def download_dataset_if_needed():
+    """Attempt to download dataset if missing."""
+    print(f"\n📥 Dataset not found. Attempting to download...")
+    
+    # Check if download script exists
+    download_script = Path(__file__).parent / "download_nih_dataset.py"
+    if not download_script.exists():
+        print("   Download script not found. Please download manually.")
+        return False
+    
+    # Try to run download script
+    import subprocess
+    try:
+        result = subprocess.run(
+            [sys.executable, str(download_script)],
+            capture_output=True,
+            text=True,
+            timeout=300  # 5 minute timeout
+        )
+        if result.returncode == 0:
+            print("✅ Dataset downloaded successfully!")
+            return CSV_PATH.exists()
+        else:
+            print(f"⚠️  Download script returned error:")
+            print(result.stderr)
+            return False
+    except subprocess.TimeoutExpired:
+        print("⚠️  Download timed out. Please run download script manually.")
+        return False
+    except Exception as e:
+        print(f"⚠️  Could not run download script: {e}")
+        return False
+
+
 def main():
     print("="*60)
     print("NIH ChestX-ray14 Cancer Subset Preparation")
@@ -172,30 +207,37 @@ def main():
     if not CSV_PATH.exists():
         print(f"\n⚠️  Warning: CSV file not found at {CSV_PATH}")
         print("   This script requires the NIH ChestX-ray14 dataset.")
-        print("   Download from: https://www.kaggle.com/datasets/nih-chest-xrays/data")
-        print("   Place Data_Entry_2017.csv in ./nih/ directory")
-        print("\n   For now, creating default priors file without dataset...")
         
-        # Create default priors with boosted Mass/Nodule
-        OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-        default_priors = {
-            "Normal": 0.25,
-            "Pneumonia": 0.18,
-            "Atelectasis": 0.12,
-            "Pleural Effusion": 0.08,
-            "Pneumothorax": 0.04,
-            "Cardiomegaly": 0.07,
-            "Pulmonary Edema": 0.06,
-            "Mass/Nodule": 0.20,  # Boosted for cancer detection
-        }
-        
-        priors_path = OUTPUT_DIR / "differential_priors.json"
-        with open(priors_path, "w") as f:
-            json.dump(default_priors, f, indent=2)
-        
-        print(f"✅ Created default priors file: {priors_path}")
-        print("   Mass/Nodule prior set to 0.20 (boosted for cancer detection)")
-        return
+        # Try to download automatically
+        if not download_dataset_if_needed():
+            print("\n   Manual download instructions:")
+            print("   1. Run: python scripts/download_nih_dataset.py")
+            print("   2. Or download from: https://www.kaggle.com/datasets/nih-chest-xrays/data")
+            print("   3. Place Data_Entry_2017.csv in ./nih/ directory")
+            print("\n   For now, creating default priors file without dataset...")
+            
+            # Create default priors with boosted Mass/Nodule
+            OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+            default_priors = {
+                "Normal": 0.25,
+                "Pneumonia": 0.18,
+                "Atelectasis": 0.12,
+                "Pleural Effusion": 0.08,
+                "Pneumothorax": 0.04,
+                "Cardiomegaly": 0.07,
+                "Pulmonary Edema": 0.06,
+                "Mass/Nodule": 0.20,  # Boosted for cancer detection
+            }
+            
+            priors_path = OUTPUT_DIR / "differential_priors.json"
+            with open(priors_path, "w") as f:
+                json.dump(default_priors, f, indent=2)
+            
+            print(f"✅ Created default priors file: {priors_path}")
+            print("   Mass/Nodule prior set to 0.20 (boosted for cancer detection)")
+            print("\n   ⚠️  Note: Using default priors. For better accuracy,")
+            print("      download the dataset and re-run this script.")
+            return
     
     print(f"\n📊 Loading dataset from {CSV_PATH}...")
     try:
@@ -353,4 +395,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
