@@ -1,8 +1,37 @@
-# TargetONCO: Turning Weeks of Cancer Analysis into Minutes
+<div align="center">
+
+# targetONCO
+
+### Turning weeks of cancer analysis into minutes
+
+[![Domain](https://img.shields.io/badge/Domain-Precision%20Oncology-C2185B?style=flat-square)](#overview)
+[![Agentic AI](https://img.shields.io/badge/Architecture-Agentic%20AI-6E56CF?style=flat-square)](#system-architecture)
+[![Built on Biomni](https://img.shields.io/badge/Built%20on-Biomni-1F6B66?style=flat-square)](https://github.com/snap-stanford/biomni)
+[![Extends MedRAX](https://img.shields.io/badge/Extends-MedRAX-1F6B66?style=flat-square)](https://github.com/bowang-lab/MedRAX)
+[![License](https://img.shields.io/badge/License-Apache%202.0-3DA639?style=flat-square)](LICENSE)
+
+[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)](backend)
+[![Claude Agent SDK](https://img.shields.io/badge/Claude-Agent%20SDK-D97757?style=flat-square&logo=anthropic&logoColor=white)](#backend-implementation)
+[![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)](#communication-protocols)
+[![Elasticsearch](https://img.shields.io/badge/Elasticsearch-005571?style=flat-square&logo=elasticsearch&logoColor=white)](backend/vector_search)
+
+[![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)](frontend)
+[![Vite](https://img.shields.io/badge/Vite-6-646CFF?style=flat-square&logo=vite&logoColor=white)](frontend)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=flat-square&logo=typescript&logoColor=white)](frontend)
+[![TailwindCSS](https://img.shields.io/badge/Tailwind-3.4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](frontend)
+
+</div>
 
 We built TargetONCO, the world's FIRST and ONLY fully automated agentic AI system for end-to-end precision oncology radiation & pathological analysis: from X-ray radiology to complex spatial proteomics tissue analysis and treatment insights — all orchestrated autonomously by a single AI agent system, powered by VLMs, Machine Learning & Deep Learning, pathological & proteomics tools, clinical big-data, and more.
 
-Created By: Mohammad Zoraiz, YuCheng (Tom) Yuan, Sheldon Lewis, Suhas Kurapati 
+**Created by** Mohammad Zoraiz (lead), YuCheng (Tom) Yuan, Sheldon Lewis, and Suhas Kurapati.
+
+<div align="center">
+  <a href="ref/simplified.png">
+    <img src="ref/simplified.png" alt="Simplified targetONCO architecture showing frontend upload of X-ray and OME-TIFF images routed into the OncoRAX and OncoPathology pipelines and out to reports and embeddings" width="820">
+  </a>
+</div>
+
 ---
 
 ## Table of Contents
