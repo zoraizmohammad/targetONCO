@@ -46,6 +46,9 @@ We built TargetONCO, the world's FIRST and ONLY fully automated agentic AI syste
 8. [Testing](#testing)
 9. [Technical Implementation Details](#technical-implementation-details)
 10. [Credits & Acknowledgments](#credits--acknowledgments)
+11. [License](#license)
+12. [Citation](#citation)
+13. [Additional Resources](#additional-resources)
 
 ---
 
@@ -995,7 +998,7 @@ This implementation extends Biomni with:
 
 ## License
 
-Apache 2.0 — see [LICENSE](backend/LICENSE).
+Apache 2.0 — see [`LICENSE`](LICENSE) at the repository root, mirrored at [`backend/LICENSE`](backend/LICENSE).
 
 Individual tools may have their own licenses. See tool directories for specific license information.
 
