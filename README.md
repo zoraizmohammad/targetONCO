@@ -1024,7 +1024,7 @@ If you use targetONCO, please cite:
   title={targetONCO: Extended Biomni for Spatial Proteomics and Oncology},
   author={Mohammad Zoraiz, YuCheng (Tom) Yuan, Sheldon Lewis, Suhas Kurapati},
   year={2025},
-  url={https://github.com/tomtommyyuan/targetONCO}
+  url={https://github.com/zoraizmohammad/targetONCO}
 }
 ```
 
